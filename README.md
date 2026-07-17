@@ -3,7 +3,7 @@
 
 A Next.js application that displays a map of pedestrian collisions retrieved from a Supabase database, and also contains a password protected folder under the `moderate` path that displays all collision records retrieved by the [FireCrawl Search repo](https://github.com/garyesmith/Pedestrian-Collisions-Firecrawl-Search/) and allows them to be deleted, tagged, and approved.
 
-This app has ependencies on these env variables, which must be defined in the hosting platform's configuration settings:
+This app has dependencies on these env variables, which must be defined in the hosting platform's configuration settings:
 
 - NEXT_PUBLIC_SUPABASE_URL
 - NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
