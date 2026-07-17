@@ -9,8 +9,6 @@ This app has dependencies on these env variables, which must be defined in the h
 - NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
 - GEOCODIO_API_KEY
 
-Core search and insert functionality is located in `search.py`
-
 **Implementation**
 
 This site is coded using the [Next.js and Supabase Starter Kit](https://demo-nextjs-with-supabase.vercel.app/) framework.
