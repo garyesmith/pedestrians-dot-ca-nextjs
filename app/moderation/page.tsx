@@ -1,10 +1,9 @@
 import { createClient } from '@/lib/supabase/server';
 import Link from 'next/link';
 import { format, formatDistanceToNow } from 'date-fns';
-import HideButton from '@/components/hide-button';
 import { ModerateForm } from '@/components/moderate-form';
 
-export default async function CollisionsPage({
+export default async function ModerationPage({
   searchParams,
 }: {
   searchParams: Promise<{ page?: string }>;
@@ -28,19 +27,17 @@ export default async function CollisionsPage({
   const totalPages = count ? Math.ceil(count / itemsPerPage) : 1;
 
   return (
-    <div className="flex flex-col gap-4 p-6">
+    <div className="flex flex-col gap-4 p-6 bg-slate-500">
       <h1 className="text-2xl font-bold">Moderate Collisions</h1>
 
       {/* Render Data */}
         <ul className="w-full">
           {collisions?.map((collision) => (
-            <li key={collision.id} className="py-2 border-zinc-200 border-2 rounded mb-4 p-4">
-              <b className="text-lg"><a href={collision.url} target="_blank">{collision.title}</a></b><br />
-              {format(collision.created_at, 'MMMM dd, yyyy hh:mm:ss a')} ({formatDistanceToNow(collision.created_at, { addSuffix: true })})
-              <div className="flex gap-4 pt-3 items-center">
-                <div className="border-r-2 w-fit pr-4"><HideButton articleId={collision.id} /></div>
-                <div className="w-fit"><ModerateForm articleId={collision.id} /></div>
-              </div>
+            <li key={collision.id} className="bg-white rounded-lg mb-4 p-5">
+              <h4 className="text-xl font-bold m-0 mt-2 mb-1 p-0"><a href={collision.url} target="_blank">{collision.title} ⇗</a></h4>
+              <p className="text-md m-0 p-0">{format(collision.created_at, 'MMMM d, yyyy h:mm:ss a')} <i>({formatDistanceToNow(collision.created_at, { addSuffix: true })})</i></p>
+              <hr className="mt-4 mb-2" />
+              <ModerateForm articleId={collision.id} />
             </li>
           ))}
         </ul>
@@ -54,7 +51,7 @@ export default async function CollisionsPage({
         <div className="flex gap-2">
           {currentPage > 1 ? (
             <Link
-              href={`/collisions?page=${currentPage - 1}`}
+              href={`/moderation?page=${currentPage - 1}`}
               className="px-3 py-1 border rounded hover:bg-zinc-100 text-sm"
             >
               Previous
@@ -67,7 +64,7 @@ export default async function CollisionsPage({
 
           {currentPage < totalPages ? (
             <Link
-              href={`/collisions?page=${currentPage + 1}`}
+              href={`/moderation?page=${currentPage + 1}`}
               className="px-3 py-1 border rounded hover:bg-zinc-100 text-sm"
             >
               Next
