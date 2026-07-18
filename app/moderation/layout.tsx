@@ -1,8 +1,3 @@
-import { DeployButton } from "@/components/deploy-button";
-import { EnvVarWarning } from "@/components/env-var-warning";
-import { AuthButton } from "@/components/auth-button";
-import { ThemeSwitcher } from "@/components/theme-switcher";
-import { hasEnvVars } from "@/lib/utils";
 import Link from "next/link";
 import { Suspense } from "react";
 
@@ -13,19 +8,15 @@ export default function ProtectedLayout({
 }) {
   return (
     <main className="min-h-screen flex flex-col items-center">
-      <div className="flex-1 w-full flex flex-col gap-20 items-center">
-        <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-            NAV
+      <div className="w-full gap-20 items-center h-[25vh]">
+        <nav className="w-full border-b border-b-foreground/10 h-16 mb-0 p-5 pt-5 bg-zinc-200">
+            <Link href="/" className="w-1/2 font-heading font-bold">Ontario Pedestrian Collision Tracker</Link>
         </nav>
-        <div className="flex-1 flex flex-col gap-20 w-full p-5">
-            <Suspense key="supabase-edit-collisions-stream" fallback={<p>Loading data...</p>}>
+        <div className="w-full p-0 m-0">
+            <Suspense key="supabase-edit-collisions-stream" fallback={<p className="p-6">Loading data...</p>}>
                 {children}
             </Suspense>
         </div>
-
-        <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16">
-          FOOTER
-        </footer>
       </div>
     </main>
   );

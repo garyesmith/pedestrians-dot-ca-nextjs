@@ -27,11 +27,11 @@ export default async function ModerationPage({
   const totalPages = count ? Math.ceil(count / itemsPerPage) : 1;
 
   return (
-    <div className="flex flex-col gap-4 p-6 bg-slate-500">
-      <h1 className="text-2xl font-bold">Moderate Collisions</h1>
+    <div className="bg-slate-500 m-0 p-4">
+      <h1 className="text-2xl font-bold text-white my-4">Moderate Collisions</h1>
 
       {/* Render Data */}
-        <ul className="w-full">
+        <ul className="w-full min-h-[70vh]">
           {collisions?.map((collision) => (
             <li key={collision.id} className="bg-white rounded-lg mb-4 p-5">
               <h4 className="text-xl font-bold m-0 mt-2 mb-1 p-0"><a href={collision.url} target="_blank">{collision.title} ⇗</a></h4>
@@ -40,11 +40,16 @@ export default async function ModerationPage({
               <ModerateForm articleId={collision.id} />
             </li>
           ))}
+          {!collisions.length && 
+          <li className="bg-white rounded-lg mb-4 p-5 text-lg">
+            <p>There are currently no records in the moderation queue.</p>
+          </li>
+          }
         </ul>
 
       {/* Pagination Controls */}
-      <div className="flex items-center justify-between mt-4">
-        <span className="text-sm text-zinc-600">
+      <div className="flex items-center justify-between mt-4 min-h-[5vw]">
+        <span className="text-md text-white">
           Page {currentPage} of {totalPages} ({count} total entries)
         </span>
         
@@ -52,12 +57,12 @@ export default async function ModerationPage({
           {currentPage > 1 ? (
             <Link
               href={`/moderation?page=${currentPage - 1}`}
-              className="px-3 py-1 border rounded hover:bg-zinc-100 text-sm"
+              className="px-3 py-1 border rounded bg-white hover:bg-zinc-100 text-md"
             >
               Previous
             </Link>
           ) : (
-            <span className="px-3 py-1 border rounded opacity-50 text-sm cursor-not-allowed">
+            <span className="px-3 py-1 border rounded bg-white opacity-50 text-md cursor-not-allowed">
               Previous
             </span>
           )}
@@ -65,12 +70,12 @@ export default async function ModerationPage({
           {currentPage < totalPages ? (
             <Link
               href={`/moderation?page=${currentPage + 1}`}
-              className="px-3 py-1 border rounded hover:bg-zinc-100 text-sm"
+              className="px-3 py-1 border rounded bg-white hover:bg-zinc-100 text-md"
             >
               Next
             </Link>
           ) : (
-            <span className="px-3 py-1 border rounded opacity-50 text-sm cursor-not-allowed">
+            <span className="px-3 py-1 border rounded bg-white opacity-50 text-md cursor-not-allowed">
               Next
             </span>
           )}
