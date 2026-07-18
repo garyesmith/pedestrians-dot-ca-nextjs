@@ -9,4 +9,12 @@ export type LocationRow = {
   longitude: number;
   location: string;
   category: string;
+  pedestrians_injured: number;
+  pedestrians_fatal: number;
+  occupants_injured: number;
+  occupants_fatal: number;
+  other_injured: number;
+  other_fatal: number;
+  hit_and_run: boolean;
+  under_influence: boolean;
 };

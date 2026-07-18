@@ -19,12 +19,21 @@ export default async function CollisionsMapPage() {
         longitude,
         location,
         category,
-        collision_date
+        collision_date,
+        pedestrians_injured,
+        pedestrians_fatal,
+        occupants_injured,
+        occupants_fatal,
+        other_injured,
+        other_fatal,
+        hit_and_run,
+        under_influence
     `)
     .eq("status", "approved")
     .eq("category", "collision")
     .not("latitude", "is", null)
-    .not("longitude", "is", null);
+    .not("longitude", "is", null)
+    .order('collision_date', { ascending: false });
 
     if (error) {
     console.error(error);

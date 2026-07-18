@@ -10,8 +10,8 @@ import {
 } from "react-leaflet";
 import L from "leaflet";
 import MarkerClusterGroup from "react-leaflet-cluster";
-
 import { LocationRow } from "@/lib/locations-type";
+import { format, formatDistanceToNow } from 'date-fns';
 
 type Props = {
     rows: LocationRow[];
@@ -77,11 +77,11 @@ export default function CollisionsMap({
     <div className="space-y-6">
 
       {/* Map */}
-      <div className="h-[500px] w-full overflow-hidden rounded-lg">
+      <div className="h-[500px] w-full overflow-hidden rounded-lg [&_.leaflet-tile]:scale-[1.002] [&_.leaflet-tile]:[mix-blend-mode:plus-lighter]">
         <MapContainer
           center={[43.6532, -79.3832]}
           zoom={12}
-          className="h-full w-full"
+          className="h-full w-full" 
         >
           <TileLayer
             attribution='&copy; OpenStreetMap contributors'
@@ -144,48 +144,44 @@ export default function CollisionsMap({
 
 
       {/* Data table */}
-      <table className="w-full border-collapse border">
-        <thead>
-          <tr className="bg-gray-100">
-            <th className="border p-2 text-left">
-              Source
-            </th>
-            <th className="border p-2 text-left">
-              Description
-            </th>
-          </tr>
-        </thead>
+      <div className="w-full">
 
-        <tbody>
           {rows.map((row) => (
-            <tr
+            <div
               key={row.id}
               onClick={() =>
                 setSelectedId(row.id)
               }
               className={`
+                w-full 
+                border-1
+                rounded-xl
                 cursor-pointer
+                my-3
+                mx-0 
+                p-5
                 ${
                   selectedId === row.id
-                    ? "bg-yellow-100"
-                    : "hover:bg-gray-50"
+                    ? "bg-blue-200"
+                    : "hover:bg-blue-300"
                 }
+                bg-slate-200
+                hover:bg-blue-300
               `}
             >
-              <td className="border p-2">
-                <a href={row.url} target="_blank" className="font-bold">{row.title}</a><br />
-                {row.location}<br />
-                At {row.collision_date} at {row.collision_timeofday}
-              </td>
-
-              <td className="border p-2">
-                {row.category}
-              </td>
-
-            </tr>
+              <h2 className="font-heading text-2xl">{row.title}</h2>
+              <p className="text-lg">{row.location.replace(', ON, Canada','')} on {format(row.collision_date, 'MMMM d, yyyy')}</p>
+              <p className="w-full clear-both mt-2 mb-5">
+                {row.pedestrians_injured>0 && <span className="uppercase float-left m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.pedestrians_injured }).map((_, index) => (<img key={index} src="/walk-orange.svg" alt="Pedestrianjured" className="h-4 w-auto mx-0 px-0" />))} injured</span> }
+                {row.pedestrians_fatal>0 && <span className="uppercase float-left m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.pedestrians_fatal }).map((_, index) => (<img key={index} src="/walk-red.svg" alt="Pedestrian" className="h-4 w-auto mx-0 px-0" />))} fatal</span> }
+                {row.occupants_injured>0 && <span className="uppercase float-left m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.occupants_injured }).map((_, index) => (<img key={index} src="/truck-orange.svg" alt="Vehicle Occupant" className="h-5 w-auto mx-0 px-0" />))} injured</span> }
+                {row.occupants_fatal>0 && <span className="uppercase float-left m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.occupants_fatal }).map((_, index) => (<img key={index} src="/truck-red.svg" alt="Vehicle Occupant" className="h-5 w-auto mx-0 px-0" />))} fatal</span> }
+                {row.other_injured>0 && <span className="uppercase float-left m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.other_injured }).map((_, index) => (<img key={index} src="/other-orange.svg" alt="Other" className="h-5 w-auto mx-0 px-0" />))} injured</span> }
+                {row.other_fatal>0 && <span className="uppercase float-left m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.other_fatal }).map((_, index) => (<img key={index} src="/other-red.svg" alt="Other" className="h-5 w-auto mx-0 px-0" />))} fatal</span> }                
+              </p>
+            </div>
           ))}
-        </tbody>
-      </table>
+      </div>
 
     </div>
   );

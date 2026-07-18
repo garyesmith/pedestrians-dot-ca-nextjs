@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
+import { Varela_Round , Lora } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 import "leaflet/dist/leaflet.css";
@@ -16,10 +16,18 @@ export const metadata: Metadata = {
   description: "A tool to track and visualize pedestrian collisions and related news in Ontario,",
 };
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  display: "swap",
+const varelaRound = Varela_Round({
+  weight: "400",
   subsets: ["latin"],
+  variable: "--font-varela",
+  display: "swap",
+});
+
+const lora = Lora({
+  weight: ["400", "500", "600", "700"],
+  subsets: ["latin"],
+  variable: "--font-lora",
+  display: "swap",
 });
 
 export default function RootLayout({
@@ -29,7 +37,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.className} antialiased`}>
+      <body className={`${varelaRound.variable} ${lora.variable}`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
