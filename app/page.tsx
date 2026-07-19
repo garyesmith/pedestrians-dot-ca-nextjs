@@ -1,12 +1,9 @@
 import { createClient } from '@/lib/supabase/server';
 import { ThemeSwitcher } from "@/components/theme-switcher";
-//import CollisionsMapWrapper from "@/components/collisions-map-wrapper";
-//import { LocationRow } from "@/lib/locations-type";
+import { NavLinks } from "@/components/nav-links";
 import Link from "next/link";
 import { Suspense } from "react";
 import CollisionsMapPage from "./collisions-map-page";
-
-//const locations: LocationRow[] = [];
 
 const year = new Date().getFullYear();
 
@@ -19,9 +16,10 @@ export default async function Home() {
       <div className="flex-1 w-full flex flex-col gap-10 items-center">
         <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
           <div className="w-full max-w-7xl flex justify-between items-center p-3 px-5 text-md">
-            <div className="flex gap-5 items-center font-heading font-bold">
+            <div className="w-1/4 font-heading font-bold">
               <Link href={"/"}>Ontario Pedestrian Collision Tracker</Link>
             </div>
+            <NavLinks currPage="collisions" />
           </div>
         </nav>
         <div className="flex-1 flex flex-col gap-20 w-full max-w-7xl p-0">
