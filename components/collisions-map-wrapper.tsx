@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import { LocationRow } from "@/lib/locations-type";
-import { Suspense } from "react";
 
 const CollisionsMap = dynamic(
   () => import("./collisions-map"),

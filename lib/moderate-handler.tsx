@@ -26,6 +26,7 @@ export async function submitModerateForm(prevState: FormState, formData: FormDat
   const occupants_fatal = formData.get('occupants-fatal');
   const hit_and_run = formData.get('hit-and-run');
   const under_influence = formData.get('under-influence');
+  const city = formData.get('city')
   
   // format data as required
   if (latitude==null) {
@@ -61,7 +62,8 @@ export async function submitModerateForm(prevState: FormState, formData: FormDat
       occupants_injured: occupants_injured,
       occupants_fatal: occupants_fatal,
       hit_and_run: hit_and_run,
-      under_influence: under_influence
+      under_influence: under_influence,
+      city: city,
 
     })
     .eq('id', articleId);

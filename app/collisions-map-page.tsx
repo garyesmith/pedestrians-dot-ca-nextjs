@@ -20,15 +20,12 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
     var earliestDate = resolvedSearchParams.earliest;
     var latestDate = resolvedSearchParams.latest;
 
-    if (typeof earliestDate == "undefined") {
+    if (typeof earliestDate == "undefined" || !earliestDate.length) {
         earliestDate='2026-05-10';
     }
-    if (typeof latestDate =="undefined") {
+    if (typeof latestDate =="undefined" || !latestDate.length) {
         latestDate=new Date().toLocaleDateString('en-CA');
     }
-
-    //earliestDate=earliestDate.toString().replaceAll("/","-");
-    //latestDate=latestDate.toString().replaceAll("/","-");
 
     let query = supabase
         .from("collisions")
@@ -50,7 +47,8 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
             other_injured,
             other_fatal,
             hit_and_run,
-            under_influence
+            under_influence,
+            city
         `)
         .eq("status", "approved")
         .eq("category", "collision")

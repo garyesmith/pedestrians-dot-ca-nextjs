@@ -17,4 +17,5 @@ export type LocationRow = {
   other_fatal: number;
   hit_and_run: boolean;
   under_influence: boolean;
+  city: string;
 };

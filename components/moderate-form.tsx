@@ -39,13 +39,14 @@ export function ModerateForm({ articleId }: FormProps) {
   }, [state.success, router]);
 
   const [addressValue, setAddressValue] = useState("");
+  const [cityValue, setCityValue] = useState("");
   const [geoLat, setGeoLat] = useState("");
   const [geoLong, setGeoLong] = useState("");
   const [geoError, setGeoError] = useState("");
 
   const numericOptions = Array.from({ length: 10 }, (unused, i) => i);
 
-  const handleGeocode = async () => {
+  const handleGeocodeAndCity = async () => {
     if (addressValue) {
         var searchAddress=addressValue;
         if (!addressValue.toLowerCase().includes('canada')) {
@@ -53,6 +54,14 @@ export function ModerateForm({ articleId }: FormProps) {
         }
         if (!addressValue.toLowerCase().includes(', on') && !addressValue.toLowerCase().includes(',on')) {
           searchAddress=searchAddress.replace(', Canada', ', ON, Canada');
+        } 
+        if (typeof cityValue == "undefined" || !cityValue.length) {
+          var cityAddress:string=searchAddress.replace(', ON, Canada','');
+          var cityPart:Array<string> = cityAddress.split(',');
+          var city:string|undefined = cityPart.at(-1);
+          if (typeof city != "undefined") {
+            setCityValue(city);
+          }
         }
         if (searchAddress!=addressValue) {
           setAddressValue(searchAddress);
@@ -103,7 +112,7 @@ export function ModerateForm({ articleId }: FormProps) {
             id="geocode"
             name="geocode"
             type="button"
-            onClick={handleGeocode} 
+            onClick={handleGeocodeAndCity} 
             className="bg-sky-500 hover:bg-sky-700 text-sm text-white font-bold py-1 px-2 rounded disabled:hidden"
           >⌖ Locate</button>
           {addressValue && <input type="text" name="latitude" value={geoLat} onChange={(e) => setGeoLat(e.target.value)}  className="m-1 bg-gray-100 text-sm text-blue-400 py-1 w-24 px-2 rounded" /> }
@@ -111,6 +120,18 @@ export function ModerateForm({ articleId }: FormProps) {
           {addressValue && <input type="text" name="longitude" value={geoLong} onChange={(e) => setGeoLong(e.target.value)} className="m-1 bg-gray-100 text-sm text-blue-400 py-1 w-24 px-2 rounded" /> }
           {addressValue && geoLat && geoLong && <span className="text-sm text-blue-400">[<a href={`https://www.google.com/maps/search/${geoLat},${geoLong}`} className="font-bold hover:underline" target="_blank">TEST MAP ⇗</a>]</span>}
           {geoError && <span className="text-sm text-red-400">&nbsp; {geoError}</span>}
+          
+          {cityValue && <label htmlFor="city" className="font-bold ml-4">City:</label>}
+          {cityValue && 
+          <input 
+            type="text"
+            name="city"
+            id="city"
+            className="w-48 m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded"
+            value={cityValue}
+            onChange={(e) => setCityValue(e.target.value)} 
+            required
+          />}
         </p>
         <div className="w-full flex flex-col lg:flex-row gap-4 mt-3">
           <div className="flex-1">

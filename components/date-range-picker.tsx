@@ -7,7 +7,10 @@ import { CalendarDays } from "lucide-react";
 import "react-day-picker/style.css";
 
 export default function DateRangePicker() {
-  const [range, setRange] = useState<DateRange | undefined>();
+  const [range, setRange] = useState<DateRange | undefined>({
+    from: new Date(2026, 4, 1),
+    to: new Date(),
+  });
   const [open, setOpen] = useState(false);
 
   console.log("render", { open, range });

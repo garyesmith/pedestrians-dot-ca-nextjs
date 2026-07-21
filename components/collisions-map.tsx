@@ -13,7 +13,6 @@ import MarkerClusterGroup from "react-leaflet-cluster";
 import { LocationRow } from "@/lib/locations-type";
 import { format, formatDistanceToNow } from 'date-fns';
 import Form from 'next/form';
-//import "react-datepicker/dist/react-datepicker.css";
 import DateRangePicker from "@/components/date-range-picker";
 
 type Props = {

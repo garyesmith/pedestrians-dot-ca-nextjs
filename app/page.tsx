@@ -1,5 +1,4 @@
 
-import { createClient } from '@/lib/supabase/server';
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { NavLinks } from "@/components/nav-links";
 import Link from "next/link";
