@@ -1,23 +1,23 @@
+
 import { createClient } from '@/lib/supabase/server';
 import { ThemeSwitcher } from "@/components/theme-switcher";
 import { NavLinks } from "@/components/nav-links";
 import Link from "next/link";
 import { Suspense } from "react";
 import CollisionsMapPage from "./collisions-map-page";
+import { MapSearchProps} from "@/lib/mapsearchprops-interface";
 
 const year = new Date().getFullYear();
 
-export default async function Home() {
-  
- 
+export default async function Home({ searchParams }: MapSearchProps) {
 
   return (
     <main className="min-h-screen flex flex-col items-center">
       <div className="flex-1 w-full flex flex-col gap-10 items-center">
-        <nav className="w-full flex justify-center border-b border-b-foreground/10 h-16">
-          <div className="w-full max-w-7xl flex justify-between items-center p-3 px-5 text-md">
-            <div className="w-1/4 font-heading font-bold">
-              <Link href={"/"}>Ontario Pedestrian Collision Tracker</Link>
+        <nav className="z-[1001] w-full flex justify-center border-b border-b-foreground/10 h-16">
+          <div className="w-full max-w-7xl flex justify-between items-center p-3 px-5 text-sm md:text-md">
+            <div className="w-1/3 font-heading font-bold">
+              <Link href={"/"}>Ontario Pedestrian <br className="block md:hidden" /><span className="whitespace-nowrap">Collision Tracker</span></Link>
             </div>
             <NavLinks currPage="collisions" />
           </div>
@@ -27,7 +27,7 @@ export default async function Home() {
             <div className="flex-1 w-full flex flex-col gap-12">
               <div className="w-full">
                 <Suspense key="supabase-view-collisions-stream" fallback={<p>Loading data...</p>}>
-                  <CollisionsMapPage />
+                  <CollisionsMapPage searchParams={searchParams} />
                 </Suspense>
               </div>
             </div>

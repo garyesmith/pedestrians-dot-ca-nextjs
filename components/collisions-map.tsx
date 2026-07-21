@@ -12,9 +12,13 @@ import L from "leaflet";
 import MarkerClusterGroup from "react-leaflet-cluster";
 import { LocationRow } from "@/lib/locations-type";
 import { format, formatDistanceToNow } from 'date-fns';
+import Form from 'next/form';
+//import "react-datepicker/dist/react-datepicker.css";
+import DateRangePicker from "@/components/date-range-picker";
 
 type Props = {
-    rows: LocationRow[];
+  rows: LocationRow[];
+  cityFilter: React.ReactNode;
 };
 
 type Cluster = {
@@ -55,8 +59,16 @@ function MapFocus({
 
 export default function CollisionsMap({
   rows,
+  cityFilter,
 }: Props) {
 
+  // set values related to datepickers
+  //const [startDate, setStartDate] = useState<Date | null>(new Date(2026, 4, 10));
+  //const [endDate, setEndDate] = useState<Date | null>(new Date());
+
+  //const minDate:Date | null = new Date(2026, 4, 10);
+  //const maxDate:Date | null = new Date();
+  
   // workaround for a leaflet bundler issue where relative paths to icon images don't always load
   useEffect(() => {
     delete (L.Icon.Default.prototype as any)._getIconUrl;
@@ -72,7 +84,7 @@ export default function CollisionsMap({
 
   const [selectedId, setSelectedId] =
     useState<string | null>(null);
-
+  
   return (
     <div className="space-y-6">
 
@@ -142,6 +154,18 @@ export default function CollisionsMap({
         </MapContainer>
       </div>
 
+      {/* Search form */}
+      <Form action="" className="flex flex-wrap w-full w-full gap-2">
+        <div className="flex flex-col w-full basis-full sm:basis-auto sm:w-60">
+          {cityFilter}
+        </div>
+        <div className="flex flex-col w-auto min-w-[120px]">
+          <DateRangePicker />
+        </div>
+        <div className="flex flex-col w-16">
+          <button type="submit" className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-0 border-0 rounded h-10">Filter</button>
+        </div>
+      </Form>
 
       {/* Data table */}
       <div className="w-full">

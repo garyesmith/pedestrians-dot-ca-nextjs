@@ -18,14 +18,14 @@ const CollisionsMap = dynamic(
 
 type Props = {
   rows: LocationRow[];
+  cityFilter: React.ReactNode;
 };
 
 export default function CollisionsMapWrapper({
   rows,
+  cityFilter,
 }: Props) {
   return (
-    <Suspense>
-        <CollisionsMap rows={rows} />
-    </Suspense>
+    <CollisionsMap rows={rows} cityFilter={cityFilter} />
   );
 }

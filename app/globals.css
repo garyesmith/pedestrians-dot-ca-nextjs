@@ -66,3 +66,16 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* daterangepicker color overrides */
+.rdp-root .rdp-range_start .rdp-day_button,
+.rdp-root .rdp-range_end .rdp-day_button {
+  background-color: #2563eb;
+  border-color: #2563eb;
+}
+.rdp-root .rdp-chevron {
+  fill: #2563eb;
+}
+.rdp-root .rdp-range_middle {
+  background-color: #efefef;
+}
