@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import {
   MapContainer,
   TileLayer,
@@ -93,16 +93,19 @@ export default function CollisionsMap({
 
   let totalInjured = 0;
   let totalFatal = 0;
-  let markers:MarkerData[]=[];
-    rows.forEach((row) => {
+  rows.forEach((row) => {
     totalInjured += row.pedestrians_injured || 0;
     totalFatal += row.pedestrians_fatal || 0;
-    markers.push({ // this format is needed for the fit bounds component
-      id: row.id,
-      lat: row.latitude,
-      lng: row.longitude
-    })
   });
+
+  const markers = useMemo(() => {
+    console.log("new markers created");
+    return rows.map(c => ({
+      id: c.id,
+      lat: c.latitude,
+      lng: c.longitude,
+    }));
+  }, [rows]);
  
   return (
     <div className="space-y-4">
