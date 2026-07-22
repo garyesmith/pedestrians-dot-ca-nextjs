@@ -14,14 +14,22 @@ import { LocationRow } from "@/lib/locations-type";
 import { format, formatDistanceToNow } from 'date-fns';
 import Form from 'next/form';
 import DateRangePicker from "@/components/date-range-picker";
+import FitBounds from "@/components/map-fit-bounds";
+import { useRef } from "react";
 
 type Props = {
   rows: LocationRow[];
-  cityFilter: React.ReactNode;
+  cities: any[];
 };
 
 type Cluster = {
     getChildCount: () => number;
+};
+
+type MarkerData = {
+  id: string;
+  lat: number;
+  lng: number;
 };
 
 // Component that moves the map when a table row is clicked
@@ -58,15 +66,8 @@ function MapFocus({
 
 export default function CollisionsMap({
   rows,
-  cityFilter,
+  cities,
 }: Props) {
-
-  // set values related to datepickers
-  //const [startDate, setStartDate] = useState<Date | null>(new Date(2026, 4, 10));
-  //const [endDate, setEndDate] = useState<Date | null>(new Date());
-
-  //const minDate:Date | null = new Date(2026, 4, 10);
-  //const maxDate:Date | null = new Date();
   
   // workaround for a leaflet bundler issue where relative paths to icon images don't always load
   useEffect(() => {
@@ -83,12 +84,31 @@ export default function CollisionsMap({
 
   const [selectedId, setSelectedId] =
     useState<string | null>(null);
+
+  const formRef = useRef<HTMLFormElement>(null);
   
+  function handleCityChange() {
+    formRef.current?.requestSubmit()
+  }
+
+  let totalInjured = 0;
+  let totalFatal = 0;
+  let markers:MarkerData[]=[];
+    rows.forEach((row) => {
+    totalInjured += row.pedestrians_injured || 0;
+    totalFatal += row.pedestrians_fatal || 0;
+    markers.push({ // this format is needed for the fit bounds component
+      id: row.id,
+      lat: row.latitude,
+      lng: row.longitude
+    })
+  });
+ 
   return (
-    <div className="space-y-6">
+    <div className="space-y-4">
 
       {/* Map */}
-      <div className="h-[500px] w-full overflow-hidden rounded-lg [&_.leaflet-tile]:scale-[1.002] [&_.leaflet-tile]:[mix-blend-mode:plus-lighter]">
+      <div className="h-[500px] w-full overflow-hidden rounded-md border border-gray-300 [&_.leaflet-tile]:scale-[1.002] [&_.leaflet-tile]:[mix-blend-mode:plus-lighter]">
         <MapContainer
           center={[43.6532, -79.3832]}
           zoom={12}
@@ -103,6 +123,10 @@ export default function CollisionsMap({
             rows={rows}
             selectedId={selectedId}
             />
+
+          {/* The FitBounds component refreshes whenever the map markers change, and adjusts the
+              zoom and centering to frame the new set of remaining markers */}
+          <FitBounds markers={markers} />
 
           <MarkerClusterGroup 
             iconCreateFunction={(cluster: Cluster) => {
@@ -154,20 +178,41 @@ export default function CollisionsMap({
       </div>
 
       {/* Search form */}
-      <Form action="" className="flex flex-wrap w-full w-full gap-2">
-        <div className="flex flex-col w-full basis-full sm:basis-auto sm:w-60">
-          {cityFilter}
+      <Form action="" ref={formRef} className="flex flex-wrap w-full gap-2">
+        <div className="flex flex-col w-full sm:w-[280px]">
+          <select 
+          name="city" 
+          id="city" 
+          className="px-4 py-0 rounded-md border bg-gray-100 border-gray-200 h-10 text-lg"
+          onChange={handleCityChange}
+          >
+            <option value="All">All Ontario Cities</option>
+            {cities.map(city => (
+                <option key={city} value={city}>
+                {city}
+                </option>
+            ))}
+          </select>
         </div>
-        <div className="flex flex-col w-auto min-w-[120px]">
-          <DateRangePicker />
+        <div className="flex flex-col text-lg w-full sm:w-[280px]">
+          <DateRangePicker formRef={formRef} />
         </div>
-        <div className="flex flex-col w-16">
+        <div className="hidden flex flex-col w-16"> {/* hid this element when auto-submit logic was added */}
           <button type="submit" className="bg-blue-500 hover:bg-blue-600 text-white px-4 py-0 border-0 rounded h-10">Filter</button>
         </div>
       </Form>
 
+      {/* Data summary */}
+      <div className="w-full bg-orange-100 border border-orange-200 font-heading rounded-lg p-5 mt-0">
+            <h2 className="heading-text">
+              {!!totalFatal && <span>{totalFatal} pedestrian{totalFatal>1 && <span>s</span>} killed </span>}
+              {(!!totalFatal && !!totalInjured) && <span>and </span>}
+              {!!totalInjured && <span>{totalInjured} pedestrian{totalInjured>1 && <span>s</span>} injured </span>}
+              {!!rows.length && <span>in {rows.length} collision{rows.length>1 && <span>s</span>}.</span>}
+            </h2>
+      </div>
       {/* Data table */}
-      <div className="w-full">
+      <div className="w-full bg-white border border-gray-200 rounded-lg">
 
           {rows.map((row) => (
             <div
@@ -177,30 +222,29 @@ export default function CollisionsMap({
               }
               className={`
                 w-full 
-                border-1
-                rounded-xl
                 cursor-pointer
-                my-3
-                mx-0 
-                p-5
+                py-3
+                px-5
+                bg-transparent
+                border-b
+                last:border-none
+                border-gray-300
+                flex
+                flex-row
+                gap-5
+                md:gap-3
                 ${
                   selectedId === row.id
-                    ? "bg-blue-200"
-                    : "hover:bg-blue-300"
+                    ? "bg-blue-100"
+                    : "hover:bg-blue-200"
                 }
-                bg-slate-200
-                hover:bg-blue-300
               `}
             >
-              <h2 className="font-heading text-2xl">{row.title}</h2>
-              <p className="text-lg">{row.location.replace(', ON, Canada','')} on {format(row.collision_date, 'MMMM d, yyyy')}</p>
-              <p className="w-full clear-both mt-2 mb-5">
-                {row.pedestrians_injured>0 && <span className="uppercase float-left m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.pedestrians_injured }).map((_, index) => (<img key={index} src="/walk-orange.svg" alt="Pedestrianjured" className="h-4 w-auto mx-0 px-0" />))} injured</span> }
-                {row.pedestrians_fatal>0 && <span className="uppercase float-left m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.pedestrians_fatal }).map((_, index) => (<img key={index} src="/walk-red.svg" alt="Pedestrian" className="h-4 w-auto mx-0 px-0" />))} fatal</span> }
-                {row.occupants_injured>0 && <span className="uppercase float-left m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.occupants_injured }).map((_, index) => (<img key={index} src="/truck-orange.svg" alt="Vehicle Occupant" className="h-5 w-auto mx-0 px-0" />))} injured</span> }
-                {row.occupants_fatal>0 && <span className="uppercase float-left m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.occupants_fatal }).map((_, index) => (<img key={index} src="/truck-red.svg" alt="Vehicle Occupant" className="h-5 w-auto mx-0 px-0" />))} fatal</span> }
-                {row.other_injured>0 && <span className="uppercase float-left m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.other_injured }).map((_, index) => (<img key={index} src="/other-orange.svg" alt="Other" className="h-5 w-auto mx-0 px-0" />))} injured</span> }
-                {row.other_fatal>0 && <span className="uppercase float-left m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.other_fatal }).map((_, index) => (<img key={index} src="/other-red.svg" alt="Other" className="h-5 w-auto mx-0 px-0" />))} fatal</span> }                
+              <h2 className="basis-[11%] font-heading text-md m-0 font-normal">{format(row.collision_date, 'MMM d, yyyy')}</h2>
+              <h2 className="basis-[80%] font-heading text-md m-0 font-bold">{row.title}</h2>
+              <p className="basis-[9%] m-0 mt-2">
+                {row.pedestrians_injured>0 && <span className="uppercase float-right m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.pedestrians_injured }).map((_, index) => (<img key={index} src="/walk-orange.svg" alt="Pedestrianjured" className="h-4 w-auto mx-0 px-0" />))}</span> }
+                {row.pedestrians_fatal>0 && <span className="uppercase float-right m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.pedestrians_fatal }).map((_, index) => (<img key={index} src="/walk-red.svg" alt="Pedestrian" className="h-4 w-auto mx-0 px-0" />))}</span> }
               </p>
             </div>
           ))}

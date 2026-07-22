@@ -79,6 +79,10 @@ export function ModerateForm({ articleId }: FormProps) {
     }
   } 
 
+  function trimAndSetCityValue(cityInput:string) {
+    setCityValue(cityInput.trim());
+  }
+
   return (
     <form className="p-0 m-0 relative" action={formAction} key={articleId}>
       <input type="hidden" name="article-id" value={articleId} />
@@ -129,7 +133,7 @@ export function ModerateForm({ articleId }: FormProps) {
             id="city"
             className="w-48 m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded"
             value={cityValue}
-            onChange={(e) => setCityValue(e.target.value)} 
+            onChange={(e) => trimAndSetCityValue(e.target.value)} 
             required
           />}
         </p>

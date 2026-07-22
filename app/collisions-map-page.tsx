@@ -2,21 +2,39 @@ import CollisionsMapWrapper from "@/components/collisions-map-wrapper";
 import { createClient } from "@/lib/supabase/server";
 import { LocationRow } from "@/lib/locations-type";
 import { MapSearchProps} from "@/lib/mapsearchprops-interface";
-import { CitySearchSelect } from "@/components/city-search-select";
 
 const locations: LocationRow[] = [];
 
 export default async function CollisionsMapPage({ searchParams }: MapSearchProps) {
     
     const supabase = await createClient();
-    
+
+    // get data to later populate cities select 
+    const { data, error: citiesError } = await supabase
+    .from("collisions")
+    .select('city')
+    .eq("status", "approved")
+    .eq("category", "collision")
+    .order('city', { ascending: true });
+
+    if (citiesError) {
+        throw new Error(`Failed to fetch cities: ${citiesError.message}`);
+    }
+
+    const cities = [...new Set(
+        data
+        .map(row => row.city)
+        .filter(Boolean)
+    )];
+
+    // get filter params
     const resolvedSearchParams = await searchParams;
-    
     const cityRaw = resolvedSearchParams.city;
     var city: string = Array.isArray(cityRaw) 
     ? cityRaw[0] 
     : cityRaw || 'All'; 
 
+    // filter by city and date range picker values
     var earliestDate = resolvedSearchParams.earliest;
     var latestDate = resolvedSearchParams.latest;
 
@@ -75,6 +93,6 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
     }
 
     return (
-        <CollisionsMapWrapper rows={locations} cityFilter={<CitySearchSelect />} />
+        <CollisionsMapWrapper rows={locations} cities={cities} />
     );
 }

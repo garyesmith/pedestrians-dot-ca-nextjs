@@ -1,12 +1,17 @@
 "use client";
 
 import { useState } from "react";
+import { RefObject } from "react";
 import { DayPicker, DateRange } from "react-day-picker";
 import { format } from "date-fns";
 import { CalendarDays } from "lucide-react";
 import "react-day-picker/style.css";
 
-export default function DateRangePicker() {
+export default function DateRangePicker({
+  formRef,
+}: {
+  formRef: RefObject<HTMLFormElement | null>;
+}) {
   const [range, setRange] = useState<DateRange | undefined>({
     from: new Date(2026, 4, 1),
     to: new Date(),
@@ -25,6 +30,7 @@ export default function DateRangePicker() {
         setRange(value);
          if (value?.from && value?.to) {
             setOpen(false);
+            formRef.current?.requestSubmit();
         }
     }
 
@@ -33,7 +39,7 @@ export default function DateRangePicker() {
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="flex w-[280px] items-center gap-2 rounded-md border-0 px-3 py-2 h-10 text-sm hover:bg-gray-50"
+        className="flex w-full items-center gap-2 rounded-md border-0 px-3 py-2 h-10 text-md hover:bg-gray-50"
       >
         <CalendarDays className="h-4 w-4" />
         {label}
