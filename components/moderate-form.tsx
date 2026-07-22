@@ -60,7 +60,7 @@ export function ModerateForm({ articleId }: FormProps) {
           var cityPart:Array<string> = cityAddress.split(',');
           var city:string|undefined = cityPart.at(-1);
           if (typeof city != "undefined") {
-            setCityValue(city);
+            setCityValue(city.trim());
           }
         }
         if (searchAddress!=addressValue) {
