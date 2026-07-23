@@ -47,7 +47,7 @@ export default function CollisionsMap({ rows }: Props) {
       container: mapContainer.current,
 
       // Base map style (original source: https://tiles.openfreemap.org/styles/liberty)
-      style: "maps/liberty.json", 
+      style: "/maps/liberty.json", 
 
       // Initial camera position before fitting to data.
       center: [-79.347, 43.651],
