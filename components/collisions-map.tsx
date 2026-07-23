@@ -202,7 +202,9 @@ export default function CollisionsMap({ rows }: Props) {
         map.getCanvas().style.cursor = "";
       });
 
-
+      map.on("error", (e) => {
+        console.error("MAP ERROR", e.error);
+      });
 
       //
       // Clicking a cluster zooms into that cluster.
