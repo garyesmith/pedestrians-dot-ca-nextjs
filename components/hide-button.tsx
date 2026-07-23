@@ -13,13 +13,12 @@ export default function HideButton({ articleId }: ButtonProps) {
 
   const handleClick = async (articleId: string) => {
     const supabase = createClient();
-    console.log(`Hide button clicked for article ID: ${articleId}`);
     const {  error } = await supabase
       .from('collisions')
       .update({ status: 'hidden' })
       .eq('id', articleId);
     if (error) {
-      console.log("ERROR");
+      console.log("ERROR:");
       console.log(error);
       return  <div>Error</div>
     } 

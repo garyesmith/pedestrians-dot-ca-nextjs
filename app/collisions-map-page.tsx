@@ -1,9 +1,8 @@
 import CollisionsMapWrapper from "@/components/collisions-map-wrapper";
+import CollisionsMapFilter from "@/components/collisions-map-filter";
+import CollisionsList from "@/components/collisions-list";
 import { createClient } from "@/lib/supabase/server";
-import { LocationRow } from "@/lib/locations-type";
 import { MapSearchProps} from "@/lib/mapsearchprops-interface";
-
-const locations: LocationRow[] = [];
 
 export default async function CollisionsMapPage({ searchParams }: MapSearchProps) {
     
@@ -88,11 +87,15 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
     const { data: locations, error } = await query;
 
     if (error) {
-    console.error(error);
-    return <div>Error loading locations.</div>;
+        console.error(error);
+        return <div>Error loading locations.</div>;
     }
 
     return (
-        <CollisionsMapWrapper rows={locations} cities={cities} />
+        <>
+            <CollisionsMapWrapper rows={locations} />
+            <CollisionsMapFilter cities={cities} />
+            <CollisionsList rows={locations} />
+        </>
     );
 }

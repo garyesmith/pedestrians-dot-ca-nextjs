@@ -17,14 +17,12 @@ const CollisionsMap = dynamic(
 
 type Props = {
   rows: LocationRow[];
-  cities: any[];
 };
 
 export default function CollisionsMapWrapper({
   rows,
-  cities,
 }: Props) {
   return (
-    <CollisionsMap rows={rows} cities={cities} />
+    <CollisionsMap rows={rows} />
   );
 }

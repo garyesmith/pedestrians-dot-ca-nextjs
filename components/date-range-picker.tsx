@@ -18,8 +18,6 @@ export default function DateRangePicker({
   });
   const [open, setOpen] = useState(false);
 
-  console.log("render", { open, range });
-
   const label = range?.from
     ? range.to
       ? `${format(range.from, "MMM d, yyyy")} - ${format(range.to, "MMM d, yyyy")}`
