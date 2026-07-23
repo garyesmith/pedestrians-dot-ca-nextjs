@@ -60,10 +60,10 @@ export default function CollisionsMap({ rows }: Props) {
       validateStyle: false,
 
       // Limit the map to only the area around Ontario
-      maxBounds: [
-        [-100.0, 40.0], // Southwest coordinates 
-        [-69.0, 58.0]   // Northeast coordinates
-      ],
+      //maxBounds: [
+      //  [-100.0, 40.0], // Southwest coordinates 
+      //  [-69.0, 58.0]   // Northeast coordinates
+      //],
 
     });
 
