@@ -64,4 +64,11 @@ export default {
     },
   },
   plugins: [require("tailwindcss-animate")],
+  safelist: [
+    "p-2",
+    "rounded-sm",
+    "bg-blue-400",
+    "text-white",
+    "uppercase",
+  ],
 } satisfies Config;

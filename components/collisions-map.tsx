@@ -6,6 +6,7 @@ import {
   NavigationControl,
   LngLatBounds,
   GeoJSONSource,
+  Popup,
   prewarm,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
@@ -59,6 +60,10 @@ export default function CollisionsMap({ rows }: Props) {
       // Prevent validation of JSON every time
       validateStyle: false,
 
+      // Prevent mobile users from rotating the map
+      dragRotate: false,
+      touchPitch: false,
+
     });
 
     map.once("load", () => {
@@ -69,7 +74,11 @@ export default function CollisionsMap({ rows }: Props) {
     });
 
     // Adds zoom controls and compass controls.
-    map.addControl(new NavigationControl());
+    map.addControl(
+      new NavigationControl({
+        showCompass: false,
+      })
+    );
 
     // Store the map instance so other effects can access it.
     mapRef.current = map;
@@ -193,19 +202,25 @@ export default function CollisionsMap({ rows }: Props) {
 
 
       //
-      // Improve UX by showing a pointer cursor over clickable clusters.
+      // Improve UX by showing a pointer cursor over clickable clusters and points
       //
       map.on("mouseenter", "clusters", () => {
         map.getCanvas().style.cursor = "pointer";
       });
-
       map.on("mouseleave", "clusters", () => {
         map.getCanvas().style.cursor = "";
       });
-
-      map.on("error", (e) => {
-        console.error("MAP ERROR", e.error);
+      map.on("mouseenter", "unclustered-point", () => {
+        map.getCanvas().style.cursor = "pointer";
       });
+      map.on("mouseleave", "unclustered-point", () => {
+        map.getCanvas().style.cursor = "";
+      });
+
+      // Enable for debugging on dev, comment out for production
+      //map.on("error", (e) => {
+      //  console.error("MAP ERROR", e.error);
+      //});
 
       //
       // Clicking a cluster zooms into that cluster.
@@ -258,6 +273,79 @@ export default function CollisionsMap({ rows }: Props) {
         });
       });
 
+      //
+      // Clicking an individual collision point shows details.
+      //
+      map.on("click", "unclustered-point", (e) => {
+
+        const feature = e.features?.[0];
+
+        if (!feature) return;
+
+
+        const properties = feature.properties;
+
+        if (!properties) return;
+
+
+        const coordinates = (
+          feature.geometry as Point
+        ).coordinates.slice() as [number, number];
+
+        const popup = document.createElement("div");
+
+        let killed_text='';
+        if (properties.pedestrians_fatal>0) {
+          killed_text=properties.pedestrians_fatal + " killed";
+        }
+        let injured_text='';
+        if (properties.pedestrians_injured>0) {
+          injured_text=properties.pedestrians_injured + " injured";
+        }
+        if (killed_text.length && injured_text.length) {
+          killed_text+=' and ';
+        }
+
+        popup.innerHTML = `
+          <div class="p-4 bg-white relative rounded-lg shadow-lg shadow-gray-500/50">
+            <h3 class="font-bold text-base mt-[24px]">
+              ${properties.title}
+            </h3>
+            <p class="text-sm my-3">
+              ${properties.location}<br />
+              At ${properties.collision_date} ${properties.collision_timeofday}<br />
+            </p>
+            <p class="text-base my-4">
+              ${killed_text}${injured_text}
+            </p>
+            <p class="absolute right-[30px] bottom-[30px]">
+              <a 
+                href="${properties.url}" 
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-4 py-2 my-4 rounded-sm bg-blue-400 text-white text-sm uppercase"
+              >
+                Source &raquo;
+              </a>
+            </p>
+          </div>
+        `;
+
+        new Popup({
+          focusAfterOpen: false,
+        })
+          .setLngLat(coordinates)
+          .setDOMContent(popup)
+          .addTo(map);
+        
+        map.easeTo({
+          center: coordinates,
+          offset: [0, -120],
+          duration: 1000,
+          essential: true,
+        });
+
+      });
 
       //
       // Signal that MapLibre is fully initialized.
@@ -345,7 +433,7 @@ export default function CollisionsMap({ rows }: Props) {
     <div className="w-full h-[500px] relative rounded-lg overflow-hidden border border-gray-400">
       <div
         ref={mapContainer}
-        className="w-full h-[500px]"
+        className="w-full h-[500px] rounded-lg"
       />
     </div>
   );
@@ -378,6 +466,12 @@ function buildData(rows: LocationRow[]): FeatureCollection<Point> {
 
         properties: {
           title: row.title,
+          url: row.url,
+          location: row.location,
+          collision_date: row.collision_date,
+          collision_timeofday: row.collision_timeofday,
+          pedestrians_injured: row.pedestrians_injured,
+          pedestrians_fatal: row.pedestrians_fatal,
         },
       })
     ),

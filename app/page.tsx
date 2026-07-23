@@ -25,7 +25,7 @@ export default async function Home({ searchParams }: MapSearchProps) {
           <main className="flex-1 flex flex-col gap-6 mx-4">
             <div className="flex-1 w-full flex flex-col gap-12">
               <div className="w-full">
-                <Suspense key="supabase-view-collisions-stream" fallback={<p>Loading data...</p>}>
+                <Suspense key="supabase-view-collisions-stream" fallback={<p className="w-full h-[500px] bg-gray-200 rounded-lg flex justify-center items-center"><img src="/loading.gif" alt="Loading..." className="w-[32px] h-auto center" /></p>}>
                   <CollisionsMapPage searchParams={searchParams} />
                 </Suspense>
               </div>

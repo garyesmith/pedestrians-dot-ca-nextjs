@@ -8,8 +8,8 @@ const CollisionsMap = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div>
-        Loading map...
+      <div className="w-full h-[500px] bg-gray-200 rounded-lg flex justify-center items-center">
+        <img src="/loading.gif" alt="Loading..." className="w-[32px] h-auto center" />
       </div>
     ),
   }

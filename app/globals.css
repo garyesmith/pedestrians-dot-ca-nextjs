@@ -79,3 +79,18 @@
 .rdp-root .rdp-range_middle {
   background-color: #efefef;
 }
+
+/* maplibre popup wrapper overrides */
+.maplibregl-popup,
+.maplibregl-popup-content {
+  padding: 0 !important;
+  background-color: transparent !important;
+  max-width: 85vw !important;
+  width: 500px;
+  border-radius: 12px;
+}
+.maplibregl-popup-close-button {
+  top: 16px !important;
+  right: 16px !important;
+  font-size: 22px !important;
+}
