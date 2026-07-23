@@ -55,6 +55,10 @@ export default function CollisionsMap({ rows }: Props) {
 
       // Disable default tile fading animation.
       fadeDuration: 0,
+
+      // Prevent validation of JSON every time
+      validateStyle: false,
+
     });
 
     // Adds zoom controls and compass controls.
