@@ -342,7 +342,7 @@ export default function CollisionsMap({ rows }: Props) {
     <div className="w-full h-[500px] relative rounded-lg overflow-hidden border border-gray-400">
       <div
         ref={mapContainer}
-        className="w-full h-full"
+        className="w-full h-[500px]"
       />
     </div>
   );
