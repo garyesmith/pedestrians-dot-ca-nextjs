@@ -59,12 +59,13 @@ export default function CollisionsMap({ rows }: Props) {
       // Prevent validation of JSON every time
       validateStyle: false,
 
-      // Limit the map to only the area around Ontario
-      //maxBounds: [
-      //  [-100.0, 40.0], // Southwest coordinates 
-      //  [-69.0, 58.0]   // Northeast coordinates
-      //],
+    });
 
+    map.once("load", () => {
+      map.setMaxBounds([
+        [-100.0, 40.0],
+        [-69.0, 58.0],
+      ]);
     });
 
     // Adds zoom controls and compass controls.
