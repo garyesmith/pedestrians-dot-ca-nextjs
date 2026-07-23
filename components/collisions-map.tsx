@@ -6,6 +6,7 @@ import {
   NavigationControl,
   LngLatBounds,
   GeoJSONSource,
+  prewarm,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { LocationRow } from "@/lib/locations-type";
@@ -15,12 +16,14 @@ import type {
   Point,
 } from "geojson";
 
+prewarm();
+
 type Props = {
   rows: LocationRow[];
 };
 
 export default function CollisionsMap({ rows }: Props) {
-  
+
   // Holds the DOM element where MapLibre will render the map.
   const mapContainer = useRef<HTMLDivElement>(null);
 
@@ -43,8 +46,8 @@ export default function CollisionsMap({ rows }: Props) {
     const map = new Map({
       container: mapContainer.current,
 
-      // Base map style.
-      style: "https://tiles.openfreemap.org/styles/liberty",
+      // Base map style (original source: https://tiles.openfreemap.org/styles/liberty)
+      style: "maps/liberty.json", 
 
       // Initial camera position before fitting to data.
       center: [-79.347, 43.651],
