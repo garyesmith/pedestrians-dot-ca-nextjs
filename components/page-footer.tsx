@@ -1,23 +1,29 @@
-
-import { ThemeSwitcher } from "@/components/theme-switcher";
-
 const year = new Date().getFullYear();
 
 export default function PageFooter() {
     return (
         <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-xs gap-8 py-16">
           <p>
-            &copy; {year} Gary Smith. Powered by{" "}
-            <a
-              href="https://supabase.com/?utm_source=create-next-app&utm_medium=template&utm_term=nextjs"
-              target="_blank"
+            &copy; {year} by Gary Smith&nbsp;&bull;&nbsp;<a
+              href="./about"
               className="font-bold hover:underline"
               rel="noreferrer"
             >
-              Supabase
+              About
+            </a>&nbsp;&bull;&nbsp;<a
+              href="./privacy-policy"
+              className="font-bold hover:underline"
+              rel="noreferrer"
+            >
+              Privacy Policy
+            </a>&nbsp;&bull;&nbsp;<a
+              href="./privacy-policy#terms-of-use"
+              className="font-bold hover:underline"
+              rel="noreferrer"
+            >
+              Terms of Use
             </a>
           </p>
-          <ThemeSwitcher />
         </footer>
     );
 }
