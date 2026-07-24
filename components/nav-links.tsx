@@ -7,7 +7,7 @@ interface NavLinkProps {
   currPage: string; 
 }
 
-export function NavLinks({currPage}: NavLinkProps) {
+export default function NavLinks({currPage}: NavLinkProps) {
 
     const [navIsOpen, setNavIsOpen] = useState(false);
 
