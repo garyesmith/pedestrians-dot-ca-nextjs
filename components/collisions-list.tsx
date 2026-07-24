@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { LocationRow } from "@/lib/locations-type";
 import { format, formatDistanceToNow } from 'date-fns';
 
@@ -17,6 +17,17 @@ export default function CollisionsList({
     const [selectedId, setSelectedId] =
         useState<string | null>(null);
 
+    // track a visible count to show only some elements in the list at a time
+    // (this value increments when the 'more' button below is clicked.)
+    const ITEMS_PER_PAGE:number=10;
+    const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
+
+    // whenever the rows data changes, reset the visible count
+    useEffect(() => {
+      setVisibleCount(ITEMS_PER_PAGE);
+    }, [rows]);
+
+    // some simple calcs to determine the total pedestrians injured and killed
     let totalInjured = 0;
     let totalFatal = 0;
     rows.forEach((row) => {
@@ -34,8 +45,8 @@ export default function CollisionsList({
                 {!!rows.length && <span>in {rows.length} collision{rows.length>1 && <span>s</span>}.</span>}
               </h2>
         </div>
-        <div className="w-full bg-white border border-gray-200 rounded-lg mt-5">
-          {rows.map((row) => (
+        <div className="w-full bg-gray-100 border border-gray-300 rounded-lg mt-5">
+          {rows.slice(0, visibleCount).map((row) => (
             <div
               key={row.id}
               onClick={() => {
@@ -73,6 +84,17 @@ export default function CollisionsList({
               </p>
             </div>
           ))}
+
+          {visibleCount < rows.length && (
+            <div className="flex justify-center items-center w-full h-auto my-12">
+              <button 
+                onClick={() => setVisibleCount((count) => count + ITEMS_PER_PAGE)}
+                className="text-white px-5 py-1 rounded-md bg-blue-400 hover:bg-blue-500 cursor-pointer"
+              >
+                MORE ▼
+              </button>
+            </div>
+          )}
         </div>
       </>
     );
