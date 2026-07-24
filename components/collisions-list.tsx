@@ -38,9 +38,13 @@ export default function CollisionsList({
           {rows.map((row) => (
             <div
               key={row.id}
-              onClick={() =>
-                onSelectMarker(row.id)
-              }
+              onClick={() => {
+                window.scrollTo({
+                  top: 0,
+                  behavior: "smooth",
+                });
+                onSelectMarker(row.id);
+              }}
               className={`
                 w-full 
                 cursor-pointer

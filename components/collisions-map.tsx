@@ -144,12 +144,14 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
           "circle-color": [
             "step",
             ["get", "point_count"],
-            "#51bbd6",
+            "orange",
             50,
-            "#f1f075",
+            "orange",
             200,
-            "#f28cb1",
+            "orange",
           ],
+          "circle-stroke-width": 1,
+          "circle-stroke-color": "brown",
 
           // Increase cluster size for larger groups.
           "circle-radius": [
@@ -197,9 +199,9 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
 
         paint: {
           "circle-color": "orange",
-          "circle-radius": 8,
+          "circle-radius": 10,
           "circle-stroke-width": 1,
-          "circle-stroke-color": "#fff",
+          "circle-stroke-color": "brown",
         },
       });
 
@@ -459,7 +461,7 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
           At ${properties.collision_date} ${properties.collision_timeofday}<br />
         </p>
         <p class="text-base my-4">
-          ${killed_text}${injured_text}
+          <span class="text-red-600">${killed_text}</span><span class="text-orange-600">${injured_text}</span>
         </p>
         <p class="absolute right-[30px] bottom-[30px]">
           <a 
