@@ -19,7 +19,7 @@ export default async function PrivacyPolicyPage() {
             <ol>
                 <li className="my-6 text-lg"><b>No Warranty</b><br />The Site is provide on an As-Is Basis, without any guarantee or warranty. All content on the Site is provided for informational purposes only. The Site is not responsible for any content innacuracies, technical failures, system outages, or other errors that may occur, nor is the Site responsible for the content hosted on external servers, even when referenced directly by links.</li>
                 <li className="my-6 text-lg"><b>No Liability</b><br />The Site is not responsible for any financial losses or other losses resulting from the usage of the Site, its services, its systems, or its content.</li>
-                <li className="my-6 text-lg"><b>Endorsements and Affiliations</b><br />Links from the Site to external third-party news articles, or to other third-party servers, does not imply any official endorsement, affiliation, or arrangement. Ownership of all external content referenced through links is the property of the original authors.</li>
+                <li className="my-6 text-lg"><b>Endorsements and Affiliations</b><br />Links from the Site to external third-party news articles, or to other third-party servers, does not imply any official endorsement, affiliation, or other arrangement. Ownership of all external content referenced through links remains the property of the original creators.</li>
             </ol>
         </div>
     );
