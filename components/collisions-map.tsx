@@ -21,15 +21,19 @@ prewarm();
 
 type Props = {
   rows: LocationRow[];
+  selectedMarkerId: string | null;
 };
 
-export default function CollisionsMap({ rows }: Props) {
+export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
 
   // Holds the DOM element where MapLibre will render the map.
   const mapContainer = useRef<HTMLDivElement>(null);
 
   // Keeps the MapLibre instance alive across React renders.
   const mapRef = useRef<Map | null>(null);
+
+  // Track open popups
+  const popupRef = useRef<Popup | null>(null);
 
   // Tracks whether the map style, source, and layers have finished initializing.
   // This prevents React effects from trying to update MapLibre before it is ready.
@@ -282,68 +286,7 @@ export default function CollisionsMap({ rows }: Props) {
 
         if (!feature) return;
 
-
-        const properties = feature.properties;
-
-        if (!properties) return;
-
-
-        const coordinates = (
-          feature.geometry as Point
-        ).coordinates.slice() as [number, number];
-
-        const popup = document.createElement("div");
-
-        let killed_text='';
-        if (properties.pedestrians_fatal>0) {
-          killed_text=properties.pedestrians_fatal + " killed";
-        }
-        let injured_text='';
-        if (properties.pedestrians_injured>0) {
-          injured_text=properties.pedestrians_injured + " injured";
-        }
-        if (killed_text.length && injured_text.length) {
-          killed_text+=' and ';
-        }
-
-        popup.innerHTML = `
-          <div class="p-4 bg-white relative rounded-lg shadow-lg shadow-gray-500/50">
-            <h3 class="font-bold text-base mt-[24px]">
-              ${properties.title}
-            </h3>
-            <p class="text-sm my-3">
-              ${properties.location}<br />
-              At ${properties.collision_date} ${properties.collision_timeofday}<br />
-            </p>
-            <p class="text-base my-4">
-              ${killed_text}${injured_text}
-            </p>
-            <p class="absolute right-[30px] bottom-[30px]">
-              <a 
-                href="${properties.url}" 
-                target="_blank"
-                rel="noopener noreferrer"
-                class="px-4 py-2 my-4 rounded-sm bg-blue-400 text-white text-sm uppercase"
-              >
-                Source &raquo;
-              </a>
-            </p>
-          </div>
-        `;
-
-        new Popup({
-          focusAfterOpen: false,
-        })
-          .setLngLat(coordinates)
-          .setDOMContent(popup)
-          .addTo(map);
-        
-        map.easeTo({
-          center: coordinates,
-          offset: [0, -120],
-          duration: 1000,
-          essential: true,
-        });
+        openCollisionPopup(feature as Feature<Point>);
 
       });
 
@@ -366,7 +309,48 @@ export default function CollisionsMap({ rows }: Props) {
 
   }, []);
 
+  // watch for rows prop changing (when filtering is applied) and when it does, close any open popups
+  useEffect(() => {
+    closeCollisionPopup();
+  }, [rows]);
 
+  // watch for selectedMarkerId changing from parent (initiated by CollisionsList component)
+  useEffect(() => {
+    if (!selectedMarkerId || !mapReady) return;
+
+    const row = rows.find(
+      (r) => r.id === selectedMarkerId
+    );
+
+    if (!row) {
+      console.log("Could not find row for id", selectedMarkerId);
+      return;
+    }
+
+    const feature: Feature<Point> = {
+      type: "Feature",
+      geometry: {
+        type: "Point",
+        coordinates: [
+          row.longitude,
+          row.latitude,
+        ],
+      },
+      properties: {
+        id: row.id,
+        title: row.title,
+        url: row.url,
+        location: row.location,
+        collision_date: row.collision_date,
+        collision_timeofday: row.collision_timeofday,
+        pedestrians_injured: row.pedestrians_injured,
+        pedestrians_fatal: row.pedestrians_fatal,
+      },
+    };
+
+    openCollisionPopup(feature);
+
+  }, [selectedMarkerId, mapReady, rows]);
 
   // Update GeoJSON whenever the parent changes rows.
   // This does NOT recreate the source or layers.
@@ -427,7 +411,84 @@ export default function CollisionsMap({ rows }: Props) {
 
   }, [rows, mapReady]);
 
+  function closeCollisionPopup() {
+    popupRef.current?.remove();
+    popupRef.current = null;
+  }
+  
+  function openCollisionPopup(feature: Feature<Point>) {
 
+    const map = mapRef.current;
+
+    if (!map) return;
+
+    // close any existing popup
+    if (popupRef.current) {
+      closeCollisionPopup()
+    }
+
+    const properties = feature.properties;
+
+    if (!properties) return;
+
+    const coordinates = (
+      feature.geometry as Point
+    ).coordinates.slice() as [number, number];
+
+    const popup = document.createElement("div");
+
+    let killed_text='';
+    if (properties.pedestrians_fatal>0) {
+      killed_text=properties.pedestrians_fatal + " killed";
+    }
+    let injured_text='';
+    if (properties.pedestrians_injured>0) {
+      injured_text=properties.pedestrians_injured + " injured";
+    }
+    if (killed_text.length && injured_text.length) {
+      killed_text+=' and ';
+    }
+
+    popup.innerHTML = `
+      <div class="p-4 bg-white relative rounded-lg shadow-lg shadow-gray-500/50">
+        <h3 class="font-bold text-base mt-[24px]">
+          ${properties.title}
+        </h3>
+        <p class="text-sm my-3">
+          ${properties.location}<br />
+          At ${properties.collision_date} ${properties.collision_timeofday}<br />
+        </p>
+        <p class="text-base my-4">
+          ${killed_text}${injured_text}
+        </p>
+        <p class="absolute right-[30px] bottom-[30px]">
+          <a 
+            href="${properties.url}" 
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-2 my-4 rounded-sm bg-blue-400 text-white text-sm uppercase"
+          >
+            Source &raquo;
+          </a>
+        </p>
+      </div>
+    `;
+
+    popupRef.current = new Popup({
+      focusAfterOpen: false,
+    })
+      .setLngLat(coordinates)
+      .setDOMContent(popup)
+      .addTo(map);
+    
+    map.easeTo({
+      center: coordinates,
+      offset: [0, -120],
+      duration: 1000,
+      essential: true,
+    });
+
+  }
 
   return (
     <div className="w-full h-[340px] md:h-[500px] relative rounded-lg overflow-hidden border border-gray-400">
@@ -465,6 +526,7 @@ function buildData(rows: LocationRow[]): FeatureCollection<Point> {
         },
 
         properties: {
+          id: row.id,
           title: row.title,
           url: row.url,
           location: row.location,

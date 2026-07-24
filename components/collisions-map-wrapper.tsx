@@ -2,6 +2,9 @@
 
 import dynamic from "next/dynamic";
 import { LocationRow } from "@/lib/locations-type";
+import CollisionsMapFilter from "@/components/collisions-map-filter";
+import CollisionsList from "@/components/collisions-list";
+import { useState } from "react";
 
 const CollisionsMap = dynamic(
   () => import("./collisions-map"),
@@ -17,12 +20,21 @@ const CollisionsMap = dynamic(
 
 type Props = {
   rows: LocationRow[];
+  cities: any[];
 };
 
 export default function CollisionsMapWrapper({
   rows,
+  cities
 }: Props) {
+
+  const [selectedMarkerId, setSelectedMarkerId] = useState<string | null>(null);
+  
   return (
-    <CollisionsMap rows={rows} />
+    <>
+      <CollisionsMap rows={rows} selectedMarkerId={selectedMarkerId} />
+      <CollisionsMapFilter cities={cities} />
+      <CollisionsList rows={rows} onSelectMarker={setSelectedMarkerId} />
+    </>
   );
 }

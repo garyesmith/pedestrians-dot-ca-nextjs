@@ -6,10 +6,12 @@ import { format, formatDistanceToNow } from 'date-fns';
 
 type Props = {
   rows: LocationRow[];
+  onSelectMarker: Function;
 };
 
 export default function CollisionsList({
   rows,
+  onSelectMarker
 }: Props) {
 
     const [selectedId, setSelectedId] =
@@ -37,7 +39,7 @@ export default function CollisionsList({
             <div
               key={row.id}
               onClick={() =>
-                setSelectedId(row.id)
+                onSelectMarker(row.id)
               }
               className={`
                 w-full 

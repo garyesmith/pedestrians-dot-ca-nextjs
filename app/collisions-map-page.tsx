@@ -1,6 +1,4 @@
 import CollisionsMapWrapper from "@/components/collisions-map-wrapper";
-import CollisionsMapFilter from "@/components/collisions-map-filter";
-import CollisionsList from "@/components/collisions-list";
 import { createClient } from "@/lib/supabase/server";
 import { MapSearchProps} from "@/lib/mapsearchprops-interface";
 
@@ -93,9 +91,7 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
 
     return (
         <>
-            <CollisionsMapWrapper rows={locations} />
-            <CollisionsMapFilter cities={cities} />
-            <CollisionsList rows={locations} />
+            <CollisionsMapWrapper rows={locations} cities={cities} />
         </>
     );
 }
