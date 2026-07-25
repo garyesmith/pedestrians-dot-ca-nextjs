@@ -89,7 +89,7 @@ export default function CollisionsList({
             <div className="flex justify-center items-center w-full h-auto my-12">
               <button 
                 onClick={() => setVisibleCount((count) => count + ITEMS_PER_PAGE)}
-                className="text-white px-5 py-1 rounded-md bg-blue-400 hover:bg-blue-500 cursor-pointer"
+                className="text-white px-6 py-2 rounded-md bg-blue-400 hover:bg-blue-500 cursor-pointer"
               >
                 MORE ▼
               </button>
