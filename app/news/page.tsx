@@ -22,7 +22,7 @@ export default async function NewsPage() {
 
     return (
         <>
-            <h1 className="font-heading font-bold text-4xl my-4">News Feed</h1>
+            <h1 className="font-heading font-bold text-3xl my-4">News Feed</h1>
             <p className="text-base my-4">Recent news articles related to pedestrian safety and infrastructure.</p>
             {data.map((article) => (
                 <div key={article.id} className="pt-4 border-top border-gray-200">

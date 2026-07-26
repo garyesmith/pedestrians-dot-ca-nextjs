@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { LocationRow } from "@/lib/locations-type";
 import formatFancyDate from "@/lib/format-fancy-date";
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
-import FatalityInjurySummary from "@/components/fatality-injury-summary";
+import FatalityInjuryCounts from "@/components/fatality-injury-counts";
 import Link from "next/link";
 
 type Props = {
@@ -63,24 +63,23 @@ export default function CollisionsList({
               `}
             >           
               <div className="w-full">
-                <h2 className="font-heading text-2xl m-0 font-bold text-balance">
+                <h2 className="font-heading text-xl md:text-2xl m-0 font-bold text-pretty">
                   {row.title}
                 </h2>
-                <p className="text-xl text-balance flex flex-col md:flex-row md:items-center mt-1">
+                <p className="text-xl text-lg md:text-xl flex flex-col md:flex-row md:items-center mt-1 text-pretty">
                   <span className="inline-flex items-center md:mr-2">Incident at {row.location.replace(', ON, Canada','')}.</span>
                 </p>
-                <p className="text-lg text-balance flex flex-col md:flex-row md:items-center mt-1">
-                  {formatFancyDate(row.collision_date)} via {getDomainFromUrl(row.url)}.&nbsp; <FatalityInjurySummary row={row} />
+                <p className="text-lg text-base md:text-lg flex flex-col md:flex-row md:items-center mt-2">
+                  {formatFancyDate(row.collision_date)} via {getDomainFromUrl(row.url)}.&nbsp; <FatalityInjuryCounts row={row} />
                 </p>
-                <p className="text-sm uppercase m-0 mt-2">
+                <p className="text-lg m-0 mt-0 md:mt-2">
                   <span className="whitespace-nowrap mr-5">
                     <Link href={row.url} 
                       target="_blank" 
                       className="hover:underline! text-sky-700">
-                        Read Source
+                        Read
                     </Link>&nbsp;<img src="./icon-new-tab.png" alt="Opens in new tab" className="w-[14px] h-auto inline" />
                   </span>
-                  <br className="block sm:hidden" />
                   <span className="whitespace-nowrap">
                     <Link href="#" 
                       className="hover:underline! text-sky-700"
@@ -91,7 +90,7 @@ export default function CollisionsList({
                         });
                         onSelectMarker(row.id);
                       }}
-                    >View Map</Link>&nbsp;<img src="./icon-geolocate.png" alt="View on map" className="w-[14px] h-auto inline" />
+                    >Map</Link>&nbsp;<img src="./icon-geolocate.png" alt="View on map" className="w-[14px] h-auto inline" />
                   </span>
                 </p>
               </div>
@@ -102,9 +101,9 @@ export default function CollisionsList({
             <div className="flex justify-center items-center w-full h-auto my-12">
               <button 
                 onClick={() => setVisibleCount((count) => count + ITEMS_PER_PAGE)}
-                className="text-white px-6 py-2 rounded-md bg-sky-600 hover:bg-sky-700 cursor-pointer"
+                className="text-white text-sm md:text-base px-6 py-2 rounded-md bg-sky-600 hover:bg-sky-700 cursor-pointer"
               >
-                MORE ▼
+                MORE &nbsp;▼
               </button>
             </div>
           )}

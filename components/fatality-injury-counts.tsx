@@ -6,7 +6,7 @@ type SummaryProps = {
   row: LocationRow;
 };
 
-export default function FatalityInjurySummary({ row }: SummaryProps) {
+export default function FatalityInjuryCounts({ row }: SummaryProps) {
 
     return (
         <>

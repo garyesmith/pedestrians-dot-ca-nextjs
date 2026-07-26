@@ -256,27 +256,9 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
         // needs help narrowing the geometry type.
         const point = feature.geometry as Point;
 
+        // Smoothly move the camera toward the cluster
+        zoomToMapPoint(map, point, expansionZoom);
 
-        // Smoothly move the camera toward the cluster.
-        map.flyTo({
-          center: point.coordinates as [number, number],
-
-          // Add extra zoom beyond the minimum expansion zoom
-          // so users clearly see the points separate.
-          zoom: Math.min(expansionZoom + 2, 18),
-
-          speed: 0.8,
-          curve: 1.4,
-
-          // Longer animation feels better for map navigation.
-          duration: 1500,
-
-          // Allows animation even when browser prefers reduced motion.
-          essential: true,
-
-          // Keeps the target away from map edges.
-          padding: 80,
-        });
       });
 
       //
@@ -320,6 +302,8 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
   useEffect(() => {
     if (!selectedMarkerId || !mapReady) return;
 
+    const map = mapRef.current;
+
     const row = rows.find(
       (r) => r.id === selectedMarkerId
     );
@@ -350,7 +334,11 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
       },
     };
 
+    const point = feature.geometry as Point;
+    
     openCollisionPopup(feature);
+    zoomToMapPoint(map, point, 8);
+    
 
   }, [selectedMarkerId, mapReady, rows]);
 
@@ -540,4 +528,28 @@ function buildData(rows: LocationRow[]): FeatureCollection<Point> {
       })
     ),
   };
+}
+
+// zoom to point on map
+function zoomToMapPoint(map:Map | null, point:Point, expansionZoom:number) {
+    if (map === null) return;
+    map.flyTo({
+      center: point.coordinates as [number, number],
+
+      // Add extra zoom beyond the minimum expansion zoom
+      // so users clearly see the points separate.
+      zoom: Math.min(expansionZoom + 2, 18),
+
+      speed: 0.8,
+      curve: 1.4,
+
+      // Longer animation feels better for map navigation.
+      duration: 1500,
+
+      // Allows animation even when browser prefers reduced motion.
+      essential: true,
+
+      // Keeps the target away from map edges.
+      padding: 80,
+    });
 }
