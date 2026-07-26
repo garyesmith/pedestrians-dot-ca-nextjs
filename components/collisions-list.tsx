@@ -2,7 +2,10 @@
 
 import { useState, useEffect } from "react";
 import { LocationRow } from "@/lib/locations-type";
-import { format, formatDistanceToNow } from 'date-fns';
+import formatFancyDate from "@/lib/format-fancy-date";
+import { getDomainFromUrl } from "@/lib/get-domain-from-url";
+import FatalityInjurySummary from "@/components/fatality-injury-summary";
+import Link from "next/link";
 
 type Props = {
   rows: LocationRow[];
@@ -38,50 +41,60 @@ export default function CollisionsList({
     return (
       <>
         <div className="w-full bg-orange-100 border border-orange-200 font-heading rounded-lg p-5 mt-5">
-              <h2 className="heading-text">
+              <h2 className="heading-text text-lg">
                 {!!totalFatal && <span>{totalFatal} pedestrian{totalFatal>1 && <span>s</span>} killed </span>}
                 {(!!totalFatal && !!totalInjured) && <span>and </span>}
                 {!!totalInjured && <span>{totalInjured} pedestrian{totalInjured>1 && <span>s</span>} injured </span>}
                 {!!rows.length && <span>in {rows.length} collision{rows.length>1 && <span>s</span>}.</span>}
               </h2>
         </div>
-        <div className="w-full bg-gray-100 border border-gray-300 rounded-lg mt-5">
-          {rows.slice(0, visibleCount).map((row) => (
+        <div className="w-full mt-5 overflow-hidden">
+          {rows.slice(0, visibleCount).map((row, index) => (
             <div
               key={row.id}
-              onClick={() => {
-                window.scrollTo({
-                  top: 0,
-                  behavior: "smooth",
-                });
-                onSelectMarker(row.id);
-              }}
               className={`
                 w-full 
-                cursor-pointer
-                py-3
-                px-5
-                bg-transparent
-                border-b
-                last:border-none
-                border-gray-300
+                h-auto
+                p-5
                 flex
                 flex-row
                 gap-5
                 md:gap-3
-                ${
-                  selectedId === row.id
-                    ? "bg-blue-100"
-                    : "hover:bg-blue-200"
-                }
               `}
-            >
-              <h2 className="basis-[11%] font-heading text-md m-0 font-normal">{format(row.collision_date, 'MMM d, yyyy')}</h2>
-              <h2 className="basis-[80%] font-heading text-md m-0 font-bold">{row.title}</h2>
-              <p className="basis-[9%] m-0 mt-2">
-                {row.pedestrians_injured>0 && <span className="uppercase float-right m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.pedestrians_injured }).map((_, index) => (<img key={index} src="/walk-orange.svg" alt="Pedestrianjured" className="h-4 w-auto mx-0 px-0" />))}</span> }
-                {row.pedestrians_fatal>0 && <span className="uppercase float-right m-0 p-0 mr-4 inline-flex items-middle gap-1 font-heading text-sm">{Array.from({ length: row.pedestrians_fatal }).map((_, index) => (<img key={index} src="/walk-red.svg" alt="Pedestrian" className="h-4 w-auto mx-0 px-0" />))}</span> }
-              </p>
+            >           
+              <div className="w-full">
+                <h2 className="font-heading text-2xl m-0 font-bold text-balance">
+                  {row.title}
+                </h2>
+                <p className="text-xl text-balance flex flex-col md:flex-row md:items-center mt-1">
+                  <span className="inline-flex items-center md:mr-2">Incident at {row.location.replace(', ON, Canada','')}.</span>
+                </p>
+                <p className="text-lg text-balance flex flex-col md:flex-row md:items-center mt-1">
+                  {formatFancyDate(row.collision_date)} via {getDomainFromUrl(row.url)}.&nbsp; <FatalityInjurySummary row={row} />
+                </p>
+                <p className="text-sm uppercase m-0 mt-2">
+                  <span className="whitespace-nowrap mr-5">
+                    <Link href={row.url} 
+                      target="_blank" 
+                      className="hover:underline! text-sky-700">
+                        Read Source
+                    </Link>&nbsp;<img src="./icon-new-tab.png" alt="Opens in new tab" className="w-[14px] h-auto inline" />
+                  </span>
+                  <br className="block sm:hidden" />
+                  <span className="whitespace-nowrap">
+                    <Link href="#" 
+                      className="hover:underline! text-sky-700"
+                      onClick={() => {
+                        window.scrollTo({
+                          top: 0,
+                          behavior: "smooth",
+                        });
+                        onSelectMarker(row.id);
+                      }}
+                    >View Map</Link>&nbsp;<img src="./icon-geolocate.png" alt="View on map" className="w-[14px] h-auto inline" />
+                  </span>
+                </p>
+              </div>
             </div>
           ))}
 
@@ -89,7 +102,7 @@ export default function CollisionsList({
             <div className="flex justify-center items-center w-full h-auto my-12">
               <button 
                 onClick={() => setVisibleCount((count) => count + ITEMS_PER_PAGE)}
-                className="text-white px-6 py-2 rounded-md bg-blue-400 hover:bg-blue-500 cursor-pointer"
+                className="text-white px-6 py-2 rounded-md bg-sky-600 hover:bg-sky-700 cursor-pointer"
               >
                 MORE ▼
               </button>

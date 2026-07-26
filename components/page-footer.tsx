@@ -4,16 +4,10 @@ export default function PageFooter() {
     return (
         <footer className="w-full flex items-center justify-center border-t mx-auto text-center text-base md:text-sm gap-8 py-16">
           <p>
-            &copy; {year} &nbsp;by Gary Smith
+            <span>&copy; {year} &nbsp;by Gary Smith</span>
             <br className="block md:hidden my-2" />
             <span className="hidden md:inline">&nbsp;&bull;&nbsp;</span>
             <a
-              href="./about"
-              className="font-bold hover:underline"
-              rel="noreferrer"
-            >
-              About
-            </a>&nbsp;&bull;&nbsp;<a
               href="./privacy-policy"
               className="font-bold hover:underline"
               rel="noreferrer"

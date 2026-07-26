@@ -2,7 +2,7 @@
 import { createClient } from "@/lib/supabase/server";
 import Link from "next/link";
 import { format, formatDistanceToNow } from 'date-fns';
-import React from "react";
+import { getDomainFromUrl } from "@/lib/get-domain-from-url"
 
 export default async function NewsPage() {
     
@@ -20,10 +20,6 @@ export default async function NewsPage() {
         throw new Error(`Failed to fetch news: ${newsError.message}`);
     }
 
-    function getDomain(url:string) {
-        return url.replace("https://","").split('/')[0];
-    }
-
     return (
         <>
             <h1 className="font-heading font-bold text-4xl my-4">News Feed</h1>
@@ -35,7 +31,7 @@ export default async function NewsPage() {
                             {article.title}
                         </Link>
                     </h2>
-                    <p>{format(article.created_at, 'MMM d, yyyy')} via {getDomain(article.url)}</p>
+                    <p>{format(article.created_at, 'MMM d, yyyy')} from {getDomainFromUrl(article.url)}</p>
                 </div>
             ))}
         </>
