@@ -50,7 +50,12 @@ export async function getArticleThumb(articleId:string, articleUrl:string) {
 
     console.log("Got og:image = " + originalImgUrl);
 
-    const baseUrl = process.env.VERCEL_URL ?? "http://localhost:3000";
+    let baseUrl="";
+    if (process.env.VERCEL_URL) {
+        baseUrl = `https://${process.env.VERCEL_URL}`;
+    } else {
+        baseUrl = "http://localhost:3000";
+    }
     
     // if found, call the local API endpoint to download the original image, resize it to 250x250,
     // upload it to the Supabase file storage, stash its URL in the supabase article's record
