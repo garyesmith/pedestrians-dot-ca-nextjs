@@ -57,6 +57,8 @@ export async function getArticleThumb(articleId:string, articleUrl:string) {
         baseUrl = "http://localhost:3000";
     }
     
+    console.log("baseUrl="+baseUrl);
+
     // if found, call the local API endpoint to download the original image, resize it to 250x250,
     // upload it to the Supabase file storage, stash its URL in the supabase article's record
     try {
@@ -75,8 +77,10 @@ export async function getArticleThumb(articleId:string, articleUrl:string) {
         const data = (await response.json()) as ResizeImageResponse | ErrorResponse;
 
       if ('success' in data && data.success) {
+        console.log("resize-image API call succeeded.");
         return data.publicUrl;
       } else {
+        console.log("resize-image API call failed.");
         return '';
       }
 
