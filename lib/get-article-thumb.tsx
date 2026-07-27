@@ -15,16 +15,10 @@ interface ErrorResponse {
   error: string;
 }
 
-function getBaseUrl() {
-  if (typeof window !== "undefined") return "";
-  if (process.env.VERCEL_URL) return `https://${process.env.VERCEL_URL}`;
-  return `http://localhost:3000`;
-}
-
 export async function getArticleThumb(articleId:string, articleUrl:string) {
     
     console.log("articleUrl="+articleUrl);
-    console.log('VERCEL URL is ' + getBaseUrl());
+    console.log('VERCEL URL is ' + process.env.VERCEL_URL)
 
     let originalImgUrl:string = "";
 
@@ -59,10 +53,14 @@ export async function getArticleThumb(articleId:string, articleUrl:string) {
 
     console.log("Got og:image = " + originalImgUrl);
 
-    let baseUrl=getBaseUrl();
+    let baseUrl="";
+    if (process.env.VERCEL_URL) {
+        baseUrl = `https://${process.env.VERCEL_URL}`;
+    } else {
+        baseUrl = "http://localhost:3000";
+    }
     
-    console.log("baseUrl="+baseUrl);
-    console.log("API url="+`${baseUrl}/api/resize-image`);
+    console.log("Final baseUrl="+baseUrl);
 
     // if found, call the local API endpoint to download the original image, resize it to 250x250,
     // upload it to the Supabase file storage, stash its URL in the supabase article's record
