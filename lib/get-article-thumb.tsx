@@ -16,7 +16,7 @@ interface ErrorResponse {
 export async function getArticleThumb(articleId:string, articleUrl:string) {
     
     console.log("articleUrl="+articleUrl);
-    console.log('VERCEL URL is ' + process.env.VERCEL_URL)
+    console.log('DEPLOYED URL is ' + process.env.DEPLOYED_URL)
 
     let originalImgUrl:string = "";
 
@@ -51,12 +51,7 @@ export async function getArticleThumb(articleId:string, articleUrl:string) {
 
     console.log("Got og:image = " + originalImgUrl);
 
-    let baseUrl="";
-    if (process.env.VERCEL_URL) {
-        baseUrl = `https://${process.env.VERCEL_URL}`;
-    } else {
-        baseUrl = "http://localhost:3000";
-    }
+    let baseUrl=process.env.DEPLOYED_URL;
     
     console.log("Final baseUrl="+baseUrl);
 
