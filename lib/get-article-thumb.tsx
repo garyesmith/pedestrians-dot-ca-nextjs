@@ -1,7 +1,5 @@
 "use server";
 
-export const dynamic = 'force-dynamic';
-
 import * as cheerio from "cheerio";
 import { cookies } from "next/headers";
 
