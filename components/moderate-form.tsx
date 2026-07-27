@@ -1,5 +1,7 @@
 "use client";
 
+export const dynamic = 'force-dynamic';
+
 import { useActionState } from 'react'
 import { useState } from "react";
 import { submitModerateForm, FormState } from "@/lib/moderate-handler";
