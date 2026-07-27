@@ -37,7 +37,7 @@ export default async function ModerationPage({
               <h4 className="text-xl font-bold m-0 mt-2 mb-1 p-0"><a href={collision.url} target="_blank">{collision.title} ⇗</a></h4>
               <p className="text-md m-0 p-0">{format(collision.created_at, 'MMMM d, yyyy h:mm:ss a')} <i>({formatDistanceToNow(collision.created_at, { addSuffix: true })})</i></p>
               <hr className="mt-4 mb-2" />
-              <ModerateForm articleId={collision.id} />
+              <ModerateForm articleId={collision.id} articleUrl={collision.url} />
             </li>
           ))}
           {!collisions.length && 

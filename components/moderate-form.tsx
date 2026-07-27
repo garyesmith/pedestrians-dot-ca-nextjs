@@ -2,7 +2,8 @@
 
 import { useActionState } from 'react'
 import { useState } from "react";
-import { submitModerateForm, FormState } from "@/lib/moderate-handler"
+import { submitModerateForm, FormState } from "@/lib/moderate-handler";
+import { getArticleThumb } from '@/lib/get-article-thumb';
 import HideButton from '@/components/hide-button';
 import { geocodeAddress } from '@/lib/geocodio';
 import { useEffect } from "react";
@@ -10,6 +11,7 @@ import { useRouter } from "next/navigation";
 
 interface FormProps {
   articleId: string; 
+  articleUrl: string;
 }
 
 const initialState: FormState = {
@@ -26,7 +28,7 @@ interface geoLocation {
 
 type geoLocationList = geoLocation[];
 
-export function ModerateForm({ articleId }: FormProps) {
+export function ModerateForm({ articleId, articleUrl }: FormProps) {
 
   const router = useRouter();
 
@@ -40,11 +42,26 @@ export function ModerateForm({ articleId }: FormProps) {
 
   const [addressValue, setAddressValue] = useState("");
   const [cityValue, setCityValue] = useState("");
+  const [categoryValue, setCategoryValue] = useState("collision");
+  const [imageUrlValue, setImageUrlValue] = useState("");
   const [geoLat, setGeoLat] = useState("");
   const [geoLong, setGeoLong] = useState("");
   const [geoError, setGeoError] = useState("");
 
   const numericOptions = Array.from({ length: 10 }, (unused, i) => i);
+ 
+  const handleGetThumb = async () => {
+    console.log("Inside handleGetThumb()");
+    console.log("articleID="+articleId +" and articleUrl="+articleUrl);
+    const imageUrl = await getArticleThumb(articleId, articleUrl);
+    console.log("imageUrl="+imageUrl);
+    if (imageUrl != null && imageUrl.length) {
+      setImageUrlValue(imageUrl);
+    } else {
+      setImageUrlValue('/icon-error.png');
+    }
+
+  }
 
   const handleGeocodeAndCity = async () => {
     if (addressValue) {
@@ -94,6 +111,7 @@ export function ModerateForm({ articleId }: FormProps) {
             id="category"
             name="category"
             required
+            onChange={(e) => setCategoryValue(e.target.value)}
             className="m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded"
           >
             <option value="collision">Collision</option>
@@ -101,6 +119,19 @@ export function ModerateForm({ articleId }: FormProps) {
             <option value="other">Other</option>
           </select>
         </p>
+        {categoryValue=="news" &&
+        <div className="w-full my-3 clear-both h-[30px]">
+          <button
+            id="get_thumbnail"
+            name="get_thumbnail"
+            type="button"
+            onClick={handleGetThumb} 
+            className="bg-sky-500 hover:bg-sky-700 text-sm text-white font-bold py-1 px-2 rounded float-left"
+          >Get Thumbnail</button>
+          {imageUrlValue && <input id="image_url" name="image_url" type="hidden" disabled value={imageUrlValue} />}
+          {imageUrlValue && <img src={imageUrlValue} className="w-[28px] h-auto block float-left ml-2" />}
+        </div>
+        }
         <p className="w-full">
           <label htmlFor="address" className="font-bold">Location:</label>
           <input
