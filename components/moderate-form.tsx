@@ -105,6 +105,7 @@ export function ModerateForm({ articleId, articleUrl }: FormProps) {
   return (
     <form className="p-0 m-0 relative" action={formAction} key={articleId}>
       <input type="hidden" name="article-id" value={articleId} />
+      <p>ENV: {process.env.VERCEL_URL}</p>
       <HideButton articleId={articleId} />
       <div className="mt-4">
         <p className="w-full">
