@@ -15,13 +15,9 @@ interface ErrorResponse {
 
 export async function getArticleThumb(articleId:string, articleUrl:string) {
     
-    console.log("articleUrl="+articleUrl);
-    console.log('DEPLOYED URL is ' + process.env.DEPLOYED_URL)
-
     let originalImgUrl:string = "";
 
     // first, obtain the og:image URL from the page's meta
-    console.log("let's get og:image...");
     try {
         const response = await fetch(articleUrl, {
             headers: {
@@ -49,12 +45,8 @@ export async function getArticleThumb(articleId:string, articleUrl:string) {
         return '';
     }
 
-    console.log("Got og:image = " + originalImgUrl);
-
     let baseUrl=process.env.DEPLOYED_URL;
     
-    console.log("Final baseUrl="+baseUrl);
-
     // if found, call the local API endpoint to download the original image, resize it to 250x250,
     // upload it to the Supabase file storage, stash its URL in the supabase article's record
     try {

@@ -53,10 +53,7 @@ export function ModerateForm({ articleId, articleUrl }: FormProps) {
   const numericOptions = Array.from({ length: 10 }, (unused, i) => i);
  
   const handleGetThumb = async () => {
-    console.log("Inside handleGetThumb()");
-    console.log("articleID="+articleId +" and articleUrl="+articleUrl);
     const imageUrl = await getArticleThumb(articleId, articleUrl);
-    console.log("imageUrl="+imageUrl);
     if (imageUrl != null && imageUrl.length) {
       setImageUrlValue(imageUrl);
     } else {
@@ -108,7 +105,7 @@ export function ModerateForm({ articleId, articleUrl }: FormProps) {
       <HideButton articleId={articleId} />
       <div className="mt-4">
         <p className="w-full">
-          <label htmlFor="category" className="font-bold">Category! {process.env.VERCEL_URL}:</label>
+          <label htmlFor="category" className="font-bold">Category:</label>
           <select
             id="category"
             name="category"
