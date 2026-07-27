@@ -1,5 +1,7 @@
 "use server";
 
+export const dynamic = 'force-dynamic';
+
 import * as cheerio from "cheerio";
 import { cookies } from "next/headers";
 
@@ -16,6 +18,7 @@ interface ErrorResponse {
 export async function getArticleThumb(articleId:string, articleUrl:string) {
     
     console.log("articleUrl="+articleUrl);
+    console.log('VERCEL URL is ' + process.env.VERCEL_URL);
 
     let originalImgUrl:string = "";
 
@@ -49,7 +52,6 @@ export async function getArticleThumb(articleId:string, articleUrl:string) {
     }
 
     console.log("Got og:image = " + originalImgUrl);
-    console.log("Vercel base URL is " + process.env.VERCEL_URL);
 
     let baseUrl="";
     if (process.env.VERCEL_URL) {
