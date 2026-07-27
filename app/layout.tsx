@@ -2,9 +2,6 @@ import type { Metadata } from "next";
 import { Varela_Round , Lora } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
-//import "leaflet/dist/leaflet.css";
-//import "leaflet.markercluster/dist/MarkerCluster.css";
-//import "leaflet.markercluster/dist/MarkerCluster.Default.css";
 
 const defaultUrl = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`

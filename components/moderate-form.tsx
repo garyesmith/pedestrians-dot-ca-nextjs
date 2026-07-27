@@ -1,7 +1,5 @@
 "use client";
 
-export const dynamic = 'force-dynamic';
-
 import { useActionState } from 'react'
 import { useState } from "react";
 import { submitModerateForm, FormState } from "@/lib/moderate-handler";
@@ -36,11 +34,11 @@ export function ModerateForm({ articleId, articleUrl }: FormProps) {
 
   const [state, formAction, isPending] = useActionState(submitModerateForm, initialState)
 
-  useEffect(() => {
-    if (state.success) {
-      router.refresh();
-    }
-  }, [state.success, router]);
+//  useEffect(() => {
+//    if (state.success) {
+//      router.refresh();
+//    }
+//  }, [state.success, router]);
 
   const [addressValue, setAddressValue] = useState("");
   const [cityValue, setCityValue] = useState("");

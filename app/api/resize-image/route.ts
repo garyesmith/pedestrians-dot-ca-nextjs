@@ -45,7 +45,9 @@ export async function POST(
     
     const contentType: string = response.headers.get('Content-Type') || 'image/jpeg';
     const ext: string = contentType.split('/')[1] || 'jpeg';
-    const fileName = `${articleId}-250x250.${ext}`;
+
+    let articleIdStr = articleId.toString();
+    const fileName = articleIdStr.split("-")[0]+articleIdStr.split("-")[1]+`-250x250.${ext}`;
 
     // resize and crop the image
     const outputBuffer: Buffer = await sharp(buffer)
@@ -86,6 +88,7 @@ export async function POST(
     });
 
   } catch (error: any) {
+    console.log(error.message);
     return NextResponse.json(
       { error: error.message || 'Failed to process request' },
       { status: 500 }

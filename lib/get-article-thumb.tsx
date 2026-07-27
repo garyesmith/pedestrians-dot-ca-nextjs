@@ -17,31 +17,46 @@ export async function getArticleThumb(articleId:string, articleUrl:string) {
     
     let originalImgUrl:string = "";
 
-    // first, obtain the og:image URL from the page's meta
+    console.log("Getting article thumb from " + articleUrl);
+
+    // first, obtain the og:image URL from the page's fb or twitter meta
     try {
+        const start = performance.now();
         const response = await fetch(articleUrl, {
+            cache: "no-store",
             headers: {
-            "User-Agent":
-                "Mozilla/5.0 (compatible; MetadataFetcher/1.0)",
+                "User-Agent":
+                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36",
+                "Accept":
+                "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+                "Accept-Language": "en-CA,en;q=0.9",
             },
         });
+        console.log("fetch:", performance.now() - start);
         const html = await response.text();
+        console.log(html.includes('property="og:image"'));
+        console.log(html.includes('twitter:image'));
+        console.log("text:", performance.now() - start);
         const $ = cheerio.load(html);
+        console.log("parse:", performance.now() - start);
         originalImgUrl =
             $('meta[property="og:image"]').attr("content") ||
             $('meta[name="og:image"]').attr("content") ||
+            $('meta[name="twitter:image"]').attr("content") ||
+            $('meta[property="twitter:image"]').attr("content") ||
             "";
-    } catch (error) {
-        if (error instanceof Error) {
-            console.error(error.message);
-            return '';
-        } else {
-            console.error("Could not get facebook image URL.");
-            return '';
+    } catch (err) {
+        console.log("CATCH!");
+        console.error(err);
+        if (err instanceof Error) {
+            console.error(err.message);
+            console.error(err.cause);
         }
     }
 
+    console.log("originalImgUrl="+originalImgUrl);
     if (originalImgUrl == null || !originalImgUrl.length) {
+        console.error("Could not get meta image URL (2).");
         return '';
     }
 
@@ -50,6 +65,7 @@ export async function getArticleThumb(articleId:string, articleUrl:string) {
     // if found, call the local API endpoint to download the original image, resize it to 250x250,
     // upload it to the Supabase file storage, stash its URL in the supabase article's record
     try {
+        console.log("fetching from " + `${baseUrl}/api/resize-image`);
         const cookieStore = await cookies();
         const response = await fetch(`${baseUrl}/api/resize-image`, {
         method: 'POST',
