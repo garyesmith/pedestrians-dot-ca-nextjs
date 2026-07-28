@@ -1,0 +1,61 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import formatFancyDate from "@/lib/format-fancy-date";
+import { getDomainFromUrl } from "@/lib/get-domain-from-url";
+import { NewsListProps } from "@/lib/news-type";
+
+export default function NewsList({ news }: NewsListProps) {
+  const ITEMS_PER_PAGE = 10;
+  const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
+
+  useEffect(() => {
+    setVisibleCount(ITEMS_PER_PAGE);
+  }, [news]);
+
+  return (
+    <>
+        {news.slice(0, visibleCount).map((article) => (
+            <div key={article.id} className="w-full max-w-[1024px] h-auto min-h-[120px] flex mb-5">
+                <div className="flex w-full pt-4 border-top border-gray-200">
+                    <div className="w-[20%] min-w-[75px] max-w-[130px] m-0 mr-3 p-0 pt-3 h-full">
+                        <Link href={article.url} target="blank">
+                            <img src={article.image_url || "./placeholder-news.png"}
+                                alt={"Image for " + article.title}
+                                className="w-full h-auto border border-gray-500 aspect-square"
+                            />
+                        </Link>
+                    </div>
+                    <div className="w-[80%] w-full h-full float-left">
+                        <h2 className="font-heading text-lg md:text-2xl mt-2 m-0 font-bold text-pretty">
+                            <Link href={article.url} target="blank" className="hover:!underline">
+                                {article.title}
+                            </Link>
+                        </h2>
+                        <p className="text-lg md:text-xl flex flex-col md:flex-row md:items-center mt-1 text-pretty">
+                            Posted {formatFancyDate(article.created_at)} on {getDomainFromUrl(article.url)}.
+                            <span className="hidden whitespace-nowrap ml-0 mt-1 md:mt-0 md:ml-2">
+                                <Link href={article.url} 
+                                target="_blank" 
+                                className="hover:!underline text-sky-700 m-0 text-lg md:text-xl">Read
+                                </Link>&nbsp;<img src="./icon-new-tab.png" alt="Opens in new tab" className="w-[14px] h-auto inline" />
+                            </span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        ))}
+        {visibleCount < news.length && (
+            <div className="flex justify-center items-center w-full h-auto my-12">
+            <button 
+                onClick={() => setVisibleCount((count) => count + ITEMS_PER_PAGE)}
+                className="text-white text-sm md:text-base px-6 py-2 rounded-md bg-sky-600 hover:bg-sky-700 cursor-pointer"
+            >
+                MORE &nbsp;▼
+            </button>
+            </div>
+        )}
+    </>
+  );
+}

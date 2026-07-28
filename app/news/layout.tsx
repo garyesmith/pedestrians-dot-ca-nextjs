@@ -11,7 +11,7 @@ export default function ProtectedLayout({
   return (
     <main className="min-h-screen flex flex-col items-center">
       <div className="flex-1 w-full flex flex-col gap-10 items-center">
-        <nav className="z-[1001] w-full flex justify-center border-b border-b-foreground/10 h-16">
+        <nav className="z-[1001] w-full flex justify-center">
           <PageHeader currPage="news" />
         </nav>
         <div className="flex-1 flex flex-col gap-20 w-full max-w-7xl p-0">

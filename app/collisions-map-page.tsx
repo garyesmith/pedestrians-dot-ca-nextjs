@@ -91,12 +91,12 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
 
     return (
         <div className="relative">
-            <h1 className="font-heading font-bold text-3xl my-4">Pedestrian Collision Data</h1>
-            <select id="download" name="download" className="hidden sm:block sm:absolute top-1 right-0 text-sm bg grey-100 border border-gray-200 rounded-sm px-5 py-1">
+            <h1 className="font-heading font-bold text-3xl mt-0 mb-4">Pedestrian Collision Data</h1>
+            <select id="download" key={Date.now()} name={`category-${Date.now()}`} defaultValue="" autoComplete="off" className="hidden sm:block sm:absolute top-1 right-0 text-sm text-sky-700 bg-gray-100 rounded px-5 py-1">
                 <option value="" disabled>Download data as...</option>
-                <option value="">Download as GeoJSON</option>
-                <option value="">Download as Shapefile</option>
-                <option value="">Download as CSV</option>
+                <option value="geojson">Download as GeoJSON</option>
+                <option value="shapefile">Download as Shapefile</option>
+                <option value="csv">Download as CSV</option>
             </select>
             <CollisionsMapWrapper rows={locations} cities={cities} />
         </div>

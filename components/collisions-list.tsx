@@ -76,13 +76,13 @@ export default function CollisionsList({
                   <span className="whitespace-nowrap mr-5">
                     <Link href={row.url} 
                       target="_blank" 
-                      className="hover:underline! text-sky-700">
+                      className="hover:!underline text-sky-700">
                         Read
                     </Link>&nbsp;<img src="./icon-new-tab.png" alt="Opens in new tab" className="w-[14px] h-auto inline" />
                   </span>
                   <span className="whitespace-nowrap">
                     <Link href="#" 
-                      className="hover:underline! text-sky-700"
+                      className="hover:!underline text-sky-700"
                       onClick={() => {
                         window.scrollTo({
                           top: 0,

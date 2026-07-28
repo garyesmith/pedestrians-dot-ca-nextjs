@@ -9,7 +9,7 @@ export default function ProtectedLayout({
   return (
     <main className="min-h-screen flex flex-col items-center">
       <div className="w-full gap-20 items-center h-[25vh]">
-        <nav className="w-full border-b border-b-foreground/10 h-16 mb-0 p-5 pt-5 bg-zinc-200">
+        <nav className="w-full mb-0 p-5 pt-5 bg-zinc-200">
             <Link href="/" className="w-1/2 font-heading font-bold">Ontario Pedestrian Collision Tracker</Link>
         </nav>
         <div className="w-full p-0 m-0">
