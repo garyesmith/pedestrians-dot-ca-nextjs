@@ -1,3 +1,4 @@
+import Link from 'next/link';
 
 export default async function TermsOfUsePage() {
     
@@ -5,7 +6,7 @@ export default async function TermsOfUsePage() {
         <div className="max-w-[768px]">
             <h1 className="font-heading font-bold text-3xl mt-0 mb-4">Terms of Use</h1>
             <h3 className="my-6 text-lg font-bold italic">Last Updated: July 1, 2026</h3>
-            <p className="my-6 text-lg">By accessing or continuing to use the Site, you agree to be bound by these Terms of Use.</p>
+            <p className="my-6 text-lg">This Terms of Use applies to the <b>Ontario Pedestrian Collision Tracker</b> website  ("the Site") hosted at <Link href="https://opct.torontowalks.ca" className="hover:underline whitespace-nowrap">https://opct.torontowalks.ca</Link >. By continuing to use the Site, you agree to be bound by these Terms of Use.</p>
             <ol>
                 <li className="my-6 text-lg"><b>1. No Warranty</b><br />The Site is provide on an As-Is Basis, without any guarantee or warranty. All content on the Site is provided for informational purposes only. The Site is not responsible for any content innacuracies, technical failures, system outages, or other errors that may occur, nor is the Site responsible for the content hosted on external servers, even when referenced directly by links.</li>
                 <li className="my-6 text-lg"><b>2. No Liability</b><br />The Site is not responsible for any financial losses or other losses resulting from the usage of the Site, its services, its systems, or its content.</li>

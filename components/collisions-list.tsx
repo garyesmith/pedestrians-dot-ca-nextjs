@@ -67,7 +67,7 @@ export default function CollisionsList({
                   {row.title}
                 </h2>
                 <p className="text-xl text-lg md:text-xl flex flex-col md:flex-row md:items-center mt-1 text-pretty">
-                  <span className="inline-flex items-center md:mr-2">Incident at {row.location.replace(', ON, Canada','')}.</span>
+                  <span className="inline-flex items-center md:mr-2">Collision at {row.location.replace(', ON, Canada','')}.</span>
                 </p>
                 <p className="text-lg text-base md:text-lg flex flex-col md:flex-row md:items-center mt-2">
                   {formatFancyDate(row.collision_date)} via {getDomainFromUrl(row.url)}.&nbsp; <FatalityInjuryCounts row={row} />
