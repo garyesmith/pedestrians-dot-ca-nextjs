@@ -24,7 +24,7 @@ export default function NewsList({ news }: NewsListProps) {
                         <Link href={article.url} target="blank">
                             <Image src={article.image_url || "./placeholder-news.png"}
                                 alt={"Image for " + article.title}
-                                className="w-full h-auto border-0 aspect-square"
+                                className="w-full h-auto border-0 aspect-square rounded-lg"
                                 placeholder="blur"
                                 blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAoHCBYWFRgWFhYZGRgZGBoYGBgYGBgYGBgYGBgZGRgYGBgcIS4lHB4rIRgYJjgmKy8xNTU1GiQ7QDs0Py40NTEBDAwMEA8QHhISHzQkISQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NP/AABEIAOEA4QMBIgACEQEDEQH/xAAWAAEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEAEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAAQL/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAAEAAQBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAH/2gAMAwEAAhEDEQA/AKgA/9k="
                                 width="130"
@@ -33,7 +33,7 @@ export default function NewsList({ news }: NewsListProps) {
                         </Link>
                     </div>
                     <div className="w-[80%] w-full h-full float-left">
-                        <h2 className="font-heading text-lg md:text-2xl mt-2 m-0 font-bold text-pretty">
+                        <h2 className="font-heading text-lg md:text-xl mt-2 m-0 font-bold text-pretty">
                             <Link href={article.url} target="blank" className="hover:!underline">
                                 {article.title}
                             </Link>
