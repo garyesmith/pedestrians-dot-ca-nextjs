@@ -2,7 +2,6 @@ import NewsList from "@/components/news-list";
 import getNews from "@/lib/get-news"
 import { NewsArticle } from "@/lib/news-type";
 
-
 export default async function NewsPage() {
     
     // retrieve all approved news articles from the db

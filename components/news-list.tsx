@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from 'next/image'
 import formatFancyDate from "@/lib/format-fancy-date";
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
 import { NewsListProps } from "@/lib/news-type";
@@ -21,9 +22,13 @@ export default function NewsList({ news }: NewsListProps) {
                 <div className="flex w-full pt-4 border-top border-gray-200">
                     <div className="w-[20%] min-w-[75px] max-w-[130px] m-0 mr-3 p-0 pt-3 h-full">
                         <Link href={article.url} target="blank">
-                            <img src={article.image_url || "./placeholder-news.png"}
+                            <Image src={article.image_url || "./placeholder-news.png"}
                                 alt={"Image for " + article.title}
-                                className="w-full h-auto border border-gray-500 aspect-square"
+                                className="w-full h-auto border-0 aspect-square"
+                                placeholder="blur"
+                                blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAoHCBYWFRgWFhYZGRgZGBoYGBgYGBgYGBgYGBgZGRgYGBgcIS4lHB4rIRgYJjgmKy8xNTU1GiQ7QDs0Py40NTEBDAwMEA8QHhISHzQkISQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NP/AABEIAOEA4QMBIgACEQEDEQH/xAAWAAEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEAEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAAQL/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAAEAAQBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAH/2gAMAwEAAhEDEQA/AKgA/9k="
+                                width="130"
+                                height="130"
                             />
                         </Link>
                     </div>
