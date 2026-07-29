@@ -11,34 +11,35 @@ export default function FatalityInjuryCounts({ row }: SummaryProps) {
     return (
         <>
             {!!row.pedestrians_fatal &&
-                <span className="text-red-600 whitespace-nowrap inline-flex items-center text-lg">
+                <span className="text-base text-red-600 whitespace-nowrap inline-flex items-baseline mr-2">
                     {   
                     Array.from({ length: row.pedestrians_fatal })
                         .map((_, index) => (
                         <img key={index} 
                             src="/walk-red.svg" 
                             alt="Pedestrian Fatality" 
-                            className="h-[16px] w-auto m-0 p-0" 
+                            className="h-5 w-auto self-center" 
                         />
                         ))
                     }
-                    {row.pedestrians_fatal==1 && `${row.pedestrians_fatal} fatality.`}
-                    {row.pedestrians_fatal>1 && `${row.pedestrians_fatal} fatalities.`}
+                    {row.pedestrians_fatal==1 && <span className="ml-1 mr-2">Fatality</span>}
+                    {row.pedestrians_fatal>1 && <span className="ml-1 mr-2">Fatalities</span>}
                 </span>
             }
+            {!!row.pedestrians_fatal && !!row.pedestrians_injured && <span> and </span>}
             {!!row.pedestrians_injured && 
-                <span className="text-orange-600 whitespace-nowrap inline-flex items-center text-lg">
+                <span className="text-base text-orange-600 whitespace-nowrap inline-flex items-baseline mr-2">
                     { 
                         Array.from({ length: row.pedestrians_injured })
                             .map((_, index) => (
                             <img key={index} 
                                 src="/walk-orange.svg" 
                                 alt="Pedestrian Injury" 
-                                className="h-[16px] w-auto m-0 p-0" 
+                                className="h-5 w-auto self-center" 
                             />
                             ))
                     }    
-                    {row.pedestrians_injured} injury.
+                    <span className="ml-1 mr-2">Injury</span>
                 </span>
             }
         </>

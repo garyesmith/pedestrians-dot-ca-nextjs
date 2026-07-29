@@ -9,7 +9,7 @@ export default async function NewsPage() {
 
     return (
         <>
-            <h1 className="font-heading font-bold text-3xl mt-0 mb-4">Pedestrian News</h1>
+            <h1 className="font-heading font-semibold text-3xl mt-0 mb-4">Pedestrian News</h1>
             <NewsList news={news} />
         </>
     );

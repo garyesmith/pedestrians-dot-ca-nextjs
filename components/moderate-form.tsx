@@ -187,7 +187,7 @@ export function ModerateForm({ articleId, articleUrl }: FormProps) {
               <option value="Before Sunrise">Before Dawn</option>
               <option value="Morning">Morning</option>
               <option value="Afternoon">Afternoon</option>
-              <option value="evening">Evening</option>
+              <option value="Evening">Evening</option>
               <option value="After Sunset">After Sunset</option>
             </select>
           </div>

@@ -16,6 +16,7 @@ import type {
   FeatureCollection,
   Point,
 } from "geojson";
+import formatFancyDate from "@/lib/format-fancy-date";
 
 prewarm();
 
@@ -51,14 +52,14 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
     const map = new Map({
       container: mapContainer.current,
 
-      // Base map style (original source: https://tiles.openfreemap.org/styles/liberty)
-      style: "https://tiles.openfreemap.org/styles/liberty", ///maps/liberty.json", 
+      // Set basemap style (original source: https://tiles.openfreemap.org/styles/liberty)
+      style: "https://tiles.openfreemap.org/styles/liberty",
 
-      // Initial camera position before fitting to data.
+      // Initial camera position and zoom before bounding to data points later
       center: [-79.347, 43.651],
       zoom: 12,
 
-      // Disable default tile fading animation.
+      // Disable default tile fading animation
       fadeDuration: 0,
 
       // Prevent validation of JSON every time
@@ -70,6 +71,8 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
 
     });
 
+    // Set maximum area of the world visible on zoom out
+    // This app focuses on Ontario, so northeast NA is sufficient
     map.once("load", () => {
       map.setMaxBounds([
         [-100.0, 40.0],
@@ -77,25 +80,22 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
       ]);
     });
 
-    // Adds zoom controls and compass controls.
+    // Add zoom control, hide compass control
     map.addControl(
       new NavigationControl({
         showCompass: false,
       })
     );
 
-    // Store the map instance so other effects can access it.
+    // Store the map instance so other effects below can access it.
     mapRef.current = map;
 
-
-    // Clean up the MapLibre instance when React removes the component.
+    // Cleans up the MapLibre instance when React removes the component.
     return () => {
       map.remove();
       mapRef.current = null;
     };
   }, []);
-
-
 
   // Create the GeoJSON source, layers, and map interactions.
   // This is intentionally separate from the rows update effect below.
@@ -105,32 +105,20 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
 
     if (!map) return;
 
-
     const onLoad = () => {
 
-      //
-      // Add the data source.
-      //
+      // Add the data source for the map point markers
       // The initial rows are included here so the first page load has data
       // immediately instead of waiting for a later React update.
-      //
       map.addSource("collisions", {
         type: "geojson",
         data: buildData(rows),
-
-        // Enable built-in MapLibre clustering.
         cluster: true,
-
-        // Only create clusters when there are at least 10 points.
         clusterMinPoints: 10,
       });
 
 
-      //
-      // Cluster circles.
-      //
-      // These represent groups of nearby points.
-      //
+      // Configure and style clusters as circles with counts inside them
       map.addLayer({
         id: "clusters",
         type: "circle",
@@ -140,16 +128,8 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
         filter: ["has", "point_count"],
 
         paint: {
-          // Change cluster colour based on number of points.
-          "circle-color": [
-            "step",
-            ["get", "point_count"],
-            "orange",
-            50,
-            "orange",
-            200,
-            "orange",
-          ],
+          // Set cluster circle colours and style
+          "circle-color": "orange",
           "circle-stroke-width": 1,
           "circle-stroke-color": "brown",
 
@@ -166,12 +146,7 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
         },
       });
 
-
-      //
-      // Cluster count labels.
-      //
-      // Displays "25", "100", etc. on top of cluster circles.
-      //
+      // Display cluster count labels on top of cluster circles.
       map.addLayer({
         id: "cluster-count",
         type: "symbol",
@@ -185,10 +160,7 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
         },
       });
 
-
-      //
-      // Individual points that are not currently clustered.
-      //
+      // Add individual points that are not clustered
       map.addLayer({
         id: "unclustered-point",
         type: "circle",
@@ -205,11 +177,7 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
         },
       });
 
-
-
-      //
-      // Improve UX by showing a pointer cursor over clickable clusters and points
-      //
+      // Tweak the pointer when mouse is over clickable clusters and points
       map.on("mouseenter", "clusters", () => {
         map.getCanvas().style.cursor = "pointer";
       });
@@ -223,14 +191,7 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
         map.getCanvas().style.cursor = "";
       });
 
-      // Enable for debugging on dev, comment out for production
-      //map.on("error", (e) => {
-      //  console.error("MAP ERROR", e.error);
-      //});
-
-      //
-      // Clicking a cluster zooms into that cluster.
-      //
+      // When a cluster is clicked, zoom into it
       map.on("click", "clusters", async (e) => {
 
         // Get the clicked cluster feature.
@@ -238,22 +199,18 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
 
         if (!feature) return;
 
-
         // MapLibre stores this internally for clustered GeoJSON points.
         const clusterId = feature.properties!.cluster_id as number;
-
 
         // Access the GeoJSON source so we can ask MapLibre
         // what zoom level is needed to expand this cluster.
         const source = map.getSource("collisions") as GeoJSONSource;
 
-
+        // Determine amount of zoom required to reveal contents of the cluster
         const expansionZoom =
           await source.getClusterExpansionZoom(clusterId);
 
-
-        // Cluster features are always points, but TypeScript
-        // needs help narrowing the geometry type.
+        // Cluster features are always points, this this helps avoid TypeScript warnings
         const point = feature.geometry as Point;
 
         // Smoothly move the camera toward the cluster
@@ -274,11 +231,7 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
 
       });
 
-      //
-      // Signal that MapLibre is fully initialized.
-      //
-      // This triggers the rows update effect below.
-      //
+      // signals MapLibre is fully renders, triggers useEffects below watching mapReady
       setMapReady(true);
     };
 
@@ -440,26 +393,25 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
     }
 
     popup.innerHTML = `
-      <div class="p-4 bg-white relative rounded-lg shadow-lg shadow-gray-500/50">
-        <h3 class="font-bold text-base mt-[24px]">
+      <div class="p-4 bg-white relative rounded-lg shadow-lg shadow-gray-500/50 max-w-[70vw]">
+        <h3 class="font-bold text-xs md:text-sm mt-2 w-[90%]">
           ${properties.title}
         </h3>
-        <p class="text-sm my-3">
-          ${properties.location}<br />
-          At ${properties.collision_date} ${properties.collision_timeofday}<br />
+        <p class="text-xs md:text-sm my-3">
+          ${properties.location.replace(", ON, Canada", "")}<br />
+          On ${formatFancyDate(properties.collision_date, properties.collision_timeofday)}<br />
         </p>
-        <p class="text-base my-4">
+        <p class="text-xs md:text-sm my-4">
           <span class="text-red-600">${killed_text}</span><span class="text-orange-600">${injured_text}</span>
         </p>
         <p class="absolute right-[30px] bottom-[30px]">
-          <a 
-            href="${properties.url}" 
-            target="_blank"
-            rel="noopener noreferrer"
-            class="px-4 py-2 my-4 rounded-sm bg-blue-400 text-white text-sm uppercase"
-          >
-            Source &raquo;
-          </a>
+          <span class="whitespace-nowrap mr-5">
+            <Link href={row.url} 
+              target="_blank" 
+              class="hover:!underline text-sky-700">
+                Read
+            </Link>&nbsp;<img src="./icon-new-tab.png" alt="Opens in new tab" class="w-[14px] h-auto inline" />
+          </span>
         </p>
       </div>
     `;

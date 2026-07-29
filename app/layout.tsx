@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Varela_Round , Lora } from "next/font/google";
+import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import "./globals.css";
 
@@ -13,17 +13,15 @@ export const metadata: Metadata = {
   description: "A tool to track and visualize pedestrian collisions and related news in Ontario,",
 };
 
-const varelaRound = Varela_Round({
-  weight: "400",
+const sourceSans3 = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-varela",
+  variable: "--font-source-sans",
   display: "swap",
 });
 
-const lora = Lora({
-  weight: ["400", "500", "600", "700"],
+const sourceSerif4 = Source_Serif_4({
   subsets: ["latin"],
-  variable: "--font-lora",
+  variable: "--font-source-serif",
   display: "swap",
 });
 
@@ -34,7 +32,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${varelaRound.variable} ${lora.variable}`}>
+      <body className={`${sourceSans3.variable} ${sourceSerif4.variable}`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

@@ -4,13 +4,32 @@
 
 import { format, differenceInDays, formatDistanceToNow } from 'date-fns';
 
-export default function formatFancyDate(dateStr:string) {
+export default function formatFancyDate(dateStr:string, timeOfDayStr:string) {
+    switch (timeOfDayStr) {
+        case "Before Sunrise": 
+            timeOfDayStr=" before sunrise"
+            break;
+        case "Morning": 
+            timeOfDayStr=" in the morning";
+            break;
+        case "Afternoon": 
+            timeOfDayStr=" in the afternoon";
+            break;
+        case "Evening": 
+            timeOfDayStr=" in the evening";
+            break;
+        case "After Sunset": 
+            timeOfDayStr=" after sunset";
+            break;
+        default: 
+            timeOfDayStr="";
+    }
     try {
         let daysAgo=differenceInDays(new Date(), dateStr);
         if (daysAgo<7) {
-            return formatDistanceToNow(dateStr, { addSuffix: true });
+            return formatDistanceToNow(dateStr, { addSuffix: true })+timeOfDayStr;
         } else {
-        return format(dateStr, 'MMM d, yyyy');
+            return format(dateStr, 'MMM d, yyyy')+timeOfDayStr;
         }
     } catch (error) {
         console.log(error);

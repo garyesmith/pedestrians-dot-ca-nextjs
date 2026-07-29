@@ -33,13 +33,13 @@ export default function NewsList({ news }: NewsListProps) {
                         </Link>
                     </div>
                     <div className="w-[80%] w-full h-full float-left">
-                        <h2 className="font-heading text-lg md:text-xl mt-2 m-0 font-bold text-pretty">
+                        <h2 className="font-heading text-lg md:text-xl mt-2 m-0 font-semibold text-pretty">
                             <Link href={article.url} target="blank" className="hover:!underline">
                                 {article.title}
                             </Link>
                         </h2>
                         <p className="text-lg md:text-xl flex flex-col md:flex-row md:items-center mt-1 text-pretty">
-                            Posted {formatFancyDate(article.created_at)} on {getDomainFromUrl(article.url)}.
+                            Posted {formatFancyDate(article.created_at, "")} on {getDomainFromUrl(article.url)}.
                             <span className="hidden whitespace-nowrap ml-0 mt-1 md:mt-0 md:ml-2">
                                 <Link href={article.url} 
                                 target="_blank" 
@@ -57,7 +57,7 @@ export default function NewsList({ news }: NewsListProps) {
                 onClick={() => setVisibleCount((count) => count + ITEMS_PER_PAGE)}
                 className="text-white text-sm md:text-base px-6 py-2 rounded-md bg-sky-600 hover:bg-sky-700 cursor-pointer"
             >
-                MORE &nbsp;▼
+                Read More &nbsp;▼
             </button>
             </div>
         )}

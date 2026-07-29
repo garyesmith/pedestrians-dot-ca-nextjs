@@ -11,8 +11,10 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['var(--font-lora)', 'serif'], 
-        heading: ['var(--font-varela)', 'sans-serif'],
+        heading: ['var(--font-source-sans)', 'sans-serif'],
+        body: ['var(--font-source-serif)', 'serif'],
+        sans: ['var(--font-source-serif)', 'serif'], 
+        serif: ['var(--font-source-serif)', 'serif'],
       },
       colors: {
         background: "hsl(var(--background))",
