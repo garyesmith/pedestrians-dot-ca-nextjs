@@ -72,8 +72,8 @@ export default function CollisionsList({
                 </p>
                 <div className="flex items-baseline">
                   <p className="font-body flex-row md:flex-col text-base items-center mt-2">
-                    <span className="mr-2 font-body font-light">Reported by {getDomainFromUrl(row.url)}.</span>
-                    <br className="block mb-3 sm:hidden" />
+                    <span className="mr-4 font-body font-light">Reported by {getDomainFromUrl(row.url)}.</span>
+                    <span className="block sm:hidden clear-both sm:clear-none h-3 sm:h-0 pl-0 ml-0">&nbsp;</span>
                     <FatalityInjuryCounts row={row} />
                     <span className="whitespace-nowrap flex-row md:flex-col mr-5">
                       <Link href={row.url} 
@@ -104,9 +104,9 @@ export default function CollisionsList({
             <div className="flex justify-center items-center w-full h-auto my-12">
               <button 
                 onClick={() => setVisibleCount((count) => count + ITEMS_PER_PAGE)}
-                className="text-white text-sm md:text-base px-6 py-2 rounded-md bg-sky-600 hover:bg-sky-700 cursor-pointer"
+                className="text-sky-700 hover:!underline text-lg md:text-xl px-6 py-2 rounded-md cursor-pointer"
               >
-                Read More &nbsp;▼
+                Read More &nbsp;<span className="text-xs md:text-sm">▼</span>
               </button>
             </div>
           )}
