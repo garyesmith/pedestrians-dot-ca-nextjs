@@ -68,12 +68,12 @@ export default function CollisionsList({
                   {row.title}
                 </h2>
                 <p className="font-body text-lg flex flex-col md:flex-row md:items-center mt-1 text-pretty">
-                  <span className="inline-flex items-center md:mr-2">Collision on {formatFancyDate(row.collision_date, row.collision_timeofday)} at {row.location.replace(', ON, Canada','')}.</span>
+                  <span className="inline-flex items-center md:mr-2">{formatFancyDate(row.collision_date, row.collision_timeofday)} at {row.location.replace(', ON, Canada','')}.</span>
                 </p>
                 <div className="flex items-baseline">
                   <p className="font-body flex-row md:flex-col text-base items-center mt-2">
-                    <span className="mr-2">Reported by {getDomainFromUrl(row.url)}.</span>
-                    <br className="block mb-2 sm:hidden" />
+                    <span className="mr-2 font-body font-light">Reported by {getDomainFromUrl(row.url)}.</span>
+                    <br className="block mb-3 sm:hidden" />
                     <FatalityInjuryCounts row={row} />
                     <span className="whitespace-nowrap flex-row md:flex-col mr-5">
                       <Link href={row.url} 

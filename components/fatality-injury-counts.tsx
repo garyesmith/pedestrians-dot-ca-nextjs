@@ -11,7 +11,7 @@ export default function FatalityInjuryCounts({ row }: SummaryProps) {
     return (
         <>
             {!!row.pedestrians_fatal &&
-                <span className="text-base text-red-600 whitespace-nowrap inline-flex items-baseline mr-2">
+                <span className="text-base text-red-600 whitespace-nowrap inline-flex items-baseline mr-3">
                     {   
                     Array.from({ length: row.pedestrians_fatal })
                         .map((_, index) => (
@@ -28,7 +28,7 @@ export default function FatalityInjuryCounts({ row }: SummaryProps) {
             }
             {!!row.pedestrians_fatal && !!row.pedestrians_injured && <span> and </span>}
             {!!row.pedestrians_injured && 
-                <span className="text-base text-orange-600 whitespace-nowrap inline-flex items-baseline mr-2">
+                <span className="text-base text-orange-600 whitespace-nowrap inline-flex items-baseline mr-3">
                     { 
                         Array.from({ length: row.pedestrians_injured })
                             .map((_, index) => (
