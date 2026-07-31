@@ -34,11 +34,20 @@ export async function submitModerateForm(prevState: FormState, formData: FormDat
   } else {
     var formattedLatitude: number | null = parseFloat(latitude.toString());
   }
-
-   if (longitude==null) {
+  if (longitude==null) {
     var formattedLongitude: number | null = null;
   } else {
     var formattedLongitude: number | null = parseFloat(longitude.toString());
+  }
+  if (hit_and_run_reported==null) {
+    var formattedHitRun=false;
+  } else {
+     var formattedHitRun=true;
+  }
+  if (under_influence_reported==null) {
+    var formattedUnderInfluence=false;
+  } else {
+    var formattedUnderInfluence=true;
   }
 
   console.log(`Approving article ID: ${articleId}`);
@@ -61,8 +70,8 @@ export async function submitModerateForm(prevState: FormState, formData: FormDat
       other_fatal: other_fatal,
       occupants_injured: occupants_injured,
       occupants_fatal: occupants_fatal,
-      hit_and_run_reported: hit_and_run_reported,
-      under_influence_reported: under_influence_reported,
+      hit_and_run_reported: formattedHitRun,
+      under_influence_reported: formattedUnderInfluence,
       city: city,
 
     })
