@@ -381,12 +381,16 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
     const popup = document.createElement("div");
 
     let killed_text='';
-    if (properties.pedestrians_fatal>0) {
-      killed_text=properties.pedestrians_fatal + " killed";
+    if (properties.pedestrians_fatal==1) {
+      killed_text='1 fatality';
+    } else if (properties.pedestrians_fatal>1) {
+      killed_text=properties.pedestrians_fatal + " fatalities";
     }
     let injured_text='';
-    if (properties.pedestrians_injured>0) {
-      injured_text=properties.pedestrians_injured + " injured";
+    if (properties.pedestrians_injured==1) {
+      injured_text='1 injury';
+    } else if (properties.pedestrians_injured>1) {
+      injured_text=properties.pedestrians_injured + " injuries";
     }
     if (killed_text.length && injured_text.length) {
       killed_text+=' and ';
@@ -394,23 +398,23 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
 
     popup.innerHTML = `
       <div class="p-4 bg-white relative rounded-lg shadow-lg shadow-gray-500/50 max-w-[70vw]">
-        <h3 class="font-bold text-xs md:text-sm mt-2 w-[90%]">
+        <h3 class="font-semibold text-sm md:text-base mt-1 w-[90%] text-pretty">
           ${properties.title}
         </h3>
         <p class="text-xs md:text-sm my-3">
-          ${properties.location.replace(", ON, Canada", "")}<br />
-          On ${formatFancyDate(properties.collision_date, properties.collision_timeofday)}<br />
+          ${properties.location.replace(", ON, Canada", "")}.<br />
+          On ${formatFancyDate(properties.collision_date, properties.collision_timeofday)}.<br />
         </p>
-        <p class="text-xs md:text-sm my-4">
-          <span class="text-red-600">${killed_text}</span><span class="text-orange-600">${injured_text}</span>
+        <p class="text-sm md:text-base my-4">
+          <span class="text-red-600 font-body font-body">${killed_text}</span><span class="text-orange-600 font-body">${injured_text}</span>
         </p>
-        <p class="absolute right-[30px] bottom-[30px]">
-          <span class="whitespace-nowrap mr-5">
-            <Link href={row.url} 
+        <p class="absolute right-0 bottom-[30px] text-sm md:text-base font-body">
+          <span class="whitespace-nowrap mr-5 font-body">
+            <a href=${properties.url} 
               target="_blank" 
               class="hover:!underline text-sky-700">
                 Read
-            </Link>&nbsp;<img src="./icon-new-tab.png" alt="Opens in new tab" class="w-[14px] h-auto inline" />
+            </a><img src="./icon-new-tab.png" alt="Opens in new tab" class="w-[14px] h-auto inline hover:!underline ml-1 pl-0" />
           </span>
         </p>
       </div>
