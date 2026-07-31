@@ -17,6 +17,7 @@ import type {
   Point,
 } from "geojson";
 import formatFancyDate from "@/lib/format-fancy-date";
+import convertCollisionsToGeoJSON from "@/lib/convert-collisions-to-geojson"
 
 prewarm();
 
@@ -35,6 +36,9 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
 
   // Track open popups
   const popupRef = useRef<Popup | null>(null);
+
+  // Track feature (row value) used for current popup
+  const selectedFeatureRef = useRef<Feature<Point> | null>(null);
 
   // Tracks whether the map style, source, and layers have finished initializing.
   // This prevents React effects from trying to update MapLibre before it is ready.
@@ -112,7 +116,7 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
       // immediately instead of waiting for a later React update.
       map.addSource("collisions", {
         type: "geojson",
-        data: buildData(rows),
+        data: convertCollisionsToGeoJSON(rows),
         cluster: true,
         clusterMinPoints: 10,
       });
@@ -314,7 +318,7 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
 
 
     // Convert the incoming rows into GeoJSON.
-    const data = buildData(rows);
+    const data = convertCollisionsToGeoJSON(rows);
 
 
     // Updating the source automatically recalculates clustering.
@@ -362,6 +366,7 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
   function openCollisionPopup(feature: Feature<Point>) {
 
     const map = mapRef.current;
+    selectedFeatureRef.current = feature;
 
     if (!map) return;
 
@@ -397,13 +402,12 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
     }
 
     popup.innerHTML = `
-      <div class="p-4 bg-white relative rounded-lg shadow-lg shadow-gray-500/50 max-w-[70vw]">
+      <div class="h-auto p-4 m-0 bg-white relative rounded-lg shadow-lg shadow-gray-500/50">
         <h3 class="font-semibold text-sm md:text-base mt-1 w-[90%] text-pretty">
           ${properties.title}
         </h3>
-        <p class="text-xs md:text-sm my-3">
-          ${properties.location.replace(", ON, Canada", "")}.<br />
-          On ${formatFancyDate(properties.collision_date, properties.collision_timeofday)}.<br />
+        <p class="text-xs md:text-sm mt-0 mb-2">
+          ${formatFancyDate(properties.collision_date, properties.collision_timeofday)} at ${properties.location.replace(", ON, Canada", "")}.
         </p>
         <p class="text-sm md:text-base my-4">
           <span class="text-red-600 font-body font-body">${killed_text}</span><span class="text-orange-600 font-body">${injured_text}</span>
@@ -422,6 +426,7 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
 
     popupRef.current = new Popup({
       focusAfterOpen: false,
+      maxWidth: '70vw' 
     })
       .setLngLat(coordinates)
       .setDOMContent(popup)
@@ -436,6 +441,22 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
 
   }
 
+  // when the window/browser is resized, recreate any open popup so it can be
+  // be repositioned and have the correct marker tip added to it
+  useEffect(() => {
+    const handleResize = () => {
+      const feature = selectedFeatureRef.current;
+      if (feature) {
+        openCollisionPopup(feature);
+      }
+    };
+    const debounced = debounce(handleResize, 150); // debounce handleResize to prevent repeated firings
+    window.addEventListener("resize", debounced);
+    return () => {
+      window.removeEventListener("resize", debounced);
+    };
+  }, []);
+
   return (
     <div className="w-full h-[340px] md:h-[500px] relative rounded-lg overflow-hidden border border-gray-400">
       <div
@@ -446,47 +467,7 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
   );
 }
 
-
-
-//
-// Helper function to convert application data into GeoJSON.
-//
-// Keeping this separate makes it reusable for:
-// - initial map creation
-// - later updates via source.setData()
-//
-function buildData(rows: LocationRow[]): FeatureCollection<Point> {
-  return {
-    type: "FeatureCollection",
-
-    features: rows.map(
-      (row): Feature<Point> => ({
-        type: "Feature",
-
-        geometry: {
-          type: "Point",
-          coordinates: [
-            row.longitude,
-            row.latitude,
-          ],
-        },
-
-        properties: {
-          id: row.id,
-          title: row.title,
-          url: row.url,
-          location: row.location,
-          collision_date: row.collision_date,
-          collision_timeofday: row.collision_timeofday,
-          pedestrians_injured: row.pedestrians_injured,
-          pedestrians_fatal: row.pedestrians_fatal,
-        },
-      })
-    ),
-  };
-}
-
-// zoom to point on map
+// helper function to zoom to a point on map
 function zoomToMapPoint(map:Map | null, point:Point, expansionZoom:number) {
     if (map === null) return;
     map.flyTo({
@@ -508,4 +489,14 @@ function zoomToMapPoint(map:Map | null, point:Point, expansionZoom:number) {
       // Keeps the target away from map edges.
       padding: 80,
     });
+}
+
+// helper function to prevent a function from running repeatedly during rapid events 
+// (ex. window resize handler)
+function debounce<T extends (...args: any[]) => void>(fn: T, delay: number) {
+  let timeout: ReturnType<typeof setTimeout>;
+  return (...args: Parameters<T>) => {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => fn(...args), delay);
+  };
 }
