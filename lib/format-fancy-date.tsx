@@ -2,7 +2,7 @@
 // If the date string is older, reformat it to MMM d, yyyy
 // If the date string is invalid, return string 'NO DATE'
 
-import { format, differenceInDays, formatDistanceToNow } from 'date-fns';
+import { format, differenceInDays, differenceInHours, formatDistanceToNow } from 'date-fns';
 
 export default function formatFancyDate(dateStr:string, timeOfDayStr:string) {
     switch (timeOfDayStr) {
@@ -25,6 +25,10 @@ export default function formatFancyDate(dateStr:string, timeOfDayStr:string) {
             timeOfDayStr="";
     }
     try {
+        const hoursDifference = Math.abs(differenceInHours(new Date(), dateStr));
+        if (hoursDifference < 24) {
+            return "Less than a day ago"+timeOfDayStr;
+        }
         let daysAgo=differenceInDays(new Date(), dateStr);
         if (daysAgo<7) {
             return formatDistanceToNow(dateStr, { addSuffix: true })+timeOfDayStr;

@@ -59,7 +59,7 @@ export function getDomainFromUrl(url:string) {
             return "The National Post";
             break;
         case "yorkregion.com":
-            return "York Region";
+            return "YorkRegion.com";
             break;
         case "bramptonguardian.com":
             return "The Brampton Guardian";

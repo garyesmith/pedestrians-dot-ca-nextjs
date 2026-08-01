@@ -39,7 +39,7 @@ export default function NewsList({ news }: NewsListProps) {
                             </Link>
                         </h2>
                         <p className="text-lg md:text-xl flex flex-col md:flex-row md:items-center mt-1 text-pretty">
-                            Posted {formatFancyDate(article.created_at, "")} on {getDomainFromUrl(article.url)}.
+                            {formatFancyDate(article.created_at, "")} via {getDomainFromUrl(article.url)}.
                             <span className="hidden whitespace-nowrap ml-0 mt-1 md:mt-0 md:ml-2">
                                 <Link href={article.url} 
                                 target="_blank" 
