@@ -28,6 +28,9 @@ type Props = {
 
 export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
 
+  const initialCenter: [number, number] = [-79.347, 43.651];
+  const initialZoom = 12;
+
   // Holds the DOM element where MapLibre will render the map.
   const mapContainer = useRef<HTMLDivElement>(null);
 
@@ -60,8 +63,8 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
       style: "https://tiles.openfreemap.org/styles/liberty",
 
       // Initial camera position and zoom before bounding to data points later
-      center: [-79.347, 43.651],
-      zoom: 12,
+      center: initialCenter,
+      zoom: initialZoom,
 
       // Disable default tile fading animation
       fadeDuration: 0,
@@ -94,6 +97,8 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
     // Store the map instance so other effects below can access it.
     mapRef.current = map;
 
+    fitMapToCurrentPoints(rows, map);
+
     // Cleans up the MapLibre instance when React removes the component.
     return () => {
       map.remove();
@@ -105,6 +110,7 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
   // This is intentionally separate from the rows update effect below.
   // Sources and layers should only be created once.
   useEffect(() => {
+
     const map = mapRef.current;
 
     if (!map) return;
@@ -174,7 +180,12 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
         filter: ["!", ["has", "point_count"]],
 
         paint: {
-          "circle-color": "orange",
+          "circle-color": [
+            "case",
+            [">", ["get", "pedestrians_fatal"], 0],
+            "#b91c1c", // darkish red
+            "orange"
+          ],
           "circle-radius": 10,
           "circle-stroke-width": 1,
           "circle-stroke-color": "brown",
@@ -295,7 +306,6 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
     
     openCollisionPopup(feature);
     zoomToMapPoint(map, point, 8);
-    
 
   }, [selectedMarkerId, mapReady, rows]);
 
@@ -313,23 +323,23 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
       | GeoJSONSource
       | undefined;
 
-
     if (!source) return;
-
 
     // Convert the incoming rows into GeoJSON.
     const data = convertCollisionsToGeoJSON(rows);
 
-
     // Updating the source automatically recalculates clustering.
     source.setData(data);
 
+    fitMapToCurrentPoints(rows, map);
 
+  }, [rows, mapReady]);
+
+  function fitMapToCurrentPoints(rows:LocationRow[], map: Map | null) {
+
+     if (rows.length === 0 || map === null) return;
 
     // Recalculate the visible map area so all current rows are visible.
-    if (rows.length === 0) return;
-
-
     const bounds = rows.reduce(
       (bounds, row) =>
         bounds.extend([
@@ -344,7 +354,6 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
       )
     );
 
-
     // Wait one browser frame before moving the camera.
     // This gives MapLibre time to process the updated GeoJSON.
     requestAnimationFrame(() => {
@@ -355,8 +364,7 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
         essential: true,
       });
     });
-
-  }, [rows, mapReady]);
+  }
 
   function closeCollisionPopup() {
     popupRef.current?.remove();
@@ -400,13 +408,16 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
     if (killed_text.length && injured_text.length) {
       killed_text+=' and ';
     }
+    if (!killed_text.length && !injured_text.length) {
+      killed_text+='&nbsp;';
+    }
 
     popup.innerHTML = `
-      <div class="h-auto p-4 m-0 bg-white relative rounded-lg shadow-lg shadow-gray-500/50">
-        <h3 class="font-semibold text-sm md:text-base mt-1 w-[90%] text-pretty">
+      <div class="h-auto p-4 m-0 bg-white relative shadow-lg shadow-gray-500/50">
+        <h3 class="font-semibold text-sm md:text-base mt-1 mb-2 md:mb-1 w-[90%] text-pretty">
           ${properties.title}
         </h3>
-        <p class="text-xs md:text-sm mt-0 mb-2">
+        <p class="text-xs md:text-sm mt-0 mb-2 text-pretty">
           ${formatFancyDate(properties.collision_date, properties.collision_timeofday)} at ${properties.location.replace(", ON, Canada", "")}.
         </p>
         <p class="text-sm md:text-base my-4">

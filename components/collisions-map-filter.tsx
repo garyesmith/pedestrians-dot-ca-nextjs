@@ -2,7 +2,8 @@
 
 import Form from 'next/form';
 import DateRangePicker from "@/components/date-range-picker";
-import { useRef } from "react";
+import { usePathname } from "next/navigation";
+import { useRef, useState, useEffect } from "react";
 
 type Props = {
   cities: any[];
@@ -13,22 +14,35 @@ export default function CollisionsMapFilter({
 }: Props) {
 
     const formRef = useRef<HTMLFormElement>(null);
+
+    const pathname = usePathname();
+    
+    const [filter, setFilter] = useState("all");
+    const [selectKey, setSelectKey] = useState(0);
       
+    // ensures when user leaves and returns to the page, the select resets
+    useEffect(() => {
+        setFilter("all");
+        setSelectKey((k) => k + 1);
+    }, []);
+
     // auto-submit form when selected city changes
     function handleCityChange() {
         formRef.current?.requestSubmit()
     }
     
     return (
-        <Form action="" ref={formRef} className="flex flex-wrap w-full gap-2 mt-5">
+        <Form action="" ref={formRef} autoComplete="off" className="flex flex-wrap w-full gap-2 mt-5">
             <div className="font-body flex flex-col w-full sm:w-[280px]">
                 <select 
+                autoComplete="off"
+                key={selectKey}
                 name="city" 
                 id="city" 
                 className="font-body px-4 py-0 rounded-md border bg-gray-100 border-gray-200 h-10 text-base"
                 onChange={handleCityChange}
                 >
-                    <option value="All">All Ontario Cities</option>
+                    <option value={filter}>All Ontario Cities</option>
                     {cities.map(city => (
                         <option key={city} value={city}>
                         {city}
@@ -37,7 +51,7 @@ export default function CollisionsMapFilter({
                 </select>
             </div>
             <div className="font-body flex flex-col text-base w-full sm:w-[280px]">
-                <DateRangePicker formRef={formRef} />
+                <DateRangePicker key={pathname} formRef={formRef} />
             </div>
         </Form>
     );

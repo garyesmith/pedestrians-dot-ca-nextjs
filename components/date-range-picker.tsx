@@ -25,11 +25,16 @@ export default function DateRangePicker({
     : "Select date range";
 
     function handleSelect(value: DateRange | undefined) {
-        setRange(value);
-         if (value?.from && value?.to) {
-            setOpen(false);
-            formRef.current?.requestSubmit();
-        }
+      setRange(value);
+
+      if (value?.from && value?.to) {
+        setOpen(false);
+
+        // Let React update the hidden inputs first.
+        queueMicrotask(() => {
+          formRef.current?.requestSubmit();
+        });
+      }
     }
 
   return (

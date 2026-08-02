@@ -39,7 +39,7 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
     if (typeof earliestDate == "undefined" || !earliestDate.length) {
         earliestDate='2026-05-10';
     }
-    if (typeof latestDate =="undefined" || !latestDate.length) {
+    if (typeof latestDate == "undefined" || !latestDate.length) {
         latestDate=new Date().toLocaleDateString('en-CA');
     }
 
