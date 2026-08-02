@@ -40,12 +40,18 @@ export default function CollisionsList({
     
     return (
       <>
-        <div className="w-full bg-white border-2 border-red-500 font-body rounded-lg p-5 mt-5 mb-1">
+        <div
+          className={`w-full bg-white border-2 font-body rounded-lg p-5 mt-5 mb-1 ${
+            rows.length > 0 ? "border-red-500" : "border-gray-500"
+          }`}
+        >
               <h2 className="heading-text text-base md:text-lg">
                 {!!totalFatal && <span className="text-red-600">{totalFatal} pedestrian{totalFatal>1 && <span>s</span>} fatalities </span>}
                 {(!!totalFatal && !!totalInjured) && <span>and </span>}
                 {!!totalInjured && <span className="text-orange-600">{totalInjured} pedestrian{totalInjured>1 && <span>s</span>} injuries </span>}
+                {(totalFatal==0 && totalInjured==0 && rows.length>0) && <span>No injuries or fatalities </span>}
                 {!!rows.length && <span>in {rows.length} collision{rows.length>1 && <span>s</span>}.</span>}
+                {rows.length<1 && <span>No pedestrian collisions reported.</span>}
               </h2>
         </div>
         <div className="w-full mt-0 overflow-hidden">

@@ -7,7 +7,7 @@ export default async function getNews() {
 
     const { data, error: newsError } = await supabase
     .from("collisions")
-    .select("id, title, url, created_at, image_url")
+    .select("id, title, url, collision_date, image_url")
     .eq("status", "approved")
     .eq("category", "news")
     .order('collision_date', { ascending: false });

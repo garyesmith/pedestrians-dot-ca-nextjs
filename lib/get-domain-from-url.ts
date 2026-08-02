@@ -70,7 +70,10 @@ export function getDomainFromUrl(url:string) {
         case "windsorstar.com":
             return "The Windsor Star";
             break;
+        case "sootoday.com":
+            return "Soo Today";
+            break;
         default:
-            return "BLARGH";
+            return url;
     }
 }

@@ -25,12 +25,12 @@ export default function formatFancyDate(dateStr:string, timeOfDayStr:string) {
             timeOfDayStr="";
     }
     try {
-        const hoursDifference = Math.abs(differenceInHours(new Date(), dateStr));
-        if (hoursDifference < 24) {
+        const daysAgo=differenceInDays(new Date(), dateStr);
+        const hoursAgo = Math.abs(differenceInHours(new Date(), dateStr));
+        if (daysAgo<1 && hoursAgo>0 && hoursAgo < 24) {
             return "Less than a day ago"+timeOfDayStr;
         }
-        let daysAgo=differenceInDays(new Date(), dateStr);
-        if (daysAgo<7) {
+        if (daysAgo<3) {
             return formatDistanceToNow(dateStr, { addSuffix: true })+timeOfDayStr;
         } else {
             return format(dateStr, 'MMM d, yyyy')+timeOfDayStr;
