@@ -73,7 +73,7 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
         .order('collision_date', { ascending: false }
     );
 
-    if (city!="All") {
+    if (city!="all") {
         query = query.eq("city", city);
     }
     if (typeof earliestDate != "undefined") {
