@@ -3,7 +3,7 @@ export type NewsArticle = {
   id: string;
   title: string;
   url: string;
-  created_at: string;
+  collision_date: string;
   image_url: string;
 };
 
