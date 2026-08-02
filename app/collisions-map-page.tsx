@@ -30,7 +30,7 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
     const cityRaw = resolvedSearchParams.city;
     var city: string = Array.isArray(cityRaw) 
     ? cityRaw[0] 
-    : cityRaw || 'All'; 
+    : cityRaw || 'all'; 
 
     // filter by city and date range picker values
     var earliestDate = resolvedSearchParams.earliest;
