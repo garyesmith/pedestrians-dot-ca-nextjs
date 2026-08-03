@@ -339,6 +339,8 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
 
      if (rows.length === 0 || map === null) return;
 
+    closeCollisionPopup();
+
     // Recalculate the visible map area so all current rows are visible.
     const bounds = rows.reduce(
       (bounds, row) =>

@@ -18,7 +18,7 @@ export default function NewsList({ news }: NewsListProps) {
   return (
     <>
         {news.slice(0, visibleCount).map((article) => (
-            <div key={article.id} className="w-full max-w-[1024px] h-auto min-h-[120px] flex mb-5">
+            <div key={article.id} className="w-full max-w-[940px] h-auto min-h-[130px] flex mb-5">
                 <div className="flex w-full pt-4 border-top border-gray-200">
                     <div className="w-[20%] min-w-[75px] max-w-[130px] m-0 mr-3 p-0 pt-3 h-full">
                         <Link href={article.url} target="blank">
@@ -33,12 +33,12 @@ export default function NewsList({ news }: NewsListProps) {
                         </Link>
                     </div>
                     <div className="w-[80%] w-full h-full float-left">
-                        <h2 className="font-heading text-lg md:text-xl mt-2 m-0 font-semibold text-pretty">
+                        <h2 className="font-heading text-lg md:text-xl mt-2 m-0 font-semibold text-balanced">
                             <Link href={article.url} target="blank" className="hover:!underline">
                                 {article.title}
                             </Link>
                         </h2>
-                        <p className="text-lg md:text-xl flex flex-col md:flex-row md:items-center mt-1 text-pretty">
+                        <p className="text-base md:text-lg flex flex-col md:flex-row md:items-center mt-1 text-balanced">
                             {formatFancyDate(article.collision_date, "")} via {getDomainFromUrl(article.url)}.
                             <span className="hidden whitespace-nowrap ml-0 mt-1 md:mt-0 md:ml-2">
                                 <Link href={article.url} 
@@ -53,12 +53,12 @@ export default function NewsList({ news }: NewsListProps) {
         ))}
         {visibleCount < news.length && (
             <div className="flex justify-center items-center w-full h-auto my-12">
-            <button 
+              <button 
                 onClick={() => setVisibleCount((count) => count + ITEMS_PER_PAGE)}
-                className="text-white text-sm md:text-base px-6 py-2 rounded-md bg-sky-600 hover:bg-sky-700 cursor-pointer"
-            >
-                Read More &nbsp;▼
-            </button>
+                className="text-sky-700 hover:!underline text-lg md:text-xl px-6 py-2 rounded-md cursor-pointer"
+              >
+                Read More &nbsp;<span className="text-xs md:text-sm">▼</span>
+              </button>
             </div>
         )}
     </>
