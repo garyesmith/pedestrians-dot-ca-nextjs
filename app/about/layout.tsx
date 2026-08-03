@@ -17,7 +17,7 @@ export default function ProtectedLayout({
         <div className="flex-1 flex flex-col gap-20 w-full max-w-7xl p-0">
           <main className="flex-1 flex flex-col gap-6 mx-4">
             <div className="flex-1 w-full flex flex-col gap-12">
-              <div className="w-full">
+              <div className="w-full max-w-[940px]">
                 <Suspense key="supabase-news-suspense" fallback={<div className="w-full h-[220px] bg-white rounded-lg flex justify-center items-center"><img src="/loading.gif" alt="Loading..." className="w-[32px] h-auto center" /></div>}>
                   <AboutPage />
                 </Suspense>

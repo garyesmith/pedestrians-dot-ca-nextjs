@@ -183,7 +183,7 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
           "circle-color": [
             "case",
             [">", ["get", "pedestrians_fatal"], 0],
-            "#b91c1c", // darkish red
+            "#ef1414", // darkish red
             "orange"
           ],
           "circle-radius": 10,
