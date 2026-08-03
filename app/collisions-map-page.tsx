@@ -92,7 +92,7 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
 
     return (
         <div className="relative">
-            <h1 className="font-heading font-semibold text-3xl mt-0 mb-4">Pedestrian Collisions</h1>
+            <h1 className="font-heading font-semibold text-2xl md:text-3xl mt-2 mb-4">Pedestrian Collisions</h1>
             <DownloadDataSelect />
             <CollisionsMapWrapper rows={locations} cities={cities} />
         </div>
