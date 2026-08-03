@@ -70,12 +70,12 @@ export default async function AboutPage() {
 
             <h3 className="font-heading font-semibold text-lg sm:text-xl mt-8 mb-1">Insurance concerns</h3>
 
-            <p className="font-body text-base my-4">Those who survive pedestrian collisions often have life-changing injuries that lead to physical disability and economic hardship. To make matters worse, car-free pedestrians cannot purchase collision insurance to preemptively protect themselves. If pedestrians are also car owners they may be covered by their own auto insurance, but otherwise they will be at the mercy of the driver’s insurance status, or a government claims fund if a hit-and-run driver cannot be identified. Recent changes to driver insurance laws in Ontario may save drivers money while offloading more risk to pedestrians and hit-and-run victims.</p>
+            <p className="font-body text-base my-4">Those who survive pedestrian collisions often have life-changing injuries that lead to physical disability and economic hardship. To make matters worse, car-free pedestrians cannot purchase collision insurance to preemptively protect themselves. If pedestrians are also car owners they may be covered by their own auto insurance, but otherwise they will be at the mercy of the driver’s insurance status, or a government claims fund if a hit-and-run driver cannot be identified.</p>
+            <p className="font-body text-base my-4">Recent changes to driver insurance laws in Ontario may help save drivers money while offloading more risk to pedestrians and hit-and-run victims.</p>
 
-            <h3 className="font-heading font-semibold text-lg sm:text-xl mt-8 mb-1">"Just buy a car..."</h3>
+            <h3 className="font-heading font-semibold text-lg sm:text-xl mt-8 mb-1">"Just buy a car...!"</h3>
 
-
-            <p className="font-body text-base my-4">Not everybody can drive, or wants to. Some people are not physically able to drive, and some find it very stressful. Many new apartments and condominiums do not provide sufficent parking for all residents.</p>
+            <p className="font-body text-base my-4">Not everybody can drive, or wants to. Some people are not physically able to drive, and some find it very stressful. Many new apartments and condominiums do not provide sufficient parking for all residents.</p>
             
             <p className="font-body text-base my-4">Cars are also much more expensive than they were a few decades ago, with the average cost of car ownership in Canada now exceeding $1,300 per month when a lease, insurance, gasoline, maintenance, and parking are considered. Some people simply prefer to put that money towards other things.</p>
 
