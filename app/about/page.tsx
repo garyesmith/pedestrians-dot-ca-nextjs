@@ -77,9 +77,9 @@ export default async function AboutPage() {
 
             <p className="font-body text-base my-4">Not everybody can drive, or wants to. Some people are not physically able to drive, and some find it very stressful. Many new apartments and condos do not provide parking for all residents.</p>
             
-            <p className="font-body text-base my-4">Cars are also much more expensive than they were a few decades ago, with the average cost of car ownership in Canada now exceeding $1,300 per month ($15,600 per year) when a lease, insurance, gasoline, maintenance, and parking are considered. Some people simply prefer to put that money towards other things, such as rent and food.</p>
+            <p className="font-body text-base my-4">Cars are also much more expensive than they were a few decades ago, with the average cost of car ownership in Canada now exceeding $1,300 per month ($15,600 per year) when a lease, insurance, gasoline, maintenance, and parking are considered. Some people prefer to put that money towards other things, such as rent, mortgage, or food.</p>
 
-            <p className="font-body text-base my-4">Besides, everyone already agrees there are too many cars, and there is too much traffic congestion. Every person walking (or riding a bike, or taking public transit) is one less person taking up space in a lane with a personal vehicle. Everyone, including car owners, benefits when people don't feel compelled to make every trip inside a motorized vehicle, even if they own one.</p>
+            <p className="font-body text-base my-4">Besides, everyone already agrees there are too much traffic congestion. Every person walking (or riding a bike, or taking public transit) is one less person taking up space in a lane with a personal vehicle. Everyone, including car owners, benefits when people don't feel compelled to make every trip inside a motorized vehicle, even if they own one.</p>
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">How can this website help?</h3>
 
@@ -91,7 +91,7 @@ export default async function AboutPage() {
             
             <p className="font-body text-base my-4">Initiatives such as <a className="text-sky-700 hover:!underline" href="https://visionzeronetwork.org/" target="_blank"  rel="noopener noreferrer">Vision Zero</a> have proved effective in places where they have been rigorously implemented. Advocacy groups like <a className="text-sky-700 hover:!underline" href="https://www.walktoronto.ca/about/" target="_blank"  rel="noopener noreferrer">Walk Toronto</a> continue to push for positive change. Initiatives to <a className="text-sky-700 hover:!underline" href="aHJvbWUyBggAEEUYOdIBCDM0MjBqMGo0qAIAsAIB&sourceid=chrome&source=chrome.ob&ie=UTF-https://www.cp24.com/politics/toronto-city-hall/2026/07/11/toronto-is-looking-to-have-more-pedestrian-friendly-streets-what-could-that-look-like/" target="_blank"  rel="noopener noreferrer">pedestrianize</a> busy city streets and make them accessible to non-drivers are also helping to slowly challenge the idea that public streets are only for those in cars.</p>
 
-            <p className="font-body text-base my-4">Everyone is a pedestrian sometimes: and even the most dedicated driver transforms into a pedestrian when they park and exit their vehicle. Streets that are safer for pedestrians are safer for everyone.</p>
+            <p className="font-body text-base my-4">Everyone is a pedestrian sometimes, and even the most dedicated driver transforms into a pedestrian when they park and exit their vehicle. Streets that are safer for pedestrians are safer for everyone.</p>
 
             <hr className="mt-8 mb-2" />
 
