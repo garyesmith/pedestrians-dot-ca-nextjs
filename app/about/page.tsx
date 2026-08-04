@@ -11,7 +11,7 @@ export default async function AboutPage() {
 
             <p className="font-body text-base my-4">This website is maintained by Gary Smith. I’m a <a className="text-sky-700 hover:!underline" href="https://www.garysmith.ca" target="_blank"  rel="noopener noreferrer">web developer</a> living and working in Toronto. I'm also studying <a className="text-sky-700 hover:!underline" href="https://continuing.torontomu.ca/public/category/courseCategoryCertificateProfile.do?method=load&certificateId=170501" target="_blank"  rel="noopener noreferrer">Geographic Information Systems</a> part time at Toronto Metropolitan University.</p>
 
-            <p className="font-body text-base my-4">If you have  feedback about this site, or would like to help improve or expand its scope, feel free to send me an email at <a className="text-sky-700 hover:!underline" href="mailto:garyesmith@gmail.com">garyesmith@gmail.com</a>.</p>
+            <p className="font-body text-base my-4">If you have  feedback about this site, or would like to help improve or expand its scope to additional parts of Canada, please feel free to send me an email at <a className="text-sky-700 hover:!underline" href="mailto:garyesmith@gmail.com">garyesmith@gmail.com</a>.</p>
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">Don’t governments track this?</h3>
 
@@ -79,7 +79,7 @@ export default async function AboutPage() {
             
             <p className="font-body text-base my-4">Cars are also much more expensive than they were a few decades ago, with the average cost of car ownership in Canada now exceeding $1,300 per month ($15,600 per year) when leasing, insurance, gasoline, maintenance, and parking are considered. Some people prefer to put that money towards other things, such as rent, mortgage, or food.</p>
 
-            <p className="font-body text-base my-4">Besides, everyone already agrees there is too much traffic congestion. Every person walking (or riding a bike, or taking public transit) is one less person taking up space in a lane with a personal vehicle. Everyone, including car owners, benefits when people don't feel compelled to make every trip inside a motorized vehicle.</p>
+            <p className="font-body text-base my-4">Besides, everyone already agrees there is too much traffic congestion. Every person walking (or riding a bike, or taking public transit) is one less person taking up space in a lane with a personal vehicle. Everyone, including a car owner, benefits when people don't feel compelled to make every trip inside a motorized vehicle.</p>
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">How can this website help?</h3>
 
