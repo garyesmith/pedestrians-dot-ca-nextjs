@@ -5,7 +5,7 @@ export default async function AboutPage() {
         <>
             <h1 className="font-heading text-balanced font-semibold text-2xl sm:text-3xl mt-2 mb-9">About this Website</h1>
 
-            <p className="font-body text-base my-4">This website monitors breaking news about pedestrian-involved collisions in Ontario, Canada. Through automation and human moderation, each collision is geocoded and tagged to describe the location, date, time, and number of pedestrians injured or killed.</p>
+            <p className="font-body text-base my-4">This website monitors breaking news about pedestrian-involved collisions in Ontario, Canada. Each collision is geocoded and tagged to describe the location, date, time, and number of pedestrians injured or killed.</p>
 
             <p className="font-body text-base my-4"><img src="/about6.jpg" alt="A busy Toronto corner with pedestrians and streetcars" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-right sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />This up-to-date  collision data is free to download in <a className="text-sky-700 hover:!underline" href="/data/geojson">GeoJSON</a>, <a className="text-sky-700 hover:!underline" href="/data/shapefile">ESRI Shapefile</a>, and <a className="text-sky-700 hover:!underline" href="/data/csv">CSV</a> formats.</p>
 
@@ -21,7 +21,7 @@ export default async function AboutPage() {
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">How accurate is the data on this website?</h3>
 
-            <p className="font-body text-base my-4">It is as accurate as possible given the methodology. Breaking news reports sometimes contain errors, and these may be propagated in the data here. And since the news sources are only a snapshot, any corrections or changes (such as an injured pedestrian later dying) may not be reflected in this data.</p>
+            <p className="font-body text-base my-4">It is as accurate as possible given the methodology, which involves a combination of automated scripts and human moderation. Breaking news reports sometimes contain errors, and these may be propagated in the data here. And since the news sources are only a snapshot, any corrections or changes (such as an injured pedestrian later dying) may not be reflected in this data.</p>
 
              <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">What about cyclists, scooter riders, and others?</h3>
 
