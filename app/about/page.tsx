@@ -21,11 +21,11 @@ export default async function AboutPage() {
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">How accurate is the data on this website?</h3>
 
-            <p className="font-body text-base my-4">It is as accurate as possible given the methodology. But breaking news reports often include errors, and these may be propagated in the data here. And since the news sources are only a snapshot, any corrections or changes (such as an injured pedestrian later dying) may not be reflected in this data.</p>
+            <p className="font-body text-base my-4">It is as accurate as possible given the methodology. Breaking news reports sometimes contain errors, and these may be propagated in the data here. And since the news sources are only a snapshot, any corrections or changes (such as an injured pedestrian later dying) may not be reflected in this data.</p>
 
              <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">What about cyclists, scooter riders, and others?</h3>
 
-            <p className="font-body text-base my-4">Every type of road user has unique risks and concerns, but this website is limited to tracking pedestrian collisions. Here, that means those who are specifically described as pedestrians in news reports, or who are described as not operating a vehicle when involved in a collision. One exception is users of mobility scooters, who are classified more like wheelchair users and considered pedestrians under Ontario law.</p>
+            <p className="font-body text-base my-4">Every type of road user has unique risks and concerns, but this website is limited to tracking pedestrian collisions. Here, that means those who are specifically described as pedestrians in news reports, or who are described as not operating a vehicle when involved in a collision. One exception is users of mobility scooters, who are classified like wheelchair users and considered pedestrians under Ontario law.</p>
 
 
             <h1 className="font-heading text-balanced font-semibold text-2xl sm:text-3xl mt-12 mb-4">About Pedestrian Safety</h1>
@@ -48,9 +48,9 @@ export default async function AboutPage() {
 
             <p className="font-body text-base my-4">Inadequate traffic infrastructure can force pedestrians to make dangerous decisions. Too often, crosswalks are placed unreasonably far apart, light cycles are interminably long, crosswalk paint is faded, and “beg buttons” do not work.</p>
 
-            <p className="font-body text-base my-4"><img src="/about5.jpg" alt="A photo of a closed sidewalk in Toronto" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-right sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />Traffic light cycles allow the same amount of time for every pedestrian to cross, whether they are young, old, able-bodied, or disabled. Parked cars, delivery trucks, signage, and road construction often obstructs sidewalks, leaving pedestrians to improvise their routes and balance safety with the need to get to their destination on time.</p>
+            <p className="font-body text-base my-4"><img src="/about5.jpg" alt="A photo of a closed sidewalk in Toronto" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-right sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />Traffic light cycles allow the same amount of time for every pedestrian to cross, whether they are young, old, able-bodied, or disabled. Parked cars, delivery trucks, signage, and construction barricades often obstruct sidewalks, leaving pedestrians to improvise their routes and balance safety with the need to get to their destination on time.</p>
 
-            <p className="font-body text-base my-4">Meanwhile, so-called minor driver infractions such as speeding, rolling stop signs, blocking crosswalks, or making turns without yielding to pedestrians are rarely enforced strictly. Many people see traffic enforcement as a waste of police resources or a simple "cash grab" despite the fact that far more Canadians are killed by drivers each year than by violent criminals wielding guns or knives.</p>
+            <p className="font-body text-base my-4">Meanwhile, so-called minor driver infractions such as speeding, rolling stop signs, blocking crosswalks, or making turns without yielding to pedestrians are rarely enforced strictly. Many people see traffic enforcement as a waste of police resources or a simple "cash grab" despite the fact that far more Canadians are killed by drivers each year than by criminals with guns or knives.</p>
         
             <p className="font-body text-base my-4">Hundreds of thousands of charges against Ontario drivers were withdrawn in 2025 due to traffic court backlogs. In Toronto, automated speed cameras were repeatedly vandalized before being banned altogether by the Ontario government in October of 2025. By May of 2026, Toronto speeding incidents had increased 200%.</p>
 
@@ -70,14 +70,14 @@ export default async function AboutPage() {
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">Insurance concerns</h3>
 
-            <p className="font-body text-base my-4">Pedestrians who survive serious collisions often have life-changing injuries that lead to physical disability and economic hardship. To make matters worse, car-free pedestrians cannot purchase collision insurance to preemptively protect themselves. If pedestrians are also car owners they may be covered by their own auto insurance, but otherwise they will be at the mercy of the driver’s insurance status, or a government claims fund if a hit-and-run driver cannot be identified.</p>
+            <p className="font-body text-base my-4">Pedestrians who survive serious collisions often have life-changing injuries that lead to physical disability and economic hardship. To make matters worse, car-free pedestrians cannot purchase collision insurance to preemptively protect themselves. If pedestrians are also car owners they may be covered by their own auto insurance. Otherwise, they are at the mercy of the driver’s insurance status, or a government claims fund if a hit-and-run driver cannot be identified.</p>
             <p className="font-body text-base my-4">Recent changes to driver insurance laws in Ontario may help save drivers money while offloading more risk to pedestrians and hit-and-run victims.</p>
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">"Just buy a car!"</h3>
 
             <p className="font-body text-base my-4">Not everybody can drive, or wants to. Some people are not physically able to drive, and some find it very stressful. Many new apartments and condos do not provide parking for all residents.</p>
             
-            <p className="font-body text-base my-4">Cars are also much more expensive than they were a few decades ago, with the average cost of car ownership in Canada now exceeding $1,300 per month when a lease, insurance, gasoline, maintenance, and parking are considered. Some people simply prefer to put that money towards other things, such as rent and food.</p>
+            <p className="font-body text-base my-4">Cars are also much more expensive than they were a few decades ago, with the average cost of car ownership in Canada now exceeding $1,300 per month ($15,600 per year) when a lease, insurance, gasoline, maintenance, and parking are considered. Some people simply prefer to put that money towards other things, such as rent and food.</p>
 
             <p className="font-body text-base my-4">Besides, everyone already agrees there are too many cars, and there is too much traffic congestion. Every person walking (or riding a bike, or taking public transit) is one less person taking up space in a lane with a personal vehicle. Everyone, including car owners, benefits when people don't feel compelled to make every trip inside a motorized vehicle, even if they own one.</p>
 
