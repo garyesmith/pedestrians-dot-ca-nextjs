@@ -32,23 +32,23 @@ export default async function AboutPage() {
 
             <p className="font-body text-base my-4"><img src="/about2.jpg" alt="A photo of a pedestrian crosswalk in Toronto" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-right sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />It is often said that pedestrians are the most vulnerable road users, lacking the protection of helmets, seatbelts, and steel frames. The most recent Ontario road safety report shows that over 100 pedestrians were killed in vehicle collisions in 2022, and over 3,000 were injured.</p>
 
-            <p className="font-body text-base my-4">Even low-speed collisions can kill or seriously injure. And at 50 km/h, the default speed limit in Ontario cities and towns, a vehicle driver has an 85% chance of killing any person they strike.</p>
+            <p className="font-body text-base my-4">Even low-speed collisions can kill or seriously injure. At 50 km/h, the default speed limit in Ontario cities and towns, a vehicle driver has an 85% chance of killing any person they strike.</p>
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1 clear-both">Isn’t road safety a shared responsibility?</h3>
 
-            <p className="font-body text-base my-4">Yes, but the responsibility and risks are not shared equally. Pedestrians must obey laws and protect themselves from danger. But  road infrastructure and traffic regulations were primarily created with drivers in mind. Pedestrians have historically been afterthoughts in urban planning, in some cases classified as an "impedance" rather than legitimate road users.</p>
+            <p className="font-body text-base my-4">Yes, but the responsibility and risks are not shared equally. Pedestrians must obey laws and protect themselves from danger. But  road infrastructure and traffic regulations were primarily created with drivers in mind. Pedestrians have historically been afterthoughts in urban planning, in some cases considered a mere "impedance" rather than legitimate road users.</p>
 
-            <p className="font-body text-base my-4"><img src="/about3.jpg" alt="A photo of a pedestrian crosswalk in Toronto" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-left sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />In Ontario’s 2022 road safety report, most pedestrians injured or killed in intersections had the right of way. That year, 11 pedestrians were killed and 183 were injured while walking or standing on sidewalks. Following traffic rules does not guarantee safety for pedestrians.</p>
+            <p className="font-body text-base my-4"><img src="/about3.jpg" alt="A photo of a pedestrian crosswalk in Toronto" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-left sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />In Ontario’s 2022 road safety report, most pedestrians injured or killed in intersections had the right of way. That year, 11 pedestrians were killed and 183 were injured while walking or standing on sidewalks. Dutifully following traffic rules does not guarantee safety for pedestrians.</p>
 
             <p className="font-body text-base my-4">There is no specific law called "jaywalking" in Ontario. Instead, a mix of regulations dictate when, where and how it is permissible to cross mid-block, and these rules vary between cities and municipalities. Drivers must yield to pedestrians in crossings.</p>
             
-            <p className="font-body text-base my-4">Often, traffic rules implicitly favour driver convenience over safety. In much of North America right turns on red lights were legalized in the 1970s as a temporary measure to save gasoline during an oil crisis. The practice became permanent, despite the fact that it creates enormous danger for pedestrians as many drivers look left for a “gap” in traffic as they accelerate to the right. Attempts to overturn right-turn-on-red laws have mostly failed, in part because fears of traffic congestion have superseded the risks to pedestrians.</p>
+            <p className="font-body text-base my-4">Often, traffic rules implicitly favour driver convenience over safety. In much of North America, right turns on red lights were legalized in the 1970s as a temporary measure to save gasoline during an oil crisis. The practice became permanent, despite creating enormous danger for pedestrians as many drivers look left for a “gap” in traffic while they simultaneously accelerate to the right. Attempts to overturn right-turn-on-red laws have mostly failed, in part because fears of traffic congestion have superseded the risks to pedestrians.</p>
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">Infrastructure and traffic enforcement</h3>
 
             <p className="font-body text-base my-4">Inadequate traffic infrastructure can force pedestrians to make dangerous decisions. Too often, crosswalks are placed unreasonably far apart, light cycles are interminably long, crosswalk paint is faded, and “beg buttons” do not work.</p>
 
-            <p className="font-body text-base my-4"><img src="/about5.jpg" alt="A photo of a closed sidewalk in Toronto" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-right sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />Traffic light cycles allow the same amount of time for every pedestrian to cross, whether they are young, old, able-bodied, or disabled. Parked cars, delivery trucks, signage, and construction barricades often obstruct sidewalks, leaving pedestrians to improvise their routes and balance safety with the need to get to their destination on time.</p>
+            <p className="font-body text-base my-4"><img src="/about5.jpg" alt="A photo of a closed sidewalk in Toronto" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-right sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />Traffic light cycles allot the same amount of time for every pedestrian to cross, whether they are young, old, able-bodied, or disabled. Parked cars, delivery trucks, signage, and construction barricades often obstruct sidewalks, leaving pedestrians to improvise their routes and balance safety with the need to get to their destination on time.</p>
 
             <p className="font-body text-base my-4">Meanwhile, so-called minor driver infractions such as speeding, rolling stop signs, blocking crosswalks, or making turns without yielding to pedestrians are rarely enforced strictly. Many people see traffic enforcement as a waste of police resources or a simple "cash grab" despite the fact that far more Canadians are killed by drivers each year than by criminals with guns or knives.</p>
         
@@ -56,7 +56,7 @@ export default async function AboutPage() {
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">Vehicle design factors</h3>
 
-            <p className="font-body text-base my-4">In recent decades, personal vehicles have continued to grow in both size and weight, a practice sometimes known as “carspreading”. This is due to a combination of factors, including:</p>
+            <p className="font-body text-base my-4">In recent decades, personal vehicles have steadily grown in physical size and weight, a practice sometimes known as “carspreading”. This is a result of several factors, including:</p>
             
             <ul className="list-disc pl-6">
                 <li className="font-body text-base my-4">marketing that suggests large and tall vehicles are more aggressive and masculine</li>
@@ -66,12 +66,12 @@ export default async function AboutPage() {
 
             <p className="font-body text-base my-4">Additionally, the exclusion of SUVS from the strictest levels of environmental regulation in the US has made them more profitable for manufacturers, and has led to the discontinuing of many compact vehicle models.</p>
             
-            <p className="font-body text-base my-4">These larger vehicles increase the danger to pedestrians, with taller front-ends on cars alone potentially causing hundreds of additional pedestrian deaths in the US compared to traditional lower hoods. Canadian automotive designs and safety standards largely mirror those in the US.</p>
+            <p className="font-body text-base my-4">Larger vehicles are more dangerous for pedestrians, with taller front-ends on cars alone potentially causing hundreds of additional pedestrian deaths in the US compared to traditional lower hoods. Canadian automotive designs and safety standards largely mirror those in the US.</p>
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">Insurance concerns</h3>
 
-            <p className="font-body text-base my-4">Pedestrians who survive serious collisions often have life-changing injuries that lead to physical disability and economic hardship. To make matters worse, car-free pedestrians cannot purchase collision insurance to preemptively protect themselves. If pedestrians are also car owners they may be covered by their own auto insurance. Otherwise, they are at the mercy of the driver’s insurance status, or a government claims fund if a hit-and-run driver cannot be identified.</p>
-            <p className="font-body text-base my-4">Recent changes to driver insurance laws in Ontario may help save drivers money while offloading more risk to pedestrians and hit-and-run victims.</p>
+            <p className="font-body text-base my-4">Pedestrians who survive serious collisions often have life-changing injuries that lead to physical disability and economic hardship. To make matters worse, car-free pedestrians cannot purchase collision insurance to preemptively protect themselves. If pedestrians are also car owners, they may be covered by their own auto insurance. Otherwise, they are at the mercy of the driver’s insurance, or a government claims fund if a hit-and-run driver cannot be identified.</p>
+            <p className="font-body text-base my-4">Recent changes to driver insurance laws in Ontario are intended to save drivers money, but they may also offload even more risk onto pedestrians and hit-and-run victims.</p>
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">"Just buy a car!"</h3>
 
