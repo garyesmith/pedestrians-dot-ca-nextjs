@@ -39,7 +39,8 @@ export default function FatalityInjuryCounts({ row }: SummaryProps) {
                             />
                             ))
                     }    
-                    <span className="ml-1 mr-2">Injury</span>
+                    {row.pedestrians_injured==1 && <span className="ml-1 mr-2">Injury</span>}
+                    {row.pedestrians_injured>1 && <span className="ml-1 mr-2">Injuries</span>}
                 </span>
             }
         </>

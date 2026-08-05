@@ -64,7 +64,7 @@ export default async function AboutPage() {
                 <li className="font-body text-base my-4">the electrification of vehicles through the addition of very heavy batteries</li>
             </ul>
 
-            <p className="font-body text-base my-4">Additionally, the exclusion of SUVS from the strictest levels of environmental regulation in the US has made them more profitable for manufacturers, and has led to the discontinuing of many compact vehicle models.</p>
+            <p className="font-body text-base my-4">Additionally, the exclusion of SUVS from the strictest levels of environmental regulation in the US made them more profitable for manufacturers, which led to the discontinuing of many compact vehicle models.</p>
             
             <p className="font-body text-base my-4">Larger vehicles are more dangerous for pedestrians, with taller front-ends on cars alone potentially causing hundreds of additional pedestrian deaths in the US compared to traditional lower hoods. Canadian automotive designs and safety standards largely mirror those in the US.</p>
 
