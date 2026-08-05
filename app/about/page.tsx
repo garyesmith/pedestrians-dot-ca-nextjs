@@ -5,13 +5,13 @@ export default async function AboutPage() {
         <>
             <h1 className="font-heading text-balanced font-semibold text-2xl sm:text-3xl mt-2 mb-9">About this Website</h1>
 
-            <p className="font-body text-base my-4">This website monitors breaking news about pedestrian-involved collisions in Ontario, Canada. Each collision is geocoded and tagged to describe the location, date, time, and number of pedestrians injured or killed.</p>
+            <p className="font-body text-base my-4">This website monitors daily breaking news about pedestrian-involved collisions in Ontario, Canada. Each collision is geocoded and tagged to describe the location, date, time, and number of pedestrians injured or killed.</p>
             
             <p className="font-body text-base my-4"><img src="/about6.jpg" alt="A busy Toronto corner with pedestrians and streetcars" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-right sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />The up-to-date  collision data is free to download in <a className="text-sky-700 hover:!underline" href="/data/geojson">GeoJSON</a>, <a className="text-sky-700 hover:!underline" href="/data/shapefile">ESRI Shapefile</a>, and <a className="text-sky-700 hover:!underline" href="/data/csv">CSV</a> formats.</p>
 
             <p className="font-body text-base my-4">This website is maintained by Gary Smith. I’m a <a className="text-sky-700 hover:!underline" href="https://www.garysmith.ca" target="_blank"  rel="noopener noreferrer">web developer</a> living and working in Toronto. I'm also studying <a className="text-sky-700 hover:!underline" href="https://continuing.torontomu.ca/public/category/courseCategoryCertificateProfile.do?method=load&certificateId=170501" target="_blank"  rel="noopener noreferrer">Geographic Information Systems</a> part time at Toronto Metropolitan University.</p>
 
-            <p className="font-body text-base my-4">If you have  feedback about this site, or would like to help expand its scope to additional parts of Canada, please email at <a className="text-sky-700 hover:!underline" href="mailto:garyesmith@gmail.com">garyesmith@gmail.com</a>.</p>
+            <p className="font-body text-base my-4">If you have  feedback about this site, or would like to help expand its scope to cover additional regions of Canada, please email at <a className="text-sky-700 hover:!underline" href="mailto:garyesmith@gmail.com">garyesmith@gmail.com</a>.</p>
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">Don’t governments track this?</h3>
 

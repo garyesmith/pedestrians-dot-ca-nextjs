@@ -73,6 +73,12 @@ export function getDomainFromUrl(url:string) {
         case "sootoday.com":
             return "Soo Today";
             break;
+        case "quintenews.com":
+            return "Quinte News";
+            break;
+        case "nugget.ca":
+            return "North Bay Nugget";
+            break;
         default:
             return url;
     }
