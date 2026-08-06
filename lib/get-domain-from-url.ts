@@ -82,6 +82,9 @@ export function getDomainFromUrl(url:string) {
         case "thegreenline.to":
             return "The Green Line";
             break;
+        case "theconversation.com":
+            return "The Conversation";
+            break;
         default:
             return url;
     }
