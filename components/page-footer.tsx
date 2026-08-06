@@ -1,31 +1,59 @@
 import Link from 'next/link';
+import Image from 'next/image'
 
 const year = new Date().getFullYear();
 
 export default function PageFooter() {
     return (
-        <footer className="w-full bg-gray-100 flex items-center justify-center border-t mx-auto text-center text-base md:text-sm gap-8 py-16">
-          <p>
-            <span>&copy; {year} by <Link className="font-bold hover:!underline" href="https://www.garysmith.ca" target="_blank">Gary Smith</Link></span>
-            <br className="block md:hidden my-2" />
-            <span className="hidden md:inline">&nbsp;&bull;&nbsp;</span>
+        <footer className="w-full max-w-[480px] py-10">
+          <div
+            className="
+              mx-auto
+              flex
+              flex-col md:flex-row
+              items-center
+              justify-evenly
+              gap-4 md:gap-2
+              text-center
+              text-lg md:text-base
+            "
+          >
+            <span className="px-3">
+              &copy; {year} by{" "}Gary Smith
+            </span>
+
             <a
               href="./privacy-policy"
-              className="font-bold hover:!underline"
+              className="text-sky-700 font-normal hover:underline px-3 py-2"
               rel="noreferrer"
             >
               Privacy Policy
             </a>
-            <br className="block md:hidden my-2" />
-            <span className="hidden md:inline">&nbsp;&bull;&nbsp;</span>
+
             <a
               href="./terms-of-use"
-              className="font-bold hover:!underline"
+              className="text-sky-700 font-normal hover:underline px-3 py-2"
               rel="noreferrer"
             >
               Terms of Use
             </a>
-          </p>
+
+            <a
+              href="https://bsky.app/profile/pedestrians.ca"
+              target="_blank"
+              rel="noreferrer"
+              className="p-2"
+              aria-label="Follow Pedestrians.ca on Bluesky"
+            >
+              <Image
+                src="/icon-bluesky.webp"
+                width={32}
+                height={32}
+                alt=""
+                className="h-auto md:w-[22px] md:mt-1"
+              />
+            </a>
+          </div>
         </footer>
     );
 }
