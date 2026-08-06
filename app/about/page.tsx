@@ -13,7 +13,7 @@ export default async function AboutPage() {
 
             <p className="font-body text-base my-4">If you have  feedback about this site, or would like to help expand its scope to cover additional regions of Canada, please email at <a className="text-sky-700 hover:!underline" href="mailto:garyesmith@gmail.com">garyesmith@gmail.com</a>.</p>
 
-            <p className="font-body text-base my-4">Our news feed is also posted on Bluesky at <a href="https://bsky.app/profile/pedestrians.ca" className="text-sky-700 hover:!underline" target="_blank" rel="nofollow">@pedestrians.ca</a>.</p>
+            <p className="font-body text-base my-4">Our news feed is also available on Bluesky at <a href="https://bsky.app/profile/pedestrians.ca" className="text-sky-700 hover:!underline" target="_blank" rel="nofollow">@pedestrians.ca</a>.</p>
             
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">Don’t governments track this?</h3>
 
