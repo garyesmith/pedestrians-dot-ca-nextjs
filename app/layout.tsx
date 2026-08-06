@@ -9,8 +9,25 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Pedestrian Collision Monitor",
-  description: "A tool to track and visualize pedestrian collisions and related news in Ontario,",
+  title: "Pedestrians.ca | Ontario Pedestrian Collision Monitor",
+  description: "Tracking and mapping breaking news about pedestrian-involved collisions in Ontario, Canada.",
+  openGraph: {
+    title: "Pedestrians.ca | Ontario Pedestrian Collision Monitor",
+    description:
+      "Tracking and mapping daily breaking news about pedestrian-involved collisions in Ontario, Canada",
+    url: "https://www.pedestrians.ca",
+    siteName: "Pedestrians",
+    images: [
+      {
+        url: "https://www.pedestrians.ca/pedestrians-ca-og-1200-x-630.png",
+        width: 1200,
+        height: 630,
+        alt: "Pedestrian Streetscape in Toronto",
+      },
+    ],
+    locale: "en_CA",
+    type: "website",
+  },
 };
 
 const sourceSans3 = Source_Sans_3({

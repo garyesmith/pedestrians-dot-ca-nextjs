@@ -6,7 +6,7 @@ import DownloadDataSelect from "@/components/download-data-select";
 export const metadata = {
   title: "Pedestrians.ca | Ontario Pedestrian Collision Tracker",
   description:
-    "Tracking and mapping daily breaking news about pedestrian-involved collisions in Ontario, Canada.",
+    "Tracking and mapping breaking news about pedestrian-involved collisions in Ontario, Canada.",
 }
 
 export default async function CollisionsMapPage({ searchParams }: MapSearchProps) {
