@@ -5,7 +5,9 @@ const year = new Date().getFullYear();
 
 export default function PageFooter() {
     return (
-        <footer className="w-full max-w-[480px] py-10">
+      <>
+        <hr className="w-full border-t border-gray-200" />
+        <footer className="w-full max-w-[480px] pt-3 pb-10">
           <div
             className="
               mx-auto
@@ -55,5 +57,6 @@ export default function PageFooter() {
             </a>
           </div>
         </footer>
+      </>
     );
 }
