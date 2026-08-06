@@ -15,7 +15,7 @@ export default async function NewsPage() {
 
     return (
         <>
-            <h1 className="font-heading font-semibold text-2xl md:text-3xl mt-2 mb-4">Pedestrian News</h1>
+            <h1 className="font-heading font-semibold text-xl md:text-2xl mt-2 mb-4">Pedestrian News</h1>
             <NewsList news={news} />
         </>
     );

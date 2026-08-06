@@ -9,7 +9,7 @@ export default async function AboutPage() {
     
     return (
         <>
-            <h1 className="font-heading text-balanced font-semibold text-2xl sm:text-3xl mt-2 mb-9">About this Website</h1>
+            <h1 className="font-heading text-balanced font-semibold text-xl sm:text-2xl mt-2 mb-9">About this Website</h1>
 
             <p className="font-body text-base my-4">This website monitors daily breaking news about pedestrian-involved collisions in Ontario, Canada. Each collision is geocoded and tagged to describe the location, date, time, and number of pedestrians injured or killed.</p>
             

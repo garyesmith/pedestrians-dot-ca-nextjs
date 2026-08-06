@@ -11,7 +11,7 @@ export default async function TermsOfUsePage() {
     
     return (
         <div className="max-w-[768px]">
-            <h1 className="font-heading font-semibold text-2xl md:text-3xl mt-0 mb-4">Terms of Use</h1>
+            <h1 className="font-heading font-semibold text-xl md:text-2xl mt-0 mb-4">Terms of Use</h1>
             <h3 className="my-6 text-lg font-semibold italic">Last Updated: July 1, 2026</h3>
             <p className="my-6 text-lg">This Terms of Use applies to the <b>Ontario Pedestrian Collision Tracker</b> website  ("the Site") hosted at <Link href="https://www.pedestrians.ca" className="hover:underline whitespace-nowrap">https://www.pedestrians.ca</Link >. By continuing to use the Site, you agree to be bound by these Terms of Use.</p>
             <ol>
