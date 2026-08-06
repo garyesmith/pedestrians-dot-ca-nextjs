@@ -46,9 +46,11 @@ export default function CollisionsList({
           }`}
         >
               <h2 className="heading-text text-base md:text-lg">
-                {!!totalFatal && <span className="text-red-600">{totalFatal} pedestrian fatalities </span>}
+                {totalFatal==1 && <span className="text-red-600">{totalFatal} pedestrian fatality </span>}
+                {totalFatal>1 && <span className="text-red-600">{totalFatal} pedestrian fatalities </span>}
                 {(!!totalFatal && !!totalInjured) && <span>and </span>}
-                {!!totalInjured && <span className="text-orange-600">{totalInjured} pedestrian injuries </span>}
+                {totalInjured==1 && <span className="text-orange-600">{totalInjured} pedestrian injury </span>}
+                {totalInjured>1 && <span className="text-orange-600">{totalInjured} pedestrian injuries </span>}
                 {(totalFatal==0 && totalInjured==0 && rows.length>0) && <span>No injuries or fatalities </span>}
                 {!!rows.length && <span>in {rows.length} collision{rows.length>1 && <span>s</span>}.</span>}
                 {rows.length<1 && <span>No pedestrian collisions reported.</span>}
