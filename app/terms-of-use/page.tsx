@@ -1,5 +1,12 @@
 import Link from 'next/link';
 
+export const metadata = {
+  title: "Pedestrians.ca | Terms of Use",
+  description:
+    "Terms of Use for the Ontario Pedestrian Collision tracker website.",
+}
+
+
 export default async function TermsOfUsePage() {
     
     return (

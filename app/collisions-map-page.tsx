@@ -3,6 +3,12 @@ import { createClient } from "@/lib/supabase/server";
 import { MapSearchProps} from "@/lib/mapsearchprops-interface";
 import DownloadDataSelect from "@/components/download-data-select";
 
+export const metadata = {
+  title: "Pedestrians.ca | Ontario Pedestrian Collision Tracker",
+  description:
+    "Tracking and mapping daily breaking news about pedestrian-involved collisions in Ontario, Canada.",
+}
+
 export default async function CollisionsMapPage({ searchParams }: MapSearchProps) {
     
     const supabase = await createClient();

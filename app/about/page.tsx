@@ -1,4 +1,10 @@
 
+export const metadata = {
+  title: "Pedestrians.ca | About the site",
+  description:
+    "Information about the Ontario Pedestrian Collision Tracker website and issues impacting pedestrian safety in Ontario.",
+}
+
 export default async function AboutPage() {
     
     return (

@@ -1,5 +1,11 @@
 import Link from 'next/link';
 
+export const metadata = {
+  title: "Pedestrians.ca | Privacy Policy",
+  description:
+    "Privacy Policy for the Ontario Pedestrian Collision tracker website.",
+}
+
 export default async function PrivacyPolicyPage() {
     
     return (
