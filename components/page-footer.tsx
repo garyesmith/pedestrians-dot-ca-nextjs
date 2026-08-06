@@ -50,7 +50,7 @@ export default function PageFooter() {
                 width={32}
                 height={32}
                 alt=""
-                className="h-auto md:w-[22px] md:mt-1"
+                className="h-auto md:w-[20px] md:mt-[2px]"
               />
             </a>
           </div>
