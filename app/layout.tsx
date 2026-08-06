@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { ThemeProvider } from "next-themes";
+import type { AppProps } from 'next/app';
+import { Analytics } from '@vercel/analytics/next';
 import "./globals.css";
 
 const defaultUrl = process.env.VERCEL_URL
@@ -58,6 +60,7 @@ export default function RootLayout({
         >
           {children}
         </ThemeProvider>
+        <Analytics />
       </body>
     </html>
   );
