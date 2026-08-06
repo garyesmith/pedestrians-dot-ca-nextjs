@@ -79,6 +79,9 @@ export function getDomainFromUrl(url:string) {
         case "nugget.ca":
             return "North Bay Nugget";
             break;
+        case "thegreenline.to":
+            return "The Green Line";
+            break;
         default:
             return url;
     }
