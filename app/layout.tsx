@@ -19,7 +19,7 @@ export const metadata: Metadata = {
     description:
       "Tracking and mapping daily breaking news about pedestrian-involved collisions in Ontario, Canada",
     url: "https://www.pedestrians.ca",
-    siteName: "Pedestrians",
+    siteName: "Pedestrians.ca",
     locale: "en_CA",
     type: "website",
   },
