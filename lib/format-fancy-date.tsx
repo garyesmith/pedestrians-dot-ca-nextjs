@@ -3,6 +3,9 @@
 // If the date string is invalid, return string 'NO DATE'
 
 import { format, differenceInDays, differenceInHours, formatDistanceToNow } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
+
+const timeZone = 'America/Toronto';
 
 export default function formatFancyDate(dateStr:string, timeOfDayStr:string) {
     switch (timeOfDayStr) {
@@ -25,15 +28,17 @@ export default function formatFancyDate(dateStr:string, timeOfDayStr:string) {
             timeOfDayStr="";
     }
     try {
-        const daysAgo=differenceInDays(new Date(), dateStr);
-        const hoursAgo = Math.abs(differenceInHours(new Date(), dateStr));
+        let rightNowZoned=toZonedTime(new Date(), timeZone);
+        let dateStrZoned=toZonedTime(dateStr, timeZone);
+        const daysAgo=differenceInDays(rightNowZoned, dateStrZoned);
+        const hoursAgo = Math.abs(differenceInHours(rightNowZoned, dateStrZoned));
         if (daysAgo<1 && hoursAgo>0 && hoursAgo < 24) {
             return "Less than a day ago"+timeOfDayStr;
         }
         if (daysAgo<3) {
-            return formatDistanceToNow(dateStr, { addSuffix: true })+timeOfDayStr;
+            return formatDistanceToNow(dateStrZoned, { addSuffix: true })+timeOfDayStr;
         } else {
-            return format(dateStr, 'MMM d, yyyy')+timeOfDayStr;
+            return format(dateStrZoned, 'MMM d, yyyy')+timeOfDayStr;
         }
     } catch (error) {
         console.log(error);
