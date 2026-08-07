@@ -91,6 +91,9 @@ export function getDomainFromUrl(url:string) {
         case "visionzerohfx.ghost.io":
             return "Vision Zero Kjipuktuk-Halifax";
             break;
+        case "napaneetoday.ca":
+            return "Napanee Today";
+            break;
         default:
             return url;
     }
