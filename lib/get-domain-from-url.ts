@@ -88,6 +88,9 @@ export function getDomainFromUrl(url:string) {
         case "inquinte.ca":
             return "InQuinte.ca";
             break;
+        case "visionzerohfx.ghost.io":
+            return "Vision Zero HFX";
+            break;
         default:
             return url;
     }
