@@ -3,6 +3,7 @@ import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import { ThemeProvider } from "next-themes";
 import type { AppProps } from 'next/app';
 import { Analytics } from '@vercel/analytics/next';
+import { SpeedInsights } from '@vercel/speed-insights/next';
 import "./globals.css";
 
 const defaultUrl =
@@ -43,6 +44,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const isProd = process.env.NODE_ENV === "production";
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${sourceSans3.variable} ${sourceSerif4.variable}`}>
@@ -54,7 +56,8 @@ export default function RootLayout({
         >
           {children}
         </ThemeProvider>
-        <Analytics />
+        {isProd && <Analytics />}
+        {isProd && <SpeedInsights />}
       </body>
     </html>
   );
