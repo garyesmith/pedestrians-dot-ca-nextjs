@@ -15,7 +15,7 @@ export function getDomainFromUrl(url:string, sources:Source[]) {
     }
 
     for (const source of sources) {
-        if (source.domain==url) {
+        if (url.indexOf(source.domain)!=-1) {
             return source.full_name;
         }
     }
