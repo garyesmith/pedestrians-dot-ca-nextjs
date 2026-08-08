@@ -1,6 +1,8 @@
 import NewsList from "@/components/news-list";
 import getNews from "@/lib/get-news"
+import getSources from "@/lib/get-sources"
 import { NewsArticle } from "@/lib/news-type";
+import type { Source } from "@/lib/source-type";
 
 export const metadata = {
   title: "Pedestrians.ca | Pedestrian News",
@@ -13,10 +15,13 @@ export default async function NewsPage() {
     // retrieve all approved news articles from the db
     const news: NewsArticle[] = await getNews();
 
+    // retrieve all sources from the db
+    const sources: Source[] = await getSources();
+
     return (
         <>
             <h1 className="font-heading font-semibold text-xl md:text-2xl mt-2 mb-4">Pedestrian News</h1>
-            <NewsList news={news} />
+            <NewsList news={news} sources={sources} />
         </>
     );
 }

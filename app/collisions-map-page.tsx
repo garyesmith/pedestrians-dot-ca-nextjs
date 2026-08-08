@@ -2,6 +2,8 @@ import CollisionsMapWrapper from "@/components/collisions-map-wrapper";
 import { createClient } from "@/lib/supabase/server";
 import { MapSearchProps} from "@/lib/mapsearchprops-interface";
 import DownloadDataSelect from "@/components/download-data-select";
+import type { Source } from "@/lib/source-type";
+import getSources from "@/lib/get-sources"
 
 export const metadata = {
   title: "Pedestrians.ca | Ontario Pedestrian Collision Tracker",
@@ -96,11 +98,13 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
         return <div>Error loading locations.</div>;
     }
 
+    const sources: Source[] = await getSources();
+
     return (
         <div className="relative">
             <h1 className="font-heading font-semibold text-xl md:text-2xl mt-2 mb-4">Pedestrian Collision Tracker</h1>
             <DownloadDataSelect />
-            <CollisionsMapWrapper rows={locations} cities={cities} />
+            <CollisionsMapWrapper rows={locations} cities={cities} sources={sources} />
         </div>
     );
 }

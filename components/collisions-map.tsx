@@ -18,15 +18,18 @@ import type {
 } from "geojson";
 import formatFancyDate from "@/lib/format-fancy-date";
 import convertCollisionsToGeoJSON from "@/lib/convert-collisions-to-geojson"
+import { getDomainFromUrl } from "@/lib/get-domain-from-url";
+import type { Source } from "@/lib/source-type";
 
 prewarm();
 
 type Props = {
   rows: LocationRow[];
   selectedMarkerId: string | null;
+  sources: Source[]
 };
 
-export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
+export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props) {
 
   const initialCenter: [number, number] = [-79.347, 43.651];
   const initialZoom = 12;
@@ -430,7 +433,7 @@ export default function CollisionsMap({ rows, selectedMarkerId }: Props) {
             <a href=${properties.url} 
               target="_blank" 
               class="hover:!underline text-sky-700">
-                Read
+                Read on ${getDomainFromUrl(properties.url, sources)}
             </a><img src="./icon-new-tab.png" alt="Opens in new tab" class="w-[14px] h-auto inline hover:!underline ml-1 pl-0" />
           </span>
         </p>

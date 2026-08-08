@@ -6,7 +6,3 @@ export type NewsArticle = {
   collision_date: string;
   image_url: string;
 };
-
-export type NewsListProps = {
-  news: NewsArticle[];
-};

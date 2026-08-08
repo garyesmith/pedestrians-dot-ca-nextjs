@@ -6,15 +6,18 @@ import formatFancyDate from "@/lib/format-fancy-date";
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
 import FatalityInjuryCounts from "@/components/fatality-injury-counts";
 import Link from "next/link";
+import type { Source } from "@/lib/source-type";
 
 type Props = {
   rows: LocationRow[];
   onSelectMarker: Function;
+  sources: Source[];
 };
 
 export default function CollisionsList({
   rows,
-  onSelectMarker
+  onSelectMarker,
+  sources
 }: Props) {
 
     const [selectedId, setSelectedId] =
@@ -80,7 +83,7 @@ export default function CollisionsList({
                 </p>
                 <div className="flex items-baseline">
                   <p className="font-body flex-row md:flex-col text-base items-center mt-2">
-                    <span className="mr-4 font-body font-light">Reported by {getDomainFromUrl(row.url)}.</span>
+                    <span className="mr-4 font-body font-light">Reported by {getDomainFromUrl(row.url, sources)}.</span>
                     <span className="block sm:hidden clear-both sm:clear-none h-3 sm:h-0 pl-0 ml-0">&nbsp;</span>
                     <FatalityInjuryCounts row={row} />
                     <span className="whitespace-nowrap flex-row md:flex-col mr-5">
