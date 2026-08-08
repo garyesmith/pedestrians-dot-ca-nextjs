@@ -83,9 +83,17 @@ export default function CollisionsList({
                 </p>
                 <div className="flex items-baseline">
                   <p className="font-body flex-row md:flex-col text-base items-center mt-2">
+                    <span className="mr-4 font-body font-light">Reported by {getDomainFromUrl(row.url, sources)}.</span>
                     <span className="block sm:hidden clear-both sm:clear-none h-3 sm:h-0 pl-0 ml-0">&nbsp;</span>
                     <FatalityInjuryCounts row={row} />
-                    <span className="whitespace-nowrap mr-5">
+                    <span className="whitespace-nowrap flex-row md:flex-col mr-5">
+                      <Link href={row.url} 
+                        target="_blank" 
+                        className="hover:!underline text-sky-700 items-center">
+                          Read
+                      </Link>&nbsp;<img src="./icon-new-tab.png" alt="Opens in new tab" className="w-[14px] h-auto inline" />
+                    </span>
+                    <span className="whitespace-nowrap">
                       <Link href="#" 
                         className="hover:!underline text-sky-700"
                         onClick={() => {
@@ -96,13 +104,6 @@ export default function CollisionsList({
                           onSelectMarker(row.id);
                         }}
                       >Map</Link>&nbsp;<img src="./icon-geolocate.png" alt="View on map" className="w-[14px] h-auto inline" />
-                    </span>
-                    <span className="whitespace-nowrap flex-row md:flex-col">
-                      <Link href={row.url} 
-                        target="_blank" 
-                        className="hover:!underline text-sky-700 items-center">
-                          Read on {getDomainFromUrl(row.url, sources)}
-                      </Link>&nbsp;<img src="./icon-new-tab.png" alt="Opens in new tab" className="w-[14px] h-auto inline" />
                     </span>
                   </p>
                 </div>
