@@ -13,7 +13,7 @@ export default function DateRangePicker({
   formRef: RefObject<HTMLFormElement | null>;
 }) {
   const [range, setRange] = useState<DateRange | undefined>({
-    from: new Date(2026, 4, 11),
+    from: new Date(2026, 4, 1),
     to: new Date(),
   });
   const [open, setOpen] = useState(false);
@@ -59,8 +59,8 @@ export default function DateRangePicker({
             onSelect={handleSelect}
             numberOfMonths={1}
             min={1}
-            startMonth={new Date(2026, 4, 11)}
-            disabled={{ before: new Date(2026, 4, 11) }}
+            startMonth={new Date(2026, 4, 1)}
+            disabled={{ before: new Date(2026, 4, 1) }}
             />
         </div>
         )}
