@@ -11,6 +11,7 @@ import { SourceListProps } from "@/lib/source-type";
 type NewsListProps = {
   news: NewsArticle[];
   hasMore: boolean;
+  now: string;
 } & SourceListProps;
 
 const ITEMS_PER_PAGE = 10;
@@ -19,6 +20,7 @@ export default function NewsList({
   news: initialNews,
   sources,
   hasMore: initialHasMore,
+  now,
 }: NewsListProps) {
   
   const [news, setNews] = useState(initialNews);
@@ -82,7 +84,7 @@ export default function NewsList({
                             </Link>
                         </h2>
                         <p className="text-base md:text-lg flex flex-col md:flex-row md:items-center mt-1 text-balanced">
-                            {formatFancyDate(article.collision_date, "")} via {getDomainFromUrl(article.url, sources)}.
+                            {formatFancyDate(article.collision_date, "", new Date(now))} via {getDomainFromUrl(article.url, sources)}.
                             <span className="hidden whitespace-nowrap ml-0 mt-1 md:mt-0 md:ml-2">
                                 <Link href={article.url} 
                                 target="_blank" 
