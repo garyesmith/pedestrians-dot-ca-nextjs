@@ -16,7 +16,7 @@ import type {
   FeatureCollection,
   Point,
 } from "geojson";
-import formatFancyDate from "@/lib/format-fancy-date";
+import { FormattedDate } from "@/components/formatted-date";
 import convertCollisionsToGeoJSON from "@/lib/convert-collisions-to-geojson"
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
 import type { Source } from "@/lib/source-type";
@@ -423,7 +423,7 @@ export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props
           ${properties.title}
         </h3>
         <p class="text-xs md:text-sm mt-0 mb-2 text-pretty">
-          ${formatFancyDate(properties.collision_date, properties.collision_timeofday)} at ${properties.location.replace(", ON, Canada", "")}.
+          <FormattedDate collisionDate={properties.collision_date} collisionTime={properties.collision_timeofday} />&nbsp;at ${properties.location.replace(", ON, Canada", "")}.
         </p>
         <p class="text-sm md:text-base my-4">
           <span class="text-red-600 font-body font-body">${killed_text}</span><span class="text-orange-600 font-body">${injured_text}</span>

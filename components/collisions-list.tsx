@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { LocationRow } from "@/lib/locations-type";
-import formatFancyDate from "@/lib/format-fancy-date";
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
+import { FormattedDate } from "@/components/formatted-date";
 import FatalityInjuryCounts from "@/components/fatality-injury-counts";
 import Link from "next/link";
 import type { Source } from "@/lib/source-type";
@@ -79,7 +79,8 @@ export default function CollisionsList({
                   {row.title}
                 </h2>
                 <p className="font-body text-lg flex flex-col md:flex-row md:items-center mt-1 text-pretty">
-                  <span className="inline-flex items-center md:mr-2">{formatFancyDate(row.collision_date, row.collision_timeofday)} at {row.location.replace(', ON, Canada','')}.</span>
+                  <span className="inline-flex items-center md:mr-2">
+                    <FormattedDate collisionDate={row.collision_date} collisionTime={row.collision_timeofday} />&nbsp;at {row.location.replace(', ON, Canada','')}.</span>
                 </p>
                 <div className="flex items-baseline">
                   <p className="font-body flex-row md:flex-col text-base items-center mt-2">
