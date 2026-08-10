@@ -11,7 +11,6 @@ const timeZone = "America/Toronto";
 export default function formatFancyDate(
   dateStr: string,
   timeOfDayStr: string,
-  now: string
 ) {
   let suffix = "";
 
