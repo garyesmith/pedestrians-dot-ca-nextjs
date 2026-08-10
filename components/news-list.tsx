@@ -10,19 +10,57 @@ import { SourceListProps } from "@/lib/source-type";
 
 type NewsListProps = {
   news: NewsArticle[];
+  hasMore: boolean;
 } & SourceListProps;
 
-export default function NewsList({ news, sources }: NewsListProps) {
-  const ITEMS_PER_PAGE = 10;
-  const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
+const ITEMS_PER_PAGE = 10;
 
-  useEffect(() => {
-    setVisibleCount(ITEMS_PER_PAGE);
-  }, [news]);
+export default function NewsList({
+  news: initialNews,
+  sources,
+  hasMore: initialHasMore,
+}: NewsListProps) {
+  
+  const [news, setNews] = useState(initialNews);
+  const [page, setPage] = useState(1);
+  const [hasMore, setHasMore] = useState(initialHasMore);
+  const [loading, setLoading] = useState(false);
+
+  async function loadMore() {
+    if (loading || !hasMore) return;
+
+    setLoading(true);
+
+    try {
+      const nextPage = page + 1;
+
+      const response = await fetch(
+        `/api/news?page=${nextPage}`
+      );
+
+      if (!response.ok) {
+        throw new Error("Failed to load news");
+      }
+
+      const result = await response.json();
+
+      setNews((current) => [
+        ...current,
+        ...result.articles,
+      ]);
+
+      setPage(nextPage);
+      setHasMore(result.hasMore);
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  }
 
   return (
     <>
-        {news.slice(0, visibleCount).map((article) => (
+        {news.map((article) => (
             <div key={article.id} className="w-full max-w-[940px] h-auto min-h-[130px] flex mb-5">
                 <div className="flex w-full pt-4 border-top border-gray-200">
                     <div className="w-[20%] min-w-[75px] max-w-[130px] m-0 mr-3 p-0 pt-3 h-full">
@@ -56,10 +94,11 @@ export default function NewsList({ news, sources }: NewsListProps) {
                 </div>
             </div>
         ))}
-        {visibleCount < news.length && (
+        {hasMore && (
             <div className="flex justify-center items-center w-full h-auto my-12">
               <button 
-                onClick={() => setVisibleCount((count) => count + ITEMS_PER_PAGE)}
+              onClick={loadMore}
+                disabled={loading}
                 className="text-sky-700 hover:!underline text-lg md:text-xl px-6 py-2 rounded-md cursor-pointer"
               >
                 Read More &nbsp;<span className="text-xs md:text-sm">▼</span>

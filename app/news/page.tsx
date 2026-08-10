@@ -13,7 +13,7 @@ export const metadata = {
 export default async function NewsPage() {
     
     // retrieve all approved news articles from the db
-    const news: NewsArticle[] = await getNews();
+    const news: NewsArticle[] = await getNews(1);
 
     // retrieve all sources from the db
     const sources: Source[] = await getSources();
@@ -21,7 +21,7 @@ export default async function NewsPage() {
     return (
         <>
             <h1 className="font-heading font-semibold text-xl md:text-2xl mt-2 mb-4">Pedestrian News</h1>
-            <NewsList news={news} sources={sources} />
+            <NewsList news={news} sources={sources} hasMore={news.length === 10} />
         </>
     );
 }
