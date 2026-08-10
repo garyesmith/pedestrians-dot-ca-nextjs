@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from 'next/image'
 import formatFancyDate from "@/lib/format-fancy-date";
+import { FormattedDate } from "@/components/formatted-date";
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
 import { NewsArticle } from "@/lib/news-type";
 import { SourceListProps } from "@/lib/source-type";
@@ -27,6 +28,7 @@ export default function NewsList({
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(initialHasMore);
   const [loading, setLoading] = useState(false);
+  const [formattedDate, setFormattedDate] = useState('');
 
   async function loadMore() {
     if (loading || !hasMore) return;
@@ -84,7 +86,7 @@ export default function NewsList({
                             </Link>
                         </h2>
                         <p className="text-base md:text-lg flex flex-col md:flex-row md:items-center mt-1 text-balanced">
-                            {formatFancyDate(article.collision_date, "")} via {getDomainFromUrl(article.url, sources)}.
+                            <FormattedDate collisionDate={article.collision_date} collisionTime="" />&nbsp;via {getDomainFromUrl(article.url, sources)}.
                             <span className="hidden whitespace-nowrap ml-0 mt-1 md:mt-0 md:ml-2">
                                 <Link href={article.url} 
                                 target="_blank" 
