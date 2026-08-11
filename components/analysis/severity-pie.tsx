@@ -6,14 +6,10 @@ import {
   Legend,
   PieLabelRenderProps,
 } from "recharts";
-
-type ChartData = {
-  name: string;
-  value: number;
-};
+import { LocationRow } from "@/lib/locations-type";
 
 type Props = {
-  data: ChartData[];
+  data: LocationRow[];
   isAnimationActive?: boolean;
 };
 
@@ -63,6 +59,19 @@ export default function SeverityPie({
   isAnimationActive = true,
 }: Props) {
 
+  // format data required for outcome severity pie chart
+  const severityTotals = data.reduce(
+      (acc, data) => ({
+          injured: acc.injured + data.pedestrians_injured,
+          fatal: acc.fatal + data.pedestrians_fatal,
+      }),
+      { injured: 0, fatal: 0 }
+  );
+  const severityData = [
+      { name: "Fatality", value: severityTotals.fatal, fill: "#660011 " },
+      { name: "Injury", value: severityTotals.injured, fill: "#FF7700 " },
+  ];
+
   return (
     <div className="w-full pt-8 pb-0">
         <PieChart
@@ -75,7 +84,7 @@ export default function SeverityPie({
         responsive
         >
           <Pie
-              data={data}
+              data={severityData}
               dataKey="value"
               nameKey="name"
               label={renderCustomizedLabel}

@@ -6,14 +6,10 @@ import {
   Legend,
   PieLabelRenderProps,
 } from "recharts";
-
-type ChartData = {
-  name: string;
-  value: number;
-};
+import { LocationRow } from "@/lib/locations-type";
 
 type Props = {
-  data: ChartData[];
+  data: LocationRow[];
   isAnimationActive?: boolean;
 };
 
@@ -63,6 +59,21 @@ export default function TimeOfDayPie({
   isAnimationActive = true,
 }: Props) {
 
+  // format data required for time of day pie chart
+  const timeOfDayTotals = data.reduce((acc, item) => {
+          acc[item.collision_timeofday] = (acc[item.collision_timeofday] || 0) + 1;
+          return acc;
+      }, {} as Record<string, number>
+  );
+  const timeOfDayData = [
+      { name: "Morning", value: timeOfDayTotals["Morning"], fill: "#d6d642df " },
+      { name: "Afternoon/Evening", value: timeOfDayTotals["Afternoon"]+timeOfDayTotals["Evening"], fill: "#55b3cf " },
+      { name: "Night", value: timeOfDayTotals["Before Sunrise"]+timeOfDayTotals["After Sunset"], fill: "#000000 " },
+  ];
+  if (timeOfDayTotals["Unknown Time"]>0) {
+      timeOfDayData.push({ name: "Unknown Time", value: timeOfDayTotals["Unknown Time"], fill: "#aaaaaa " });
+  }
+  
   return (
     <div className="w-full pt-8 pb-0">
         <PieChart
@@ -75,7 +86,7 @@ export default function TimeOfDayPie({
         responsive
         >
             <Pie
-                data={data}
+                data={timeOfDayData}
                 dataKey="value"
                 nameKey="name"
                 label={renderCustomizedLabel}
