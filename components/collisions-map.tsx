@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { renderToString } from 'react-dom/server';
 import {
   Map,
   NavigationControl,
@@ -420,7 +421,11 @@ export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props
           ${properties.title}
         </h3>
         <p class="text-xs md:text-sm mt-0 mb-2 text-pretty">
-          <FormattedDate collisionDate={properties.collision_date} collisionTime={properties.collision_timeofday} />&nbsp;at ${properties.location.replace(", ON, Canada", "")}.
+          ${new Date(properties.collision_date.replace(/-/g, '\/')).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+          })} at ${properties.location.replace(", ON, Canada", "")}.
         </p>
         <p class="text-sm md:text-base my-4">
           <span class="text-red-600 font-body font-body">${killed_text}</span><span class="text-orange-600 font-body">${injured_text}</span>
