@@ -2,7 +2,7 @@
 
 import Form from 'next/form';
 import DateRangePicker from "@/components/date-range-picker";
-import { usePathname } from "next/navigation";
+import { usePathname, useSearchParams } from "next/navigation";
 import { useRef, useState, useEffect } from "react";
 
 type Props = {
@@ -20,6 +20,9 @@ export default function CollisionsMapFilter({
     const [filter, setFilter] = useState("all");
     const [selectKey, setSelectKey] = useState(0);
       
+    const searchParams = useSearchParams()
+    const cityValue = searchParams.get('city') || filter
+
     // ensures when user leaves and returns to the page, the select resets
     useEffect(() => {
         setFilter("all");
@@ -37,6 +40,7 @@ export default function CollisionsMapFilter({
                 <select 
                 autoComplete="off"
                 key={selectKey}
+                defaultValue={cityValue}
                 name="city" 
                 id="city" 
                 className="font-body px-4 py-0 rounded-md border bg-gray-100 border-gray-200 h-10 text-base"

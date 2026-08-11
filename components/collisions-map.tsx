@@ -7,7 +7,6 @@ import {
   LngLatBounds,
   GeoJSONSource,
   Popup,
-  prewarm,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { LocationRow } from "@/lib/locations-type";
@@ -20,8 +19,6 @@ import { FormattedDate } from "@/components/formatted-date";
 import convertCollisionsToGeoJSON from "@/lib/convert-collisions-to-geojson"
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
 import type { Source } from "@/lib/source-type";
-
-prewarm();
 
 type Props = {
   rows: LocationRow[];
