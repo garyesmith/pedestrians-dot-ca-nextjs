@@ -13,13 +13,13 @@ export default async function AboutPage() {
 
             <p className="font-body text-lg sm:text-xl font-semibold my-7">This website monitors daily breaking news about pedestrian-involved collisions in Ontario, Canada. Each collision is geocoded and tagged to describe the location, date, time, and number of pedestrians injured or killed.</p>
 
-            <p className="font-body text-base my-4"><img src="/about6.jpg" alt="A busy Toronto corner with pedestrians and streetcars" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-right sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />Pedestrians.ca is maintained by <a className="text-sky-700 hover:!underline" href="https://www.garysmith.ca" target="_blank"  rel="noopener noreferrer">Gary Smith</a>. I’m a web developer living and working in Toronto, Ontario. I'm also studying <a className="text-sky-700 hover:!underline" href="https://continuing.torontomu.ca/public/category/courseCategoryCertificateProfile.do?method=load&certificateId=170501" target="_blank"  rel="noopener noreferrer">Geographic Information Systems</a> part time at Toronto Metropolitan University.</p>
+            <p className="font-body text-base my-4"><img src="/about6.jpg" alt="A busy Toronto corner with pedestrians and streetcars" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-right sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />Pedestrians.ca is maintained by <a className="text-sky-700 hover:!underline" href="https://www.garysmith.ca" target="_blank"  rel="noopener noreferrer">Gary Smith</a>. I’m a web developer living and working in Toronto, Ontario. I have a degree in Computer Science, and I'm currently studying <a className="text-sky-700 hover:!underline" href="https://continuing.torontomu.ca/public/category/courseCategoryCertificateProfile.do?method=load&certificateId=170501" target="_blank"  rel="noopener noreferrer">Geographic Information Systems</a> part time at Toronto Metropolitan University.</p>
 
-            <p className="font-body text-base my-4">If you have  feedback about this site, or would like to help expand its scope to cover additional regions of Canada, please email me at <a className="text-sky-700 hover:!underline" href="mailto:garyesmith@gmail.com">garyesmith@gmail.com</a>.</p>
+            <p className="font-body text-base my-4">If you have feedback about this site, or would like to help me expand its scope to cover additional regions of Canada, please email me at <a className="text-sky-700 hover:!underline" href="mailto:garyesmith@gmail.com">garyesmith@gmail.com</a>.</p>
             
-            <p className="font-body text-base my-4">Up-to-date collision data can be downloaded in <a className="text-sky-700 hover:!underline" href="/data/geojson">GeoJSON</a>, <a className="text-sky-700 hover:!underline whitespace-nowrap" href="/data/shapefile">ESRI Shapefile</a>, and <a className="text-sky-700 hover:!underline" href="/data/csv">CSV</a> formats. You are welcome to use this data for analysis in your own projects. Please let me know if you found it useful, or if you have any suggestions to improve it.</p>
+            <p className="font-body text-base my-4">The current collision data can be downloaded in <a className="text-sky-700 hover:!underline" href="/data/geojson">GeoJSON</a>, <a className="text-sky-700 hover:!underline whitespace-nowrap" href="/data/shapefile">ESRI Shapefile</a>, and <a className="text-sky-700 hover:!underline" href="/data/csv">CSV</a> formats. You are welcome to use this data in your own projects. Please let me know if you found it useful, or if you have any suggestions to improve it.</p>
 
-            <p className="font-body text-base my-4">Please follow our collision and pedestrian news feed on Bluesky at <a href="https://bsky.app/profile/pedestrians.ca" className="text-sky-700 hover:!underline" target="_blank" rel="nofollow">@pedestrians.ca</a>.</p>
+            <p className="font-body text-base my-4">All posts here are automatically published to Bluesky at <a href="https://bsky.app/profile/pedestrians.ca" className="text-sky-700 hover:!underline" target="_blank" rel="nofollow">@pedestrians.ca</a>.</p>
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">Don’t governments track this?</h3>
 
@@ -29,7 +29,7 @@ export default async function AboutPage() {
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">How accurate is the data on this website?</h3>
 
-            <p className="font-body text-base my-4">It is as accurate as possible given the methodology, which uses automated scripts with human moderation. Breaking news reports sometimes contain errors, and these may be propagated in the data here. And since the news sources are only a snapshot, any corrections or changes (such as an injured pedestrian later dying) may not be reflected in this data.</p>
+            <p className="font-body text-base my-4">It is as accurate as possible given the methodology, which combines automated scripts with human moderation. Breaking news reports sometimes contain errors, and these may be propagated in the data here. And since the news sources are only a snapshot, any corrections or changes (such as an injured pedestrian later dying) may not be reflected in this data.</p>
 
              <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">What about cyclists, scooter riders, and others?</h3>
 
@@ -74,7 +74,9 @@ export default async function AboutPage() {
 
             <p className="font-body text-base my-4">Additionally, the exclusion of SUVS from the strictest levels of environmental regulation in the US made them more profitable for manufacturers, which led to the discontinuing of many compact vehicle models.</p>
             
-            <p className="font-body text-base my-4">Larger vehicles are more dangerous for pedestrians, with taller front-ends on cars alone potentially causing hundreds of additional pedestrian deaths in the US compared to traditional lower hoods. Canadian automotive designs and safety standards largely mirror those in the US.</p>
+            <p className="font-body text-base my-4">Larger vehicles are more dangerous for pedestrians, and a recent studying found that taller front-ends on cars may have contributed to hundreds of additional pedestrian deaths in the US compared to traditional lower hoods.</p>
+            
+            <p className="font-body text-base my-4">Canadian automotive designs and safety standards largely mirror those in the US.</p>
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">Insurance concerns</h3>
 
@@ -83,17 +85,17 @@ export default async function AboutPage() {
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">"Just buy a car!"</h3>
 
-            <p className="font-body text-base my-4">Not everybody can drive, or wants to. Some people are not physically able to drive, and some find it very stressful. Many new apartments and condos do not provide parking for all residents. In dense urban neighbourhoods, driving can be more of a hassle than a convenience.</p>
+            <p className="font-body text-base my-4">Not everybody can drive, or wants to. Some people are not physically able to drive, and some find it very stressful. Many new residential buildings do not provide parking for all residents. In dense urban neighbourhoods, driving can be more of a hassle than a convenience.</p>
             
             <p className="font-body text-base my-4">Cars are also much more expensive than they were a few decades ago, with the average cost of car ownership in Canada now exceeding $1,300 per month ($15,600 per year) when leasing, insurance, gasoline, maintenance, and parking are considered. Some people prefer to put that money towards other things, such as rent, mortgage, or food.</p>
 
-            <p className="font-body text-base my-4">Besides, everyone already agrees there is too much traffic congestion. Every person walking (or riding a bike, or taking public transit) is one less person taking up space in a lane with a personal vehicle. Everyone, including a car owner, benefits when people don't feel compelled to make every trip inside a motorized vehicle.</p>
+            <p className="font-body text-base my-4">Besides, most Canadians already agree there is too much traffic congestion. Every person walking (or riding a bike, or taking public transit) is one less person taking up space in a lane with a large personal vehicle. Everyone, including a car owners, benefit when people don't feel compelled to make every trip inside a motorized vehicle.</p>
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">How can this website help?</h3>
 
             <p className="font-body text-base my-4">On its own, it probably can't. But the more data we have, the better we can determine what changes might be most effective at reducing pedestrian collisions.</p>
             
-            <p className="font-body text-base my-4"><img src="/about1.jpg" alt="A photo of a pedestrian crosswalk in Toronto" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-right sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />The goal of this site is to continue tracking and compiling information over time into a data repository that can be used for GIS analysis. For example, a robust pedestrian collision data set could be used to compare collision rates across time and space, to find patterns in the locations where most collisions most often occur, or to correlate population density with the risk of pedestrian collisions.</p>
+            <p className="font-body text-base my-4"><img src="/about1.jpg" alt="A photo of a pedestrian crosswalk in Toronto" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-right sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />The long-term goal of this site is to track and compile information over time into a data repository that can be used for GIS analysis. For example, a robust pedestrian collision data set could be used to compare collision rates across time and space, to find patterns in the locations where most collisions most often occur, or to correlate population density with the risk of pedestrian collisions.</p>
 
             <p className="font-body text-base my-4">Change is possible. A global perspective shows that pedestrian collisions are not just accidents or isolated mistakes, but are instead a result of the collective choices we make as a society. Pedestrian fatality rates in Europe are far lower than in North America, due to different traffic laws, infrastructure designs, and vehicle regulations. Some of what works there could also work in North America.</p>
             
