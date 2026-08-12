@@ -91,7 +91,7 @@ export default function MonthsLine({
                 ref={scrollRef}
                 onScroll={handleScroll}    
             >
-                <div className="min-w-[600px] sm:min-w-0 h-[350px] p-0 m-0">
+                <div className="min-w-[800px] sm:min-w-0 h-[350px] p-0 m-0">
                     <ResponsiveContainer>
                         <LineChart
                             data={monthsData}
