@@ -52,7 +52,7 @@ export default async function AboutPage() {
 
             <p className="font-body text-base my-4">Not every pedestrian crossing outside a marked crosswalk is necessarily breaking the law. There is no single violation called "jaywalking" in Ontario. A mix of regulations dictate when, where and how it is permissible to cross mid-block in each municipality.</p>
             
-            <p className="font-body text-base my-4">More often, traffic rules implicitly favour driver convenience over safety. For example, in much of North America, right turns on red lights were temporarily legalized in the 1970s to save gasoline during an oil crisis. The rule became permanent, despite creating enormous danger for pedestrians as many drivers look left for a “gap” in traffic while accelerating to the right. Attempts to overturn right-turn-on-red laws have mostly failed, in part because fears of traffic congestion have superseded the risks to pedestrians.</p>
+            <p className="font-body text-base my-4">Traffic rules often implicitly favour driver convenience over safety. For example, in much of North America, right turns on red lights were temporarily legalized in the 1970s to save gasoline during an oil crisis. The rule became permanent, despite creating enormous danger for pedestrians as many drivers look left for a gap in traffic while accelerating to the right. Attempts to overturn right-turn-on-red laws have mostly failed, in part because fears of traffic congestion have superseded the risks to pedestrians.</p>
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">Infrastructure and traffic enforcement</h3>
 
