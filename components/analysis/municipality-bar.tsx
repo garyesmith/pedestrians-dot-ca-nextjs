@@ -88,6 +88,9 @@ export default function MunicipalityBar({
                         wrapperStyle={{ 
                             paddingBottom: "20px"
                         }} 
+                        formatter={(value) => (
+                            <span className="text-black">{value}</span>
+                        )}
                         position="top"  
                     />
 

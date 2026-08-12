@@ -115,6 +115,9 @@ export default function DaysOfWeekBar({
                                 wrapperStyle={{ 
                                     paddingBottom: "25px"
                                 }} 
+                                formatter={(value) => (
+                                    <span className="text-black">{value}</span>
+                                )}
                             />
                             
                             {/* Map the actual Bar component to your data's metric key */}

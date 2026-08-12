@@ -108,6 +108,9 @@ export default function MonthsLine({
                                 wrapperStyle={{ 
                                     paddingBottom: "25px"
                                 }} 
+                                formatter={(value) => (
+                                    <span className="text-black">{value}</span>
+                                )}
                             />
                             
                             <Line        
