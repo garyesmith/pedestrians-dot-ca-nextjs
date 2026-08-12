@@ -16,7 +16,7 @@ export default async function getNews(page = 1) {
     .eq("status", "approved")
     .eq("category", "news")
     .order('collision_date', { ascending: false })
-    .order("id", { ascending: false })
+    .order("created_at", { ascending: false })
     .range(from, to);
 
     if (newsError) {
