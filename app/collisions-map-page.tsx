@@ -8,7 +8,7 @@ import getSources from "@/lib/get-sources"
 export const metadata = {
   title: "Pedestrians.ca | Ontario Pedestrian Collision Tracker",
   description:
-    "Tracking and mapping breaking news about pedestrian-involved collisions in Ontario, Canada.",
+    "Tracking, mapping, and analysing breaking news about pedestrian-involved collisions in Ontario, Canada.",
 }
 
 export default async function CollisionsMapPage({ searchParams }: MapSearchProps) {
@@ -102,7 +102,7 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
 
     return (
         <div className="relative">
-            <h1 className="font-heading font-semibold text-xl md:text-2xl mt-2 mb-4">Pedestrian Collision Tracker</h1>
+            <h1 className="font-heading font-semibold text-xl md:text-2xl mt-2 mb-4">Pedestrian Collision Map</h1>
             <DownloadDataSelect />
             <CollisionsMapWrapper rows={locations} cities={cities} sources={sources} />
         </div>

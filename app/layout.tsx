@@ -13,11 +13,11 @@ const defaultUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Pedestrians.ca | Ontario Pedestrian Collision Tracker",
+  title: "Pedestrians.ca | Ontario Pedestrian Collision Map",
   description:
-    "Tracking and mapping breaking news about pedestrian-involved collisions in Ontario, Canada.",
+    "Tracking, mapping, and analysing breaking news about pedestrian-involved collisions in Ontario, Canada.",
   openGraph: {
-    title: "Pedestrians.ca | Ontario Pedestrian Collision Tracker",
+    title: "Pedestrians.ca | Ontario Pedestrian Collision Map",
     description:
       "Tracking and mapping daily breaking news about pedestrian-involved collisions in Ontario, Canada",
     url: "https://www.pedestrians.ca",
