@@ -44,7 +44,7 @@ export default async function AboutPage() {
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1 clear-both">Isn’t road safety a shared responsibility?</h3>
 
-            <p className="font-body text-base my-4">Yes, but the responsibilities and risks are not shared equally. Pedestrians must obey laws and protect themselves from danger, but do not typically put others at risk. Careless or aggressive drivers, on the other hand, endanger everyone.</p>
+            <p className="font-body text-base my-4">Yes, but the responsibilities and risks are not shared equally. Pedestrians must obey laws and protect themselves from danger, and do not typically put others at risk. Careless or aggressive drivers, on the other hand, endanger everyone.</p>
             
             <p className="font-body text-base my-4">Road infrastructure and traffic regulations were primarily created with drivers in mind. Pedestrians have historically been afterthoughts in urban planning, treated as a mere "impedance" rather than legitimate road users.</p>
 
