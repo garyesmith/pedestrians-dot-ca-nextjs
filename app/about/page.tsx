@@ -56,7 +56,7 @@ export default async function AboutPage() {
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">Infrastructure and traffic enforcement</h3>
 
-            <p className="font-body text-base my-4">Inadequate traffic infrastructure can force pedestrians to make dangerous decisions. Too often, crosswalks are placed unreasonably far apart, light cycles are interminably long, crosswalk paint is faded, and “beg buttons” do not work.</p>
+            <p className="font-body text-base my-4">Inadequate traffic infrastructure can force pedestrians to make dangerous decisions. Too often, crosswalks are placed unreasonably far apart, sidewalks are narrow or inadequate, light cycles are interminably long, crosswalk paint is faded, and “beg buttons” do not work.</p>
 
             <p className="font-body text-base my-4"><img src="/about5.jpg" alt="A photo of a closed sidewalk in Toronto" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-right sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />Traffic light cycles provide the same amount of time for every pedestrian to cross, whether they are young, old, able-bodied, or disabled. Parked cars, delivery trucks, signage, and construction barricades often obstruct sidewalks, leaving pedestrians to improvise their routes and balance safety with the need to get to their destination on time.</p>
 
