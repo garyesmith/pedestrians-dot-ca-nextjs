@@ -44,7 +44,7 @@ export default async function AnalysisPage() {
                 <p className="text-pretty w-full text-sm text-gray-500 mt-3"></p>
             </div>
             <div className="w-full h-auto my-4 p-5 border border-gray-400 rounded-lg">
-                <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 5. Pedestrian Collisions by Ontario Munipality, City or Town</h3>
+                <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 5. Pedestrian Collisions by Ontario Municipality, City or Town</h3>
                 <MunicipalityBar data={collisions} />
                 <p className="text-pretty w-full text-sm text-gray-500 mt-3"></p>
             </div>
