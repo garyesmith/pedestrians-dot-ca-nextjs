@@ -46,9 +46,9 @@ export default async function AboutPage() {
 
             <p className="font-body text-base my-4">Yes, but the responsibilities and risks are not shared equally. Pedestrians must obey laws and protect themselves from danger, and do not typically put others at risk. Careless or aggressive drivers, on the other hand, endanger everyone.</p>
             
-            <p className="font-body text-base my-4">Road infrastructure and traffic regulations were primarily created with drivers in mind. Pedestrians have historically been afterthoughts in urban planning, treated as a mere "impedance" rather than legitimate road users.</p>
+            <p className="font-body text-base my-4">Additionally, road infrastructure and traffic regulations were primarily created with drivers in mind. Pedestrians have historically been afterthoughts in urban planning, treated as a mere "impedance" rather than legitimate road users.</p>
 
-            <p className="font-body text-base my-4"><img src="/about3.jpg" alt="A photo of a pedestrian crosswalk in Toronto" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-left sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />In Ontario’s 2022 road safety report, most pedestrians injured or killed in intersections had the right of way. That year, 11 pedestrians were killed and 183 were injured while walking or standing on sidewalks. Dutifully following traffic rules does not guarantee safety for pedestrians.</p>
+            <p className="font-body text-base my-4"><img src="/about3.jpg" alt="A photo of a pedestrian crosswalk in Toronto" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-left sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />In Ontario’s 2022 road safety report, most pedestrians injured or killed in intersections had the right of way. That same year, 11 pedestrians were killed and 183 were injured while walking or standing on sidewalks. Dutifully following traffic rules does not guarantee safety for pedestrians.</p>
 
             <p className="font-body text-base my-4">Not every pedestrian crossing outside a marked crosswalk is breaking the law. There is no single violation called "jaywalking" in Ontario. Instead, a mix of regulations dictate when, where and how it is permissible to cross mid-block in each municipality.</p>
             
