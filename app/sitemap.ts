@@ -13,11 +13,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
     },
     {
-      url: 'https://www.pedestrians.ca/projects',
+      url: 'https://www.pedestrians.ca/analysis',
       lastModified: new Date(),
     },
     {
-      url: 'https://www.pedestrians.ca/contact',
+      url: 'https://www.pedestrians.ca/news',
       lastModified: new Date(),
     },
   ]
