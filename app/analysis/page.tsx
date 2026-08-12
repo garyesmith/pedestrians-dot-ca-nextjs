@@ -1,6 +1,6 @@
 import SeverityPie from "@/components/analysis/severity-pie";
 import TimeOfDayPie from "@/components/analysis/timeofday-pie";
-import MonthsBar from "@/components/analysis/months-bar";
+import MonthsLine from "@/components/analysis/months-line";
 import DaysOfWeekBar from "@/components/analysis/daysofweek-bar";
 import getCollisions from "@/lib/get-collisions";
 
@@ -32,7 +32,7 @@ export default async function AnalysisPage() {
             </div>
             <div className="w-full h-auto my-4 p-5 border border-gray-400 rounded-lg">
                 <h3 className="text-balance text-lg font-semibold black font-heading mt-0">Fig. 3. Monthly Ontario Pedestrian Collision Trends</h3>
-                <MonthsBar data={collisions} isAnimationActive={true} />
+                <MonthsLine data={collisions} isAnimationActive={true} />
                 <p className="text-pretty w-full text-sm text-gray-500 mt-3">Collision data collection began May 1, 2026.<br /><em>All Collisions</em> category includes collisions with no injury or fatality.</p>
             </div>
             <div className="w-full h-auto my-4 p-5 border border-gray-400 rounded-lg">
