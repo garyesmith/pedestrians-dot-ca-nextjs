@@ -8,6 +8,8 @@ import {
 } from "recharts";
 import { LocationRow } from "@/lib/locations-type";
 
+const colors=["#104c9c","#ee7859","#e71d7a","#4caf46","#0f3772","#fab72d","#6dbf98","#f0e31a","#69a6db","#d0d0d0"];
+
 type Props = {
   data: LocationRow[];
   isAnimationActive?: boolean;
@@ -68,8 +70,8 @@ export default function SeverityPie({
       { injured: 0, fatal: 0 }
   );
   const severityData = [
-      { name: "Fatality", value: severityTotals.fatal, fill: "#660011 " },
-      { name: "Injury", value: severityTotals.injured, fill: "#FF7700 " },
+      { name: "Fatality", value: severityTotals.fatal, fill: colors[1] },
+      { name: "Injury", value: severityTotals.injured, fill: colors[0] },
   ];
 
   return (

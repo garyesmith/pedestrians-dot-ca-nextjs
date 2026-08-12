@@ -8,6 +8,8 @@ import {
 } from "recharts";
 import { LocationRow } from "@/lib/locations-type";
 
+const colors=["#104c9c","#ee7859","#e71d7a","#4caf46","#0f3772","#fab72d","#6dbf98","#f0e31a","#69a6db","#d0d0d0"];
+
 type Props = {
   data: LocationRow[];
   isAnimationActive?: boolean;
@@ -66,12 +68,12 @@ export default function TimeOfDayPie({
       }, {} as Record<string, number>
   );
   const timeOfDayData = [
-      { name: "Morning", value: timeOfDayTotals["Morning"], fill: "#d6d642df " },
-      { name: "Afternoon/Evening", value: timeOfDayTotals["Afternoon"]+timeOfDayTotals["Evening"], fill: "#55b3cf " },
-      { name: "Night", value: timeOfDayTotals["Before Sunrise"]+timeOfDayTotals["After Sunset"], fill: "#000000 " },
+      { name: "Morning", value: timeOfDayTotals["Morning"], fill:  colors[5] },
+      { name: "Afternoon/Evening", value: timeOfDayTotals["Afternoon"]+timeOfDayTotals["Evening"], fill: colors[3] },
+      { name: "Night", value: timeOfDayTotals["Before Sunrise"]+timeOfDayTotals["After Sunset"], fill: colors[4] },
   ];
   if (timeOfDayTotals["Unknown Time"]>0) {
-      timeOfDayData.push({ name: "Unknown Time", value: timeOfDayTotals["Unknown Time"], fill: "#aaaaaa " });
+      timeOfDayData.push({ name: "Unknown Time", value: timeOfDayTotals["Unknown Time"], fill: colors[9] });
   }
   
   return (

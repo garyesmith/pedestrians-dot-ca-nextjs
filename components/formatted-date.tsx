@@ -61,5 +61,5 @@ export function FormattedDate({ collisionDate, collisionTime }: FormattedDatePro
         return <span>DATE...</span>; 
     }
 
-    return <span>{fancyFormatDate(collisionDate, collisionTime)}</span>;
+    return <>{fancyFormatDate(collisionDate, collisionTime)}</>;
 }

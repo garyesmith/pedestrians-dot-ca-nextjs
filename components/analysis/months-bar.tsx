@@ -1,8 +1,8 @@
 "use client";
 
 import { 
-    BarChart, 
-    Bar, 
+    LineChart, 
+    Line, 
     XAxis, 
     YAxis, 
     CartesianGrid, 
@@ -11,6 +11,8 @@ import {
     ResponsiveContainer 
 } from 'recharts';
 import { LocationRow } from "@/lib/locations-type";
+
+const colors=["#104c9c","#ee7859","#e71d7a","#4caf46","#0f3772","#fab72d","#6dbf98","#f0e31a","#69a6db","#d0d0d0"];
 
 type Props = {
   data: LocationRow[];
@@ -25,8 +27,9 @@ export default function MonthsBar({
     //` format data required for monthly bar graph
     interface MonthlyData {
         month: string;
-        Fatalities: number;
-        Injuries: number;
+        'Fatal Collisions': number;
+        'Injury Collisions': number;
+        'All Collisions': number;
     }
     const monthsIndex = data.reduce<Record<string, MonthlyData>>((acc, collision) => {
         // since collision_date is always 'YYYY-MM-DD' use slice it into format "YYYY-MM", much faster than new Date()
@@ -38,12 +41,19 @@ export default function MonthsBar({
             });
             acc[yearMonthKey] = { 
                 month: formattedMonth, 
-                Fatalities: 0, 
-                Injuries: 0 
+                'Fatal Collisions': 0, 
+                'Injury Collisions': 0,
+                'All Collisions': 0,
             };
         }
-        acc[yearMonthKey].Fatalities += collision.pedestrians_fatal;
-        acc[yearMonthKey].Injuries += collision.pedestrians_injured;
+        // increment fatal and injured stats
+        acc[yearMonthKey]['Fatal Collisions'] += collision.pedestrians_fatal;
+        acc[yearMonthKey]['Injury Collisions'] += collision.pedestrians_injured;
+        acc[yearMonthKey]['All Collisions'] += collision.pedestrians_fatal+collision.pedestrians_injured;
+        // if there are no fatalities or injuries, still count it as a collision
+        if (collision.pedestrians_fatal==0 && collision.pedestrians_injured==0) {
+            acc[yearMonthKey]['All Collisions'] += 1;
+        }
         return acc;
     }, {});
     const monthsData = Object.values(monthsIndex).toReversed();
@@ -51,7 +61,7 @@ export default function MonthsBar({
     return (
         <div className="w-full h-[400px] pt-8 pb-0">
             <ResponsiveContainer>
-                <BarChart
+                <LineChart
                     data={monthsData}
                     margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
                 >
@@ -68,22 +78,34 @@ export default function MonthsBar({
                         }} 
                     />
                     
-                    {/* Map the actual Bar component to your data's metric key */}
-                    <Bar        
-                        dataKey="Fatalities"
-                        stackId="collision_stack" 
-                        fill="#ef4444" 
-                        radius={[4, 4, 0, 0]} 
-                        isAnimationActive={isAnimationActive}
-                    />                
-                    <Bar        
-                        dataKey="Injuries" 
-                        stackId="collision_stack" 
-                        fill="#f59e0b" 
-                        radius={[4, 4, 0, 0]} 
+                    <Line        
+                        type="monotone"
+                        dataKey="All Collisions"
+                        stroke={colors[3]}
+                        strokeWidth={2}
+                        dot={{ r: 4 }}
+                        activeDot={{ r: 6 }}
                         isAnimationActive={isAnimationActive}
                     />
-                </BarChart>
+                    <Line        
+                        type="monotone"
+                        dataKey="Fatal Collisions"
+                        stroke={colors[1]}
+                        strokeWidth={2}
+                        dot={{ r: 4 }}
+                        activeDot={{ r: 6 }}
+                        isAnimationActive={isAnimationActive}
+                    />                
+                    <Line        
+                        type="monotone"
+                        dataKey="Injury Collisions"
+                        stroke={colors[0]}
+                        strokeWidth={2}
+                        dot={{ r: 4 }}
+                        activeDot={{ r: 6 }}
+                        isAnimationActive={isAnimationActive}
+                    />
+                </LineChart>
             </ResponsiveContainer>        
         </div>
     );
