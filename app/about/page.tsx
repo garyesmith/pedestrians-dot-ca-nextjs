@@ -44,7 +44,7 @@ export default async function AboutPage() {
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1 clear-both">Isn’t road safety a shared responsibility?</h3>
 
-            <p className="font-body text-base my-4">Yes, but the responsibilities and risks are not shared equally. Pedestrians must obey laws and protect themselves from danger. But  road infrastructure and traffic regulations were primarily created with drivers in mind. Pedestrians have historically been afterthoughts in urban planning, treated as a mere "impedance" rather than legitimate road users.</p>
+            <p className="font-body text-base my-4">Yes, but the responsibilities and risks are not shared equally. Pedestrians must obey laws and protect themselves from danger, and do not generally put others at risk. Careless or aggressive drivers, on the other hand, endanger everyone. Additionally, road infrastructure and traffic regulations were primarily created with drivers in mind. Pedestrians have historically been afterthoughts in urban planning, treated as a mere "impedance" rather than legitimate road users.</p>
 
             <p className="font-body text-base my-4"><img src="/about3.jpg" alt="A photo of a pedestrian crosswalk in Toronto" className="clear-both w-[98%] min-w-[80px] max-w-[640px] mx-0 my-5 sm:float-left sm:w-[42%] sm:mx-4 sm:mb-4 sm:mt-1 border-0 rounded-md" />In Ontario’s 2022 road safety report, most pedestrians injured or killed in intersections had the right of way. That year, 11 pedestrians were killed and 183 were injured while walking or standing on sidewalks. Dutifully following traffic rules does not guarantee safety for pedestrians.</p>
 
