@@ -58,8 +58,8 @@ export default function DaysOfWeekBar({
     //` format data required for monthly bar graph
     interface DayOfWeekData {
         dayOfWeek: string;
-        Fatalities: number;
-        Injuries: number;
+        'Fatal Collisions': number;
+        'Injury Collisions': number;
     }
     const daysIndex = data.reduce<Record<string, DayOfWeekData>>((acc, collision) => {
         const dayKey = getDayName(collision.collision_date); 
@@ -67,12 +67,12 @@ export default function DaysOfWeekBar({
             const dayKey = getDayName(collision.collision_date);
             acc[dayKey] = { 
                 dayOfWeek: dayKey+"s", 
-                Fatalities: 0, 
-                Injuries: 0 
+                'Fatal Collisions': 0, 
+                'Injury Collisions': 0 
             };
         }
-        acc[dayKey].Fatalities += collision.pedestrians_fatal;
-        acc[dayKey].Injuries += collision.pedestrians_injured;
+        acc[dayKey]['Fatal Collisions'] += collision.pedestrians_fatal;
+        acc[dayKey]['Injury Collisions'] += collision.pedestrians_injured;
         return acc;
     }, {});
     const daysData = Object.values(daysIndex); //.toReversed();
@@ -119,14 +119,14 @@ export default function DaysOfWeekBar({
                             
                             {/* Map the actual Bar component to your data's metric key */}
                             <Bar        
-                                dataKey="Fatalities"
+                                dataKey="Fatal Collisions"
                                 stackId="collision_stack" 
                                 fill={colors[1]} 
                                 radius={[0, 0, 0, 0]} 
                                 isAnimationActive={isAnimationActive}
                             />                
                             <Bar        
-                                dataKey="Injuries" 
+                                dataKey="Injury Collisions" 
                                 stackId="collision_stack" 
                                 fill={colors[0]}  
                                 radius={[0, 0, 0, 0]} 
