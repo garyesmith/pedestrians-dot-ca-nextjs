@@ -20,7 +20,7 @@ export default async function AnalysisPage() {
         <div className="relative">
             <h1 className="font-heading font-semibold text-xl md:text-2xl mt-2 mb-4">Pedestrian Data Analysis</h1>
             <DownloadDataSelect />
-            <p className="text-lg mt-4 mb-7 text-pretty max-w-[1024px]">The following graphs, charts, and tables present the Ontario pedestrian collision data in various formats to help identify trends and patterns. These graphs are automatically updated as new data is added.</p>
+            <p className="text-lg my-8 text-pretty max-w-[1024px]">These graphs and charts visualize Ontario pedestrian collision data across multiple criteria, helping to identify trends. All graphs are automatically updated as new data is added.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
                 <div className="w-full h-auto my-0 p-5 border border-gray-400 rounded-lg">
                     <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 1. Ontario Pedestrian Collisions by Outcome</h3>

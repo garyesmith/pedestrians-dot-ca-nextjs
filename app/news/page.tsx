@@ -23,6 +23,7 @@ export default async function NewsPage() {
     return (
         <>
             <h1 className="font-heading font-semibold text-xl md:text-2xl mt-2 mb-4">Pedestrian News Feed</h1>
+            <p className="text-lg my-8 text-pretty max-w-[1024px]">News about pedestrians and traffic safety beyond collision reporting.</p>
             <NewsList news={news} sources={sources} hasMore={news.length === 10} now={now} />
         </>
     );
