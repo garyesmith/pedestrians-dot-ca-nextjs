@@ -33,7 +33,7 @@ export default async function AboutPage() {
 
              <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">What about cyclists, scooter riders, and others?</h3>
 
-            <p className="font-body text-base my-4">Every type of road user has unique risks, but this website tracks only pedestrian collisions. That means those who are specifically described as pedestrians in news reports, or who are described as not operating a vehicle when involved in a collision. One exception is users of mobility scooters, who, like wheelchair users, are classified as pedestrians under Ontario law.</p>
+            <p className="font-body text-base my-4">Every type of road user has unique risks, but this website tracks only pedestrian collisions. That means those who are specifically described as pedestrians in news reports, or who are described as not using a vehicle when involved in a collision. One exception is users of mobility scooters, who, like wheelchair users, are classified as pedestrians under Ontario's traffic laws.</p>
 
 
             <h1 className="font-heading text-balanced font-semibold text-2xl sm:text-3xl mt-12 mb-4">About Pedestrian Safety</h1>
