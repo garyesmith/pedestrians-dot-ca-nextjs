@@ -65,45 +65,45 @@ export default function DaysOfWeekBar({
     // sort
     daysData.sort((a, b) => dayOrder[a.dayOfWeek] - dayOrder[b.dayOfWeek]);
 
-    console.log(daysData);
-
     return (
-        <div className="w-full h-[400px] pt-8 pb-0">
-            <ResponsiveContainer>
-                <BarChart
-                    data={daysData}
-                    margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
-                >
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="dayOfWeek" />
-                    <YAxis />
-                    <Tooltip />
-                    
-                    {/* Top legend (v3 position syntax friendly!) */}
-                    <Legend 
-                        position="top" 
-                        wrapperStyle={{ 
-                            paddingBottom: "25px"
-                        }} 
-                    />
-                    
-                    {/* Map the actual Bar component to your data's metric key */}
-                    <Bar        
-                        dataKey="Fatalities"
-                        stackId="collision_stack" 
-                        fill={colors[1]} 
-                        radius={[0, 0, 0, 0]} 
-                        isAnimationActive={isAnimationActive}
-                    />                
-                    <Bar        
-                        dataKey="Injuries" 
-                        stackId="collision_stack" 
-                        fill={colors[0]}  
-                        radius={[0, 0, 0, 0]} 
-                        isAnimationActive={isAnimationActive}
-                    />
-                </BarChart>
-            </ResponsiveContainer>        
+        <div className="w-full h-auto overflow-x-auto sm:overflow-x-hidden p-0 m-0 my-2">
+            <div className="min-w-[600px] sm:min-w-0 h-[350px] p-0 m-0">
+                <ResponsiveContainer>
+                    <BarChart
+                        data={daysData}
+                        className="p-0 m-0 my-4 pr-3"
+                    >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="dayOfWeek" />
+                        <YAxis />
+                        <Tooltip />
+                        
+                        {/* Top legend (v3 position syntax friendly!) */}
+                        <Legend 
+                            position="top" 
+                            wrapperStyle={{ 
+                                paddingBottom: "25px"
+                            }} 
+                        />
+                        
+                        {/* Map the actual Bar component to your data's metric key */}
+                        <Bar        
+                            dataKey="Fatalities"
+                            stackId="collision_stack" 
+                            fill={colors[1]} 
+                            radius={[0, 0, 0, 0]} 
+                            isAnimationActive={isAnimationActive}
+                        />                
+                        <Bar        
+                            dataKey="Injuries" 
+                            stackId="collision_stack" 
+                            fill={colors[0]}  
+                            radius={[0, 0, 0, 0]} 
+                            isAnimationActive={isAnimationActive}
+                        />
+                    </BarChart>
+                </ResponsiveContainer>        
+            </div>
         </div>
     );
 }

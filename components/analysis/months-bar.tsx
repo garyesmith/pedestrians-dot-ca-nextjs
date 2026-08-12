@@ -59,54 +59,56 @@ export default function MonthsBar({
     const monthsData = Object.values(monthsIndex).toReversed();
 
     return (
-        <div className="w-full h-[400px] pt-8 pb-0">
-            <ResponsiveContainer>
-                <LineChart
-                    data={monthsData}
-                    margin={{ top: 20, right: 30, left: 20, bottom: 5 }}
-                >
-                    <CartesianGrid strokeDasharray="3 3" />
-                    <XAxis dataKey="month" />
-                    <YAxis />
-                    <Tooltip />
-                    
-                    {/* Top legend (v3 position syntax friendly!) */}
-                    <Legend 
-                        position="top" 
-                        wrapperStyle={{ 
-                            paddingBottom: "25px"
-                        }} 
-                    />
-                    
-                    <Line        
-                        type="monotone"
-                        dataKey="All Collisions"
-                        stroke={colors[3]}
-                        strokeWidth={2}
-                        dot={{ r: 4 }}
-                        activeDot={{ r: 6 }}
-                        isAnimationActive={isAnimationActive}
-                    />
-                    <Line        
-                        type="monotone"
-                        dataKey="Fatal Collisions"
-                        stroke={colors[1]}
-                        strokeWidth={2}
-                        dot={{ r: 4 }}
-                        activeDot={{ r: 6 }}
-                        isAnimationActive={isAnimationActive}
-                    />                
-                    <Line        
-                        type="monotone"
-                        dataKey="Injury Collisions"
-                        stroke={colors[0]}
-                        strokeWidth={2}
-                        dot={{ r: 4 }}
-                        activeDot={{ r: 6 }}
-                        isAnimationActive={isAnimationActive}
-                    />
-                </LineChart>
-            </ResponsiveContainer>        
+        <div className="w-full h-auto overflow-x-auto sm:overflow-x-hidden p-0 m-0 my-2">
+            <div className="min-w-[600px] sm:min-w-0 h-[350px] p-0 m-0">
+                <ResponsiveContainer>
+                    <LineChart
+                        data={monthsData}
+                        className="p-0 m-0 my-4 pr-3"
+                    >
+                        <CartesianGrid strokeDasharray="3 3" />
+                        <XAxis dataKey="month" />
+                        <YAxis />
+                        <Tooltip />
+                        
+                        {/* Top legend (v3 position syntax friendly!) */}
+                        <Legend 
+                            position="top" 
+                            wrapperStyle={{ 
+                                paddingBottom: "25px"
+                            }} 
+                        />
+                        
+                        <Line        
+                            type="monotone"
+                            dataKey="All Collisions"
+                            stroke={colors[3]}
+                            strokeWidth={2}
+                            dot={{ r: 4 }}
+                            activeDot={{ r: 6 }}
+                            isAnimationActive={isAnimationActive}
+                        />
+                        <Line        
+                            type="monotone"
+                            dataKey="Fatal Collisions"
+                            stroke={colors[1]}
+                            strokeWidth={2}
+                            dot={{ r: 4 }}
+                            activeDot={{ r: 6 }}
+                            isAnimationActive={isAnimationActive}
+                        />                
+                        <Line        
+                            type="monotone"
+                            dataKey="Injury Collisions"
+                            stroke={colors[0]}
+                            strokeWidth={2}
+                            dot={{ r: 4 }}
+                            activeDot={{ r: 6 }}
+                            isAnimationActive={isAnimationActive}
+                        />
+                    </LineChart>
+                </ResponsiveContainer>        
+            </div>
         </div>
     );
 }
