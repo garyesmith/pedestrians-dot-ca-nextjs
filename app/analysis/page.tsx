@@ -16,11 +16,35 @@ export default async function AnalysisPage() {
 
     const collisions= await getCollisions();
 
+    const now = new Date();
+    const timeZone = 'America/Toronto';
+
+    const currDate = now.toLocaleDateString('en-CA', {
+        timeZone,
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+    });
+
+    const currTime = now.toLocaleTimeString('en-CA', {
+        timeZone,
+        hour: 'numeric',
+        minute: 'numeric',
+        hour12: true,
+    });
+
+    const currZone = new Intl.DateTimeFormat('en-US', {
+        timeZone,
+        timeZoneName: 'short',
+    })
+    .formatToParts(now)
+    .find(part => part.type === 'timeZoneName')?.value;
+
     return (
         <div className="relative">
             <h1 className="font-heading font-semibold text-xl md:text-2xl mt-2 mb-4">Pedestrian Data Analysis</h1>
             <DownloadDataSelect />
-            <p className="text-lg my-8 text-pretty max-w-[1024px]">These graphs and charts visualize Ontario pedestrian collision data across multiple criteria, helping to identify trends. All graphs are automatically updated as new data is added.</p>
+            <p className="text-lg my-8 text-pretty max-w-[1024px]">The graphs and charts on this page visualize the Ontario pedestrian collision data in various ways to help to identify trends. Generated {currDate} at {currTime} {currZone}.</p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
                 <div className="w-full h-auto my-0 p-5 border border-gray-400 rounded-lg">
                     <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 1. Ontario Pedestrian Collisions by Outcome</h3>
