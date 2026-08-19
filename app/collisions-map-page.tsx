@@ -6,7 +6,7 @@ import type { Source } from "@/lib/source-type";
 import getSources from "@/lib/get-sources"
 
 export const metadata = {
-  title: "Pedestrians.ca | Ontario Pedestrian Collision Tracker",
+  title: "Pedestrians.ca | Ontario Pedestrian Collision Map",
   description:
     "Tracking, mapping, and analysing breaking news about pedestrian-involved collisions in Ontario, Canada.",
 }

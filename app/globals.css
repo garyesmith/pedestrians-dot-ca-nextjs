@@ -67,6 +67,11 @@
   }
 }
 
+/* reserve space for right scrollbar to prevent page shifting as nav links clicked */
+html {
+  scrollbar-gutter: stable;
+}
+
 /* daterangepicker color overrides */
 .rdp-root .rdp-range_start .rdp-day_button,
 .rdp-root .rdp-range_end .rdp-day_button {

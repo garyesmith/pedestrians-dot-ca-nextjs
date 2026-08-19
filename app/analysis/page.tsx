@@ -9,7 +9,7 @@ import DownloadDataSelect from "@/components/download-data-select";
 export const metadata = {
   title: "Pedestrians.ca | Ontario Pedestrian Collision Data Analysis",
   description:
-    "Graphs, charts and tables to analyze Ontario Pedestrian Collision data.",
+    "Graphs, charts and tables to visualize Ontario pedestrian collision data in different ways to help identify trends.",
 }
 
 export default async function AnalysisPage() {
