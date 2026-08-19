@@ -13,6 +13,9 @@ const defaultUrl =
 
 export const metadata: Metadata = {
   metadataBase: new URL(defaultUrl),
+  alternates: {
+    canonical: "/",
+  },
   title: "Pedestrians.ca | Ontario Pedestrian Collision Map",
   description:
     "Tracking, mapping, and analysing breaking news about pedestrian-involved collisions in Ontario, Canada.",
