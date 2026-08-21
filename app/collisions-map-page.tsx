@@ -66,10 +66,6 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
             collision_date,
             pedestrians_injured,
             pedestrians_fatal,
-            occupants_injured,
-            occupants_fatal,
-            other_injured,
-            other_fatal,
             hit_and_run_reported,
             under_influence_reported,
             city

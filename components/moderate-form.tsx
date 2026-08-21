@@ -221,64 +221,6 @@ export function ModerateForm({ articleId, articleUrl }: FormProps) {
             </select>
           </div>
           <div className="flex-1">
-            <b>Vehicle</b><br />
-            <label htmlFor="occupants-injured" className="w-24 inline-block">Injuries:</label>
-            <select
-              id="occupants-injured"
-              name="occupants-injured"
-              required
-              className="m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded"
-            >
-              {numericOptions.map((num) => (
-                <option key={num} value={num}>
-                  {num}
-                </option>
-              ))}
-            </select><br />
-             <label htmlFor="occupants-fatal" className="w-24 inline-block">Fatalities:</label>
-            <select
-              id="occupants-fatal"
-              name="occupants-fatal"
-              required
-              className="m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded"
-            >
-              {numericOptions.map((num) => (
-                <option key={num} value={num}>
-                  {num}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="flex-1">
-            <b>Other</b><br />
-            <label htmlFor="other-injured" className="w-24 inline-block">Injuries:</label>
-            <select
-              id="other-injured"
-              name="other-injured"
-              required
-              className="m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded"
-            >
-              {numericOptions.map((num) => (
-                <option key={num} value={num}>
-                  {num}
-                </option>
-              ))}
-            </select><br />
-             <label htmlFor="occupants-fatal"  className="w-24 inline-block">Fatalities:</label>
-            <select
-              id="other-fatal"
-              name="other-fatal"
-              required
-              className="m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded"
-            >
-              {numericOptions.map((num) => (
-                <option key={num} value={num}>
-                  {num}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div className="flex-1">
             <p>
               <br />
               <input name="hit-and-run" id="hit-and-run" type="checkbox" value="1" />&nbsp;

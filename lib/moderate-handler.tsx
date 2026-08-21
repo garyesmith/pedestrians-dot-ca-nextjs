@@ -20,10 +20,6 @@ export async function submitModerateForm(prevState: FormState, formData: FormDat
   const longitude: FormDataEntryValue | null = formData.get('longitude')
   const pedestrians_injured = formData.get('pedestrians-injured');
   const pedestrians_fatal = formData.get('pedestrians-fatal');
-  const other_injured = formData.get('other-injured');
-  const other_fatal = formData.get('other-fatal');
-  const occupants_injured = formData.get('occupants-injured');
-  const occupants_fatal = formData.get('occupants-fatal');
   const hit_and_run_reported = formData.get('hit-and-run');
   const under_influence_reported = formData.get('under-influence');
   const city = formData.get('city')
@@ -66,10 +62,6 @@ export async function submitModerateForm(prevState: FormState, formData: FormDat
       longitude: formattedLongitude,
       pedestrians_injured: pedestrians_injured,
       pedestrians_fatal: pedestrians_fatal,
-      other_injured: other_injured,
-      other_fatal: other_fatal,
-      occupants_injured: occupants_injured,
-      occupants_fatal: occupants_fatal,
       hit_and_run_reported: formattedHitRun,
       under_influence_reported: formattedUnderInfluence,
       city: city,

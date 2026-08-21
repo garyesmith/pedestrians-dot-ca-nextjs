@@ -13,8 +13,7 @@ export async function GET() {
     const headers: (keyof LocationRow)[] = [
         "id", "collision_date", "collision_timeofday", "title", "url", 
         "latitude", "longitude", "location", "city", "pedestrians_injured", 
-        "pedestrians_fatal", "occupants_injured", "occupants_fatal", 
-        "other_injured", "other_fatal", "hit_and_run_reported", "under_influence_reported"
+        "pedestrians_fatal", "hit_and_run_reported", "under_influence_reported"
     ];
 
     let csvData = headers.join(",");
