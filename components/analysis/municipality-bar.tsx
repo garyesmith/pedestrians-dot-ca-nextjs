@@ -1,6 +1,6 @@
 "use client";
 
-import { CollisionRecord } from "@/lib/types/collision";
+import { CollisionRecord } from "@/lib/types/collisions";
 import {
   BarChart,
   Bar,

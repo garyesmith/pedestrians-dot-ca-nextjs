@@ -6,7 +6,7 @@ import {
   Legend,
   PieLabelRenderProps,
 } from "recharts";
-import { CollisionRecord } from "@/lib/types/collision";
+import { CollisionRecord } from "@/lib/types/collisions";
 
 const colors=["#104c9c","#ee7859","#e71d7a","#4caf46","#0f3772","#fab72d","#6dbf98","#f0e31a","#69a6db","#d0d0d0"];
 

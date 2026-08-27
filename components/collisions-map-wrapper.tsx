@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { CollisionRecord } from "@/lib/types/collision";
+import { CollisionRecord } from "@/lib/types/collisions";
 import CollisionsMapFilter from "@/components/collisions-map-filter";
 import CollisionsList from "@/components/collisions-list";
 import { useState } from "react";

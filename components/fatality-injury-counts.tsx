@@ -1,6 +1,6 @@
 // outputs summary of pedestrian injuries and fatalities for one single collision
 
-import { CollisionRecord } from "@/lib/types/collision";
+import { CollisionRecord } from "@/lib/types/collisions";
 
 type SummaryProps = {
   row: CollisionRecord;

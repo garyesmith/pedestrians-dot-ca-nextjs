@@ -1,4 +1,4 @@
-import { CollisionRecord } from "@/lib/types/collision";
+import { CollisionRecord } from "@/lib/types/collisions";
 import type {
   Feature,
   FeatureCollection,
