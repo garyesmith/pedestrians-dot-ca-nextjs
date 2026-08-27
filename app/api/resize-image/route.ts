@@ -32,7 +32,7 @@ export async function POST(
       );
     }
 
-    const supabase: SupabaseClient = await createClient();
+    const supabase = await createClient();
 
     // download the original image
     const response: Response = await fetch(imageUrl);
