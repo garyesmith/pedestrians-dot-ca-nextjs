@@ -302,7 +302,7 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
                   <option value="car">Passenger Car</option>
                   <option value="suv">SUV</option>
                   <option value="pickup">Pickup Truck</option>
-                  <option value="commercial">Commercial Truck</option>
+                  <option value="commercial">Commercial Truck/Van</option>
                   <option value="transport">Transport Truck</option>
                   <option value="bus">Bus</option>
                   <option value="streetcar">Streetcar</option>
@@ -322,16 +322,17 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
                   className="m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded min-w-[180px]"
                 >
                   <option value="unknown">Unknown</option>
-                  <option value="local">Local Road (30-40 km/h)</option>
-                  <option value="major">Major Road (50-60 km/h)</option>
-                  <option value="highway">Highway (80 km/h)</option>
+                  <option value="local">Local Road (30-50 km/h)</option>
+                  <option value="major">Major Road (50-80 km/h)</option>
+                  <option value="highway">Highway (80-100 km/h)</option>
                   <option value="400_series">400 Series (100+ km/h)</option>
                   <option value="private_parking_lot">Private (Parking Lot)</option>
                   <option value="private_driveway">Private (Driveway)</option>
                   <option value="private_other">Private (Other)</option>
                   <option value="railway_line">Railway Line</option>
                   <option value="dirt">Dirt Road</option>
-                  <option value="park">Park or Non-Road</option>
+                  <option value="park">Park</option>
+                  <option value="sidewalk">Sidewalk or Median</option>
                   <option value="other">Other</option>
                 </select>
               </p>
