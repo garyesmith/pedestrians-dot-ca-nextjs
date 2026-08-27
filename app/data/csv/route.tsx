@@ -1,7 +1,7 @@
 
 import getCollisions from "@/lib/data/collisions";
 import { NextResponse } from "next/server";
-import { CollisionRecord } from "@/lib/types/collision";
+import { CollisionRecord } from "@/lib/types/collisions";
 
 // exports all approved collisions data as CSV file, with headers that trigger download
 export async function GET() {
