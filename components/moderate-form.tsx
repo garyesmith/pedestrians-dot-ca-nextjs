@@ -218,8 +218,7 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
               <span>,</span>
               <input type="text" name="longitude" defaultValue={geoLong} onChange={(e) => setGeoLong(e.target.value)} className="m-1 bg-gray-100 text-sm py-1 w-24 px-2 rounded" />
               {geoError && <span className="text-sm text-red-400">&nbsp; {geoError}</span>}
-              <span className="bg-sky-500 hover:bg-sky-700 text-sm text-white font-bold py-1 px-2 rounded"><a href={`https://www.bing.com/maps/search?style=r&q=${addressValue
-                .replace(/\s+/g, "+")}&cp=${geoLat}~${geoLong}`} className="font-bold hover:underline" target="_blank">
+              <span className="bg-sky-500 hover:bg-sky-700 text-sm text-white font-bold py-1 px-2 rounded"><a href={`https://maps.google.com/?q=${geoLat},${geoLong}`} className="font-bold hover:underline" target="_blank">
                   Map ⇗</a>
               </span>
               <label htmlFor="city" className="font-bold ml-4">City:</label>
