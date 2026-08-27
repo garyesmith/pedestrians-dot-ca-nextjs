@@ -3,7 +3,7 @@ import TimeOfDayPie from "@/components/analysis/timeofday-pie";
 import MonthsLine from "@/components/analysis/months-line";
 import DaysOfWeekBar from "@/components/analysis/daysofweek-bar";
 import MunicipalityBar from "@/components/analysis/municipality-bar";
-import getCollisions from "@/lib/get-collisions";
+import getCollisions from "@/lib/data/collisions";
 import DownloadDataSelect from "@/components/download-data-select";
 
 export const metadata = {

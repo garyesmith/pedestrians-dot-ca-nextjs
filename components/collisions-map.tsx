@@ -10,7 +10,7 @@ import {
   Popup,
 } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { LocationRow } from "@/lib/locations-type";
+import { CollisionRecord } from "@/lib/types/collisions";
 import type {
   Feature,
   FeatureCollection,
@@ -19,12 +19,12 @@ import type {
 import { FormattedDate } from "@/components/formatted-date";
 import convertCollisionsToGeoJSON from "@/lib/convert-collisions-to-geojson"
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
-import type { Source } from "@/lib/source-type";
+import type { SourceRecord } from "@/lib/types/sources";
 
 type Props = {
-  rows: LocationRow[];
+  rows: CollisionRecord[];
   selectedMarkerId: string | null;
-  sources: Source[]
+  sources: SourceRecord[]
 };
 
 export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props) {
@@ -336,7 +336,7 @@ export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props
 
   }, [rows, mapReady]);
 
-  function fitMapToCurrentPoints(rows:LocationRow[], map: Map | null) {
+  function fitMapToCurrentPoints(rows:CollisionRecord[], map: Map | null) {
 
      if (rows.length === 0 || map === null) return;
 

@@ -5,14 +5,8 @@ import Link from "next/link";
 import Image from 'next/image'
 import { FormattedDate } from "@/components/formatted-date";
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
-import { NewsArticle } from "@/lib/news-type";
-import { SourceListProps } from "@/lib/source-type";
-
-type NewsListProps = {
-  news: NewsArticle[];
-  hasMore: boolean;
-  now: string;
-} & SourceListProps;
+import { NewsListProps } from "@/lib/types/news";
+import { SourceListProps } from "@/lib/types/sources";
 
 const ITEMS_PER_PAGE = 10;
 
@@ -21,7 +15,7 @@ export default function NewsList({
   sources,
   hasMore: initialHasMore,
   now,
-}: NewsListProps) {
+}: NewsListProps & SourceListProps) {
   
   const [news, setNews] = useState(initialNews);
   const [page, setPage] = useState(1);

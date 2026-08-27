@@ -1,8 +1,7 @@
 
-import { ThemeSwitcher } from "@/components/theme-switcher";
 import { Suspense } from "react";
 import CollisionsMapPage from "./collisions-map-page";
-import { MapSearchProps} from "@/lib/mapsearchprops-interface";
+import { MapSearchProps} from "@/lib/types/map-search-props";
 import PageHeader from "@/components/page-header";
 import PageFooter from "@/components/page-footer";
 

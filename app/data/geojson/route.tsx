@@ -1,6 +1,6 @@
 
 import convertCollisionsToGeoJSON from "@/lib/convert-collisions-to-geojson";
-import getCollisions from "@/lib/get-collisions";
+import getCollisions from "@/lib/data/collisions";
 import { NextResponse } from "next/server";
 
 // exports all approved collisions data as GeoJSON file, with headers that trigger download

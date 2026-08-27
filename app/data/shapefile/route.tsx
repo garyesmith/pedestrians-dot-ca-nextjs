@@ -1,6 +1,6 @@
 
 import convertCollisionsToGeoJSON from "@/lib/convert-collisions-to-geojson";
-import getCollisions from "@/lib/get-collisions";
+import getCollisions from "@/lib/data/collisions";
 import { NextResponse } from "next/server";
 import shpwrite from "@mapbox/shp-write";
 

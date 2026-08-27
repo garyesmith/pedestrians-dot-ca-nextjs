@@ -1,4 +1,4 @@
-import { LocationRow } from "@/lib/locations-type";
+import { CollisionRecord } from "@/lib/types/collision";
 import type {
   Feature,
   FeatureCollection,
@@ -6,7 +6,7 @@ import type {
 } from "geojson";
 
 // converts collision data to GeoJSON format
-export default function convertCollisionsToGeoJSON(rows: LocationRow[]): FeatureCollection<Point> {
+export default function convertCollisionsToGeoJSON(rows: CollisionRecord[]): FeatureCollection<Point> {
   
   return {
     type: "FeatureCollection",

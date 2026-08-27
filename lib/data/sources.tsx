@@ -1,6 +1,6 @@
 
 import { createClient } from "@/lib/supabase/server";
-import { SourceListProps } from "@/lib/source-type";
+import { SourceListProps } from "@/lib/types/sources";
 
 export default async function getSources() {
 

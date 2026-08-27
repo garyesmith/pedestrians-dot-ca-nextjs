@@ -1,11 +1,11 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { LocationRow } from "@/lib/locations-type";
+import { CollisionRecord } from "@/lib/types/collision";
 import CollisionsMapFilter from "@/components/collisions-map-filter";
 import CollisionsList from "@/components/collisions-list";
 import { useState } from "react";
-import type { Source } from "@/lib/source-type";
+import type { SourceRecord } from "@/lib/types/sources";
 
 const CollisionsMap = dynamic(
   () => import("./collisions-map"),
@@ -20,9 +20,9 @@ const CollisionsMap = dynamic(
 );
 
 type Props = {
-  rows: LocationRow[];
+  rows: CollisionRecord[];
   cities: any[];
-  sources: Source[];
+  sources: SourceRecord[];
 };
 
 export default function CollisionsMapWrapper({

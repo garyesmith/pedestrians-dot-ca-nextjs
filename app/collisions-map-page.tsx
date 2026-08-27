@@ -1,9 +1,9 @@
 import CollisionsMapWrapper from "@/components/collisions-map-wrapper";
 import { createClient } from "@/lib/supabase/server";
-import { MapSearchProps} from "@/lib/mapsearchprops-interface";
+import { MapSearchProps} from "@/lib/types/map-search-props";
 import DownloadDataSelect from "@/components/download-data-select";
-import type { Source } from "@/lib/source-type";
-import getSources from "@/lib/get-sources"
+import type { SourceRecord } from "@/lib/types/sources";
+import getSources from "@/lib/data/sources"
 
 export const metadata = {
   title: "Pedestrians.ca | Ontario Pedestrian Collision Map",
@@ -57,8 +57,10 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
             id,
             url,
             title,
+            status,
             collision_date,
             collision_timeofday,
+            image_url,
             latitude,
             longitude,
             location,
@@ -68,7 +70,10 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
             pedestrians_fatal,
             hit_and_run_reported,
             under_influence_reported,
-            city
+            vehicle_type,
+            road_type,
+            city,
+            updated_at
         `)
         .eq("status", "approved")
         .eq("category", "collision")
@@ -94,7 +99,7 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
         return <div>Error loading locations.</div>;
     }
 
-    const sources: Source[] = await getSources();
+    const sources: SourceRecord[] = await getSources();
 
     return (
         <div className="relative">

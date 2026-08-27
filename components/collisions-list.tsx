@@ -1,24 +1,24 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { LocationRow } from "@/lib/locations-type";
+import { CollisionRecord } from "@/lib/types/collisions";
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
 import { FormattedDate } from "@/components/formatted-date";
 import FatalityInjuryCounts from "@/components/fatality-injury-counts";
 import Link from "next/link";
-import type { Source } from "@/lib/source-type";
+import type { SourceRecord } from "@/lib/types/sources";
 
-type Props = {
-  rows: LocationRow[];
+type CollisionListProps = {
+  rows: CollisionRecord[];
   onSelectMarker: Function;
-  sources: Source[];
+  sources: SourceRecord[];
 };
 
 export default function CollisionsList({
   rows,
   onSelectMarker,
   sources
-}: Props) {
+}: CollisionListProps) {
 
     const [selectedId, setSelectedId] =
         useState<string | null>(null);

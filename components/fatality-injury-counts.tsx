@@ -1,9 +1,9 @@
 // outputs summary of pedestrian injuries and fatalities for one single collision
 
-import { LocationRow } from "@/lib/locations-type";
+import { CollisionRecord } from "@/lib/types/collision";
 
 type SummaryProps = {
-  row: LocationRow;
+  row: CollisionRecord;
 };
 
 export default function FatalityInjuryCounts({ row }: SummaryProps) {

@@ -1,16 +1,16 @@
 
-import getCollisions from "@/lib/get-collisions";
+import getCollisions from "@/lib/data/collisions";
 import { NextResponse } from "next/server";
-import { LocationRow } from "@/lib/locations-type";
+import { CollisionRecord } from "@/lib/types/collision";
 
 // exports all approved collisions data as CSV file, with headers that trigger download
 export async function GET() {
 
-    const collisions:LocationRow[]= await getCollisions();
+    const collisions:CollisionRecord[]= await getCollisions();
 
     let header=collisions[0];
 
-    const headers: (keyof LocationRow)[] = [
+    const headers: (keyof CollisionRecord)[] = [
         "id", "collision_date", "collision_timeofday", "title", "url", 
         "latitude", "longitude", "location", "city", "pedestrians_injured", 
         "pedestrians_fatal", "hit_and_run_reported", "under_influence_reported"

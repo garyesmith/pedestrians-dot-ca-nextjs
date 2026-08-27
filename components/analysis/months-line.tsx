@@ -11,12 +11,12 @@ import {
     ResponsiveContainer 
 } from 'recharts';
 import { useState, useRef, useEffect } from 'react';
-import { LocationRow } from "@/lib/locations-type";
+import { CollisionRecord } from "@/lib/types/collision";
 
 const colors=["#104c9c","#ee7859","#e71d7a","#4caf46","#0f3772","#fab72d","#6dbf98","#f0e31a","#69a6db","#d0d0d0"];
 
 type Props = {
-  data: LocationRow[];
+  data: CollisionRecord[];
   isAnimationActive?: boolean;
 };
 

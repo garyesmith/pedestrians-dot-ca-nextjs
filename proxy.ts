@@ -16,5 +16,6 @@ export const config = {
      * Feel free to modify this pattern to include more paths.
      */
     "/((?!_next/static|_next/image|favicon.png|robots.txt|sitemap.xml|news|api/news|about|analysis|privacy-policy|terms-of-use|data|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)",
+    
   ],
 };
