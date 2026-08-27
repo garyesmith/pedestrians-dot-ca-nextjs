@@ -38,9 +38,6 @@ type geoLocationList = geoLocation[];
 
 export function ModerateForm({ row, existingPedestrians }: Props) {
 
-  console.log("existingPedestrians:");
-  console.log(existingPedestrians);
-  
   const router = useRouter();
 
   const [state, formAction, isPending] = useActionState(submitModerateForm, initialState)
@@ -510,7 +507,7 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
           ))}
         </div>
 
-        <button
+        {categoryValue=="collision" && <button
           type="button"
           onClick={() => {
             setPedestrians(prev => [
@@ -525,7 +522,7 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
           className="bg-sky-500 hover:bg-sky-700 text-sm text-white font-bold py-1 px-2 rounded"
         >
           + Add Pedestrian
-        </button>
+        </button>}
 
       </div>
       {showStatus && state.message && (
