@@ -305,7 +305,7 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
                   <option value="commercial">Commercial Truck/Van</option>
                   <option value="transport">Transport Truck</option>
                   <option value="bus">Bus</option>
-                  <option value="streetcar">Streetcar</option>
+                  <option value="streetcar">Streetcar or LRT</option>
                   <option value="train">Train</option>
                   <option value="motorcycle">Motorcycle</option>
                   <option value="ebike">E-Bike</option>
