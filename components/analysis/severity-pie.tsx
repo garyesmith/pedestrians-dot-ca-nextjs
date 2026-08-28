@@ -69,6 +69,8 @@ export default function SeverityPie({
       }),
       { injured: 0, fatal: 0 }
   );
+  console.log("Injured totals: " + severityTotals.injured);
+  console.log("Fatal totals: " + severityTotals.fatal);
   const severityData = [
       { name: "Fatality", value: severityTotals.fatal, fill: colors[1] },
       { name: "Injury", value: severityTotals.injured, fill: colors[0] },
