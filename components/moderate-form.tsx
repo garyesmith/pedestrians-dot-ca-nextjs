@@ -70,11 +70,10 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
     
   useEffect(() => {
     if (state.message) {
-      if (state.message=='Article hidden.') {
-        router.refresh();
-      } else {
+      if (state.message!='Article hidden.') {
         setShowStatus(true);
       }
+      router.refresh();
     }
   }, [state]); 
 
