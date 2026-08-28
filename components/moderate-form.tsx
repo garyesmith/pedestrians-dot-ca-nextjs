@@ -322,9 +322,9 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
                   className="m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded min-w-[180px]"
                 >
                   <option value="unknown">Unknown</option>
-                  <option value="local">Local Road (30-50 km/h)</option>
-                  <option value="major">Major Road (50-80 km/h)</option>
-                  <option value="highway">Highway (80-100 km/h)</option>
+                  <option value="local">Local Road (30-49 km/h)</option>
+                  <option value="major">Major Road (50-79 km/h)</option>
+                  <option value="highway">Highway (80-99 km/h)</option>
                   <option value="400_series">400 Series (100+ km/h)</option>
                   <option value="private_parking_lot">Private (Parking Lot)</option>
                   <option value="private_driveway">Private (Driveway)</option>
@@ -333,7 +333,7 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
                   <option value="dirt">Dirt Road</option>
                   <option value="park">Park</option>
                   <option value="sidewalk">Sidewalk or Median</option>
-                  <option value="other">Other</option>
+                  <option value="other">Left Roadway</option>
                 </select>
               </p>
             </div>}
