@@ -128,7 +128,7 @@ export default function VehiclePie({
                 formatter={(value) => (
                     <span className="text-black">{value}</span>
                 )}
-                position="top"  
+                position="bottom"  
             />
         </PieChart>
        <p className="text-pretty w-full text-sm text-gray-500 mt-3 -mb-3">Excludes the {pctUnknowns}% of collisions where vehicle type was not reported.</p>

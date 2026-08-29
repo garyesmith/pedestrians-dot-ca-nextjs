@@ -111,7 +111,7 @@ export default function GenderPie({
                     const order = ["Female","Male"];
                     return order.indexOf(String(item.value));
                 }}
-                position="top"  
+                position="bottom"  
             />
         </PieChart>
         <p className="text-pretty w-full text-sm text-gray-500 mt-3 -mb-3">Excludes the {pctUnknowns}% of collisions where pedestrian gender was not reported.</p>

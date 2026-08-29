@@ -106,7 +106,7 @@ export default function SeverityPie({
                   const order = ["Injury","Fatality"];
                   return order.indexOf(String(item.value));
               }}
-              position="top"  
+              position="bottom"  
           />
         </PieChart>
     </div>

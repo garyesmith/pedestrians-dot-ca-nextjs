@@ -111,7 +111,7 @@ export default function TimeOfDayPie({
                     const order = ["Morning (sunrise to noon)","Afternoon (noon to 5pm)","Evening (5pm to sunset)","Night","Unknown Time"];
                     return order.indexOf(String(item.value));
                 }}
-                position="top" 
+                position="bottom" 
             />
         </PieChart>
         <p className="text-pretty w-full text-sm text-gray-500 mt-3 -mb-3">Times of day are approximate in news reports and vary depending on time of year.</p>

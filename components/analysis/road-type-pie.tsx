@@ -133,7 +133,7 @@ export default function RoadTypePie({
                 formatter={(value) => (
                     <span className="text-black">{value}</span>
                 )}
-                position="top"  
+                position="bottom"  
             />
         </PieChart>
         <p className="text-pretty w-full text-sm text-gray-500 mt-3 -mb-3">Excludes the {pctUnknowns}% of collisions where the road type could not be determined from reporting.</p>
