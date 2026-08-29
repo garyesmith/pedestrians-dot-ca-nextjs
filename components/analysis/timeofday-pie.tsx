@@ -68,10 +68,13 @@ export default function TimeOfDayPie({
       }, {} as Record<string, number>
   );
   const timeOfDayData = [
+      { name: "Before Sunrise", value: timeOfDayTotals["Before Sunrise"], fill: "#000000" },
       { name: "Morning", value: timeOfDayTotals["Morning"], fill:  colors[5] },
-      { name: "Afternoon/Evening", value: timeOfDayTotals["Afternoon"]+timeOfDayTotals["Evening"], fill: colors[3] },
-      { name: "Night", value: timeOfDayTotals["Before Sunrise"]+timeOfDayTotals["After Sunset"], fill: colors[4] },
+      { name: "Afternoon", value: timeOfDayTotals["Afternoon"], fill: colors[3] },
+      { name: "Evening", value: timeOfDayTotals["Evening"], fill: colors[2] },
+      { name: "After Sunset", value: timeOfDayTotals["After Sunset"], fill: colors[0] },
   ];
+      
   if (timeOfDayTotals["Unknown Time"]>0) {
       timeOfDayData.push({ name: "Unknown Time", value: timeOfDayTotals["Unknown Time"], fill: colors[9] });
   }
@@ -94,7 +97,7 @@ export default function TimeOfDayPie({
                 label={renderCustomizedLabel}
                 labelLine={false}
                 stroke="white"
-                strokeWidth={6}
+                strokeWidth={1}
                 isAnimationActive={isAnimationActive}
                 startAngle={90}
                 endAngle={-270}
@@ -111,6 +114,7 @@ export default function TimeOfDayPie({
                 position="top" 
             />
         </PieChart>
+        <p className="text-pretty w-full text-sm text-gray-500 mt-3 -mb-3">Times of day are approximate in news reports and vary depending on time of year.</p>
     </div>
   );
 }

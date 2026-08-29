@@ -1,6 +1,22 @@
 import { createClient } from "@/lib/supabase/server";
 import type { PedestrianRecord } from "@/lib/types/pedestrians";
 
+export async function getAllPedestrians(): Promise<PedestrianRecord[]> {
+    const supabase = await createClient();
+
+    const { data: pedestrianRows, error: pedestrianError } = await supabase
+    .from("pedestrians")
+    .select("id, collision_id, outcome, age, gender")
+    .order("id");
+
+    if (pedestrianError) {
+        console.log("Could not retrieve pedestrian records.");
+        return [];
+    }
+
+    return pedestrianRows;
+
+}
 export async function getCollisionPedestrians(collisionIds: string[]): Promise<PedestrianRecord[]> {
 
     const supabase = await createClient();
@@ -20,7 +36,6 @@ export async function getCollisionPedestrians(collisionIds: string[]): Promise<P
     }
 
     return pedestrianRows;
-
 
 }
 
