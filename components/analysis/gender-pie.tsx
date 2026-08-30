@@ -72,18 +72,16 @@ export default function GenderPie({
         { male: 0, female: 0, unknown: 0}
         );
 
-    const pctUnknowns=Math.round(totals.unknown/data.length*100);
-
     const genderData = [
         { name: "Female", value: totals.female, fill: colors[1] },
         { name: "Male", value: totals.male, fill: colors[8] },
     ];
 
     return (
-    <div className="w-full pt-8 pb-0">
+      <div className="w-full pt-8 pb-0 flex items-center justify-center">
         <PieChart
         style={{
-            width: "100%",
+            width: "80%",
             maxWidth: "500px",
             maxHeight: "80vh",
             aspectRatio: 1,
@@ -114,7 +112,6 @@ export default function GenderPie({
                 position="bottom"  
             />
         </PieChart>
-        <p className="text-pretty w-full text-sm text-gray-500 mt-3 -mb-3">Excludes the {pctUnknowns}% of collisions where pedestrian gender was not reported.</p>
     </div>
     );
 }

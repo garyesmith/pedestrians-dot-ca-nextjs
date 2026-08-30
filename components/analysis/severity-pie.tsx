@@ -70,15 +70,15 @@ export default function SeverityPie({
       { injured: 0, fatal: 0 }
   );
   const severityData = [
-      { name: "Fatality", value: severityTotals.fatal, fill: colors[1] },
+      { name: "Fatality", value: severityTotals.fatal, fill: colors[5] },
       { name: "Injury", value: severityTotals.injured, fill: colors[0] },
   ];
 
   return (
-    <div className="w-full pt-8 pb-0">
+    <div className="w-full pt-8 pb-0 flex items-center justify-center">
         <PieChart
         style={{
-            width: "100%",
+            width: "80%",
             maxWidth: "500px",
             maxHeight: "80vh",
             aspectRatio: 1,
@@ -96,6 +96,7 @@ export default function SeverityPie({
               isAnimationActive={isAnimationActive}
               startAngle={25}
               endAngle={-335}
+              cy="47%"
               animationDuration={300}
           />
           <Legend
@@ -103,10 +104,10 @@ export default function SeverityPie({
                   <span className="text-black">{value}</span>
               )}
               itemSorter={(item) => {
-                  const order = ["Injury","Fatality"];
-                  return order.indexOf(String(item.value));
+                const order = ["Injury","Fatality"];
+                return order.indexOf(String(item.value));
               }}
-              position="bottom"  
+              position="bottom"              
           />
         </PieChart>
     </div>

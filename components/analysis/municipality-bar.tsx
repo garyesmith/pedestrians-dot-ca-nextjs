@@ -61,7 +61,7 @@ export default function MunicipalityBar({
 
     return (
         <div 
-            className="w-full"
+            className="w-full min-w-0"
             style={{ height: `${graphHeight}px` }}
         >
             <ResponsiveContainer width="100%" height="100%">

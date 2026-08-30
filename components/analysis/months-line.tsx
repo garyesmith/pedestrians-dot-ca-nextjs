@@ -85,7 +85,7 @@ export default function MonthsLine({
     const monthsData = Object.values(monthsIndex).toReversed();
 
     return (
-        <div className="relative w-full">
+        <div className="relative w-full min-w-0">
             <div 
                 className="w-full h-auto overflow-x-auto sm:overflow-x-hidden [&::-webkit-scrollbar]:hidden [scrollbar-width:none] p-0 m-0 my-2"
                 ref={scrollRef}

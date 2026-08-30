@@ -86,9 +86,6 @@ export default function VehiclePie({
         {} as Record<string, number>
     );
 
-    const allUnknowns=totals.unknown+(totals.other|0);
-    const pctUnknowns=Math.round(allUnknowns/data.length*100);
-
     const vehicleData = [
         { name: "Car/Sedan", value: totals.car, fill: colors[1] },
         { name: "SUV", value: totals.suv, fill: colors[2] },
@@ -101,7 +98,7 @@ export default function VehiclePie({
     ];
 
     return (
-    <div className="w-full pt-8 pb-0">
+    <div className="w-full pt-8 pb-0 flex items-center justify-center">
         <PieChart
         style={{
             width: "100%",
@@ -131,7 +128,6 @@ export default function VehiclePie({
                 position="bottom"  
             />
         </PieChart>
-       <p className="text-pretty w-full text-sm text-gray-500 mt-3 -mb-3">Excludes the {pctUnknowns}% of collisions where vehicle type was not reported.</p>
     </div>
     );
 }

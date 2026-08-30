@@ -87,8 +87,6 @@ export default function RoadTypePie({
         {} as Record<string, number>
     );
 
-    const pctUnknowns=Math.round(totals.unknown/data.length*100);
-
     let roadTypeData = [
         { name: "Local Road (30-49 km/h)", value: totals.local, fill: colors[1] },
         { name: "Major Road (50-79 km/h)", value: totals.major, fill: colors[2] },
@@ -106,7 +104,7 @@ export default function RoadTypePie({
     }
 
     return (
-    <div className="w-full pt-8 pb-0">
+    <div className="w-full pt-8 pb-0 flex items-center justify-center">
         <PieChart
         style={{
             width: "100%",
@@ -128,15 +126,15 @@ export default function RoadTypePie({
                 startAngle={25}
                 endAngle={-335}
                 animationDuration={300}
+                className="z-index-[9999]"
             />
             <Legend
                 formatter={(value) => (
                     <span className="text-black">{value}</span>
                 )}
-                position="bottom"  
+                position="bottom" 
             />
         </PieChart>
-        <p className="text-pretty w-full text-sm text-gray-500 mt-3 -mb-3">Excludes the {pctUnknowns}% of collisions where the road type could not be determined from reporting.</p>
     </div>
     );
 }

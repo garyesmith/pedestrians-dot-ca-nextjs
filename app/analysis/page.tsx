@@ -60,27 +60,27 @@ export default async function AnalysisPage() {
                     <p className="text-pretty w-full text-sm text-gray-500 mt-3">When a single incident involves collision with multiple pedestrians, all outcomes are aggregated here.</p>
                 </div>
                 <div className="w-full h-auto my-0 p-5 border border-gray-400 rounded-lg">
-                    <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 2. Ontario Pedestrian Collisions by Location</h3>
-                    <RoadTypePie data={collisions} isAnimationActive={true} />
-                    <p className="text-pretty w-full text-sm text-gray-500 mt-3">&nbsp;.</p>
-                </div>
+                    <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 2. Ontario Pedestrian Collisions by Pedestrian Gender</h3>
+                    <GenderPie data={pedestrians} isAnimationActive={true} />
+                    <p className="text-pretty w-full text-sm text-gray-500 mt-3">Excludes collisions where pedestrian gender was not reported.</p>
+                </div>                
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
                 <div className="w-full h-auto my-0 p-5 border border-gray-400 rounded-lg">
-                    <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 3. Ontario Pedestrian Collisions by Vehicle Type</h3>
-                    <VehiclePie data={collisions} isAnimationActive={true} />
-                    <p className="text-pretty w-full text-sm text-gray-500 mt-3"></p>
-                </div>                    
-                <div className="w-full h-auto my-0 p-5 border border-gray-400 rounded-lg">
-                    <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 4. Ontario Pedestrian Collisions by Pedestrian Gender</h3>
-                    <GenderPie data={pedestrians} isAnimationActive={true} />
-                    <p className="text-pretty w-full text-sm text-gray-500 mt-3">&nbsp;.</p>
+                    <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 3. Ontario Pedestrian Collisions by Collision Site</h3>
+                    <RoadTypePie data={collisions} isAnimationActive={true} />
+                    <p className="text-pretty w-full text-sm text-gray-500 mt-3">Excludes collisions where the road type could not be determined from reporting.</p>
                 </div>
+                <div className="w-full h-auto my-0 p-5 border border-gray-400 rounded-lg">
+                    <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 4. Ontario Pedestrian Collisions by Vehicle Type</h3>
+                    <VehiclePie data={collisions} isAnimationActive={true} />
+                    <p className="text-pretty w-full text-sm text-gray-500 mt-3">Excludes collisions where vehicle type was not reported.</p>
+                </div>                    
             </div>
             <div className="w-full h-auto my-4 p-5 border border-gray-400 rounded-lg">
                 <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 5. Ontario Pedestrian Collisions by Pedestrian Age</h3>
                 <AgeBar data={pedestrians} isAnimationActive={true} />
-                <p className="text-pretty w-full text-sm text-gray-500 mt-3">&nbsp;</p>
+                <p className="text-pretty w-full text-sm text-gray-500 mt-3">Excludes collisions where age was not reported, or was reported with low granularity (ie. "adult" or "senior").</p>
             </div>  
             <div className="w-full h-auto my-4 p-5 border border-gray-400 rounded-lg">
                 <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 6. Monthly Ontario Pedestrian Collision Trends</h3>

@@ -101,10 +101,8 @@ export default function AgeBar({
       .filter((item) => agesOrder[item.ageRange] !== undefined)
       .sort((a, b) => agesOrder[a.ageRange] - agesOrder[b.ageRange]);
 
-    console.log(agesData);
-
     return (
-        <div className="relative w-full">
+        <div className="relative w-full min-w-0">
             <div 
                 className="w-full h-auto overflow-x-auto sm:overflow-x-hidden [&::-webkit-scrollbar]:hidden [scrollbar-width:none] p-0 m-0 my-2"
                 ref={scrollRef}
