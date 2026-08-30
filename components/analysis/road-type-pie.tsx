@@ -109,8 +109,8 @@ export default function RoadTypePie({
         style={{
             width: "100%",
             maxWidth: "500px",
-            maxHeight: "80vh",
-            aspectRatio: 1,
+            maxHeight: "140vh",
+            aspectRatio: 2/3,
         }}
         responsive
         >

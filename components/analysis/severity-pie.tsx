@@ -78,7 +78,7 @@ export default function SeverityPie({
     <div className="w-full pt-8 pb-0 flex items-center justify-center">
         <PieChart
         style={{
-            width: "80%",
+            width: "100%",
             maxWidth: "500px",
             maxHeight: "80vh",
             aspectRatio: 1,
