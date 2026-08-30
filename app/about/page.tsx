@@ -29,7 +29,7 @@ export default async function AboutPage() {
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">How accurate is the data on this website?</h3>
 
-            <p className="font-body text-base my-4">It is as accurate as possible given the methodology, which combines automated scripts with human moderation and review. Breaking news reports sometimes contain errors, and these errors may be propagated in the data here. And since the news stories are only a snapshot, any corrections or changes (such as an injured pedestrian later dying) may not be reflected in this data.</p>
+            <p className="font-body text-base my-4">It is as accurate as possible given the methodology, which combines automated keyword search scripts with human moderation. Breaking news reports sometimes contain errors, and these errors may be propagated in the data here. And since the news stories are only a snapshot, any corrections or changes (such as an injured pedestrian later dying) may not be reflected in this data.</p>
 
              <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">What about cyclists, scooter riders, and others?</h3>
 
