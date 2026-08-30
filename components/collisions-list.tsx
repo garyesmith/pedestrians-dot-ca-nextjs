@@ -96,6 +96,7 @@ export default function CollisionsList({
                       </span>
                   }
                   {row.hit_and_run_reported && <span className="whitespace-nowrap inline-flex items-baseline bg-yellow-300 text-sm text-black mr-4 py-1 px-2 rounded">Hit &amp; Run</span>}
+                  <br className="block sm:hidden" />
                   <span className="whitespace-nowrap inline-flex items-center mr-5 mb-2">
                     <Link
                       href={row.url}
@@ -110,6 +111,7 @@ export default function CollisionsList({
                       className="w-[14px] h-auto ml-1 shrink-0"
                     />
                   </span>
+                  <br className="block sm:hidden" />
                   <span className="whitespace-nowrap inline-flex items-center mb-2">
                     <Link
                       href="#"
