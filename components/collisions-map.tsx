@@ -417,12 +417,10 @@ export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props
       injured_hide='hidden';
     }
 
-    let hitrun_hide='';
-    if (!properties.hit_and_run_reported) {
-      hitrun_hide='hidden';
-    }
-    
-   
+    let hitrun_hide='hidden';
+    if (properties.hit_and_run_reported) {
+      hitrun_hide='';
+    }   
 
     popup.innerHTML = `
       <div class="h-auto p-4 m-0 bg-white relative shadow-lg shadow-gray-500/50">
