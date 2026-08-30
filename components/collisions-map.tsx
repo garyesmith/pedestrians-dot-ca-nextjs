@@ -396,24 +396,33 @@ export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props
 
     const popup = document.createElement("div");
 
-    let killed_text='';
+    let  fatal_text='';
+    let fatal_hide='';
     if (properties.pedestrians_fatal==1) {
-      killed_text='1 fatality';
+       fatal_text='1 fatality';
     } else if (properties.pedestrians_fatal>1) {
-      killed_text=properties.pedestrians_fatal + " fatalities";
+       fatal_text=properties.pedestrians_fatal + " fatalities";
+    }
+    if (properties.pedestrians_fatal==0) {
+      fatal_hide='hidden';
     }
     let injured_text='';
+    let injured_hide='';
     if (properties.pedestrians_injured==1) {
       injured_text='1 injury';
     } else if (properties.pedestrians_injured>1) {
       injured_text=properties.pedestrians_injured + " injuries";
     }
-    if (killed_text.length && injured_text.length) {
-      killed_text+=' and ';
+    if (properties.pedestrians_injured==0) {
+      injured_hide='hidden';
     }
-    if (!killed_text.length && !injured_text.length) {
-      killed_text+='&nbsp;';
+
+    let hitrun_hide='';
+    if (!properties.hit_and_run_reported) {
+      const hitrun_hide='hidden';
     }
+    
+   
 
     popup.innerHTML = `
       <div class="h-auto p-4 m-0 bg-white relative shadow-lg shadow-gray-500/50">
@@ -428,10 +437,10 @@ export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props
           })} at ${properties.location.replace(", ON, Canada", "")}.
         </p>
         <p class="text-sm md:text-base my-4">
-          <span class="text-red-600 font-body font-body">${killed_text}</span><span class="text-orange-600 font-body">${injured_text}</span>
-        </p>
-        <p class="absolute right-0 bottom-[30px] text-sm md:text-base font-body">
-          <span class="whitespace-nowrap mr-5 font-body">
+          <span class="font-body inline-block text-sm ml-1 mr-2 mb-2 text-white bg-red-500 py-1 px-2 rounded ${fatal_hide}">${fatal_text}</span>
+          <span class="font-body inline-block text-sm ml-1 mr-2 mb-2 text-white bg-orange-500 py-1 px-2 rounded ${injured_hide}">${injured_text}</span>
+          <span class="font-body inline-block text-sm ml-1 mr-2 mb-2 text-black bg-yellow-300 py-1 px-2 rounded ${hitrun_hide}">Hit &amp; Run</span>
+          <span class="whitespace-nowrap inline-block mr-5 font-body">
             <a href=${properties.url} 
               target="_blank" 
               class="hover:!underline text-sky-700">

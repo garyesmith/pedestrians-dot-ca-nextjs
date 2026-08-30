@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { CollisionRecord } from "@/lib/types/collisions";
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
 import { FormattedDate } from "@/components/formatted-date";
-import FatalityInjuryCounts from "@/components/fatality-injury-counts";
 import Link from "next/link";
 import type { SourceRecord } from "@/lib/types/sources";
 
@@ -82,32 +81,56 @@ export default function CollisionsList({
                   <span className="inline-flex items-center md:mr-2">
                     <FormattedDate collisionDate={row.collision_date} collisionTime={row.collision_timeofday} />&nbsp;at {row.location.replace(', ON, Canada','')}.</span>
                 </p>
-                <div className="flex items-baseline">
-                  <p className="font-body flex-row md:flex-col text-base items-center mt-2">
-                    <span className="mr-4 font-body font-light">Reported by {getDomainFromUrl(row.url, sources)}.</span>
-                    <span className="block sm:hidden clear-both sm:clear-none h-3 sm:h-0 pl-0 ml-0">&nbsp;</span>
-                    <FatalityInjuryCounts row={row} />
-                    <span className="whitespace-nowrap flex-row md:flex-col mr-5">
-                      <Link href={row.url} 
-                        target="_blank" 
-                        className="hover:!underline text-sky-700 items-center">
-                          Read
-                      </Link>&nbsp;<img src="./icon-new-tab.png" alt="Opens in new tab" className="w-[14px] h-auto inline" />
-                    </span>
-                    <span className="whitespace-nowrap">
-                      <Link href="#" 
-                        className="hover:!underline text-sky-700"
-                        onClick={() => {
-                          window.scrollTo({
-                            top: 0,
-                            behavior: "smooth",
-                          });
-                          onSelectMarker(row.id);
-                        }}
-                      >Map</Link>&nbsp;<img src="./icon-geolocate.png" alt="View on map" className="w-[14px] h-auto inline" />
-                    </span>
-                  </p>
-                </div>
+                <p className="text-base mt-2">
+                  {!!row.pedestrians_fatal &&
+                      <span className="text-sm whitespace-nowrap inline-flex items-baseline mr-3 -ml-1 mb-2">
+                          {row.pedestrians_fatal==1 && <span className="ml-1 mr-2 text-white bg-red-500 py-1 px-2 rounded">1 Fatality</span>}
+                          {row.pedestrians_fatal>1 && <span className="ml-1 mr-2 text-white bg-red-500 py-1 px-2 rounded">{row.pedestrians_fatal} Fatalities</span>}
+                      </span>
+                  }
+                  {!!row.pedestrians_fatal && !!row.pedestrians_injured && <span> and </span>}
+                  {!!row.pedestrians_injured && 
+                      <span className="text-sm whitespace-nowrap inline-flex items-baseline mr-3 -ml-1 mb-2">
+                          {row.pedestrians_injured==1 && <span className="ml-1 mr-2 text-white bg-orange-500 py-1 px-2 rounded">1 Injury</span>}
+                          {row.pedestrians_injured>1 && <span className="ml-1 mr-2 text-white bg-orange-500 py-1 px-2 rounded">{row.pedestrians_injured} Injuries</span>}
+                      </span>
+                  }
+                  {row.hit_and_run_reported && <span className="whitespace-nowrap inline-flex items-baseline bg-yellow-300 text-sm text-black mr-4 py-1 px-2 rounded">Hit &amp; Run</span>}
+                  <span className="whitespace-nowrap inline-flex items-center mr-5 mb-2">
+                    <Link
+                      href={row.url}
+                      target="_blank"
+                      className="hover:!underline text-sky-700"
+                    >
+                      Read on {getDomainFromUrl(row.url, sources)}
+                    </Link>
+                    <img
+                      src="./icon-new-tab.png"
+                      alt="Opens in new tab"
+                      className="w-[14px] h-auto ml-1 shrink-0"
+                    />
+                  </span>
+                  <span className="whitespace-nowrap inline-flex items-center mb-2">
+                    <Link
+                      href="#"
+                      className="hover:!underline text-sky-700"
+                      onClick={() => {
+                        window.scrollTo({
+                          top: 0,
+                          behavior: "smooth",
+                        });
+                        onSelectMarker(row.id);
+                      }}
+                    >
+                      Show on Map
+                    </Link>
+                    <img
+                      src="./icon-geolocate.png"
+                      alt="View on map"
+                      className="w-[14px] h-auto ml-1 shrink-0"
+                    />
+                  </span>
+                </p>
               </div>
             </div>
           ))}
