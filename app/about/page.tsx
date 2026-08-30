@@ -91,7 +91,7 @@ export default async function AboutPage() {
             
             <p className="font-body text-base my-4">Cars are also much more expensive than they were a few decades ago, with the average cost of car ownership in Canada now exceeding $1,300 per month ($15,600 per year) when leasing, insurance, gasoline, maintenance, and parking are considered. Some people prefer to put that money towards other things, such as rent, mortgage, or food.</p>
 
-            <p className="font-body text-base my-4">Besides, most Canadians already agree there is too much traffic congestion. Every person walking (or riding a bike, or taking public transit) is one less person taking up space in a lane with a large personal vehicle. Everyone, including a car owners, benefit when people don't feel compelled to make every trip inside a motorized vehicle.</p>
+            <p className="font-body text-base my-4">Besides, most Canadians already agree there is too much traffic congestion. Every person walking (or riding a bike, or taking public transit) is one less person taking up space in a lane with a large personal vehicle. Everyone, including car owners, benefits when people don't feel compelled to make every trip inside a motorized vehicle.</p>
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">How can this website help?</h3>
 
