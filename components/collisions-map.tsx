@@ -300,6 +300,7 @@ export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props
         collision_timeofday: row.collision_timeofday,
         pedestrians_injured: row.pedestrians_injured,
         pedestrians_fatal: row.pedestrians_fatal,
+        hit_and_run_reported: row.hit_and_run_reported,
       },
     };
 
