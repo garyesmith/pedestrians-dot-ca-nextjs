@@ -419,7 +419,7 @@ export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props
 
     let hitrun_hide='';
     if (!properties.hit_and_run_reported) {
-      const hitrun_hide='hidden';
+      hitrun_hide='hidden';
     }
     
    

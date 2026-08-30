@@ -57,7 +57,7 @@ export default async function AnalysisPage() {
                 <div className="w-full h-auto my-0 p-5 border border-gray-400 rounded-lg">
                     <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 1. Ontario Pedestrian Collisions by Outcome</h3>
                     <SeverityPie data={collisions} isAnimationActive={true} />
-                    <p className="text-pretty w-full text-sm text-gray-500 mt-3">When a single incident involves collision with multiple pedestrians, all outcomes are aggregated here.</p>
+                    <p className="text-pretty w-full text-sm text-gray-500 mt-3">When a single collision involves multiple pedestrians, all outcomes are included here.</p>
                 </div>
                 <div className="w-full h-auto my-0 p-5 border border-gray-400 rounded-lg">
                     <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 2. Ontario Pedestrian Collisions by Pedestrian Gender</h3>
