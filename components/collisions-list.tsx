@@ -83,21 +83,21 @@ export default function CollisionsList({
                 </p>
                 <p className="text-base mt-2">
                   {!!row.pedestrians_fatal &&
-                      <span className="text-sm whitespace-nowrap inline-flex items-baseline mr-3 -ml-1 mb-2">
+                      <span className="text-sm whitespace-nowrap inline-flex items-baseline mr-3 -ml-1 mb-3">
                           {row.pedestrians_fatal==1 && <span className="ml-1 mr-2 text-white bg-red-500 py-1 px-2 rounded">1 Fatality</span>}
                           {row.pedestrians_fatal>1 && <span className="ml-1 mr-2 text-white bg-red-500 py-1 px-2 rounded">{row.pedestrians_fatal} Fatalities</span>}
                       </span>
                   }
                   {!!row.pedestrians_fatal && !!row.pedestrians_injured && <span> and </span>}
                   {!!row.pedestrians_injured && 
-                      <span className="text-sm whitespace-nowrap inline-flex items-baseline mr-3 -ml-1 mb-2">
+                      <span className="text-sm whitespace-nowrap inline-flex items-baseline mr-3 -ml-1 mb-3">
                           {row.pedestrians_injured==1 && <span className="ml-1 mr-2 text-white bg-orange-500 py-1 px-2 rounded">1 Injury</span>}
                           {row.pedestrians_injured>1 && <span className="ml-1 mr-2 text-white bg-orange-500 py-1 px-2 rounded">{row.pedestrians_injured} Injuries</span>}
                       </span>
                   }
                   {row.hit_and_run_reported && <span className="whitespace-nowrap inline-flex items-baseline bg-yellow-300 text-sm text-black mr-4 py-1 px-2 rounded">Hit &amp; Run</span>}
                   <br className="block sm:hidden" />
-                  <span className="whitespace-nowrap inline-flex items-center mr-5 mb-2">
+                  <span className="whitespace-nowrap inline-flex items-center mr-5 mb-3">
                     <Link
                       href={row.url}
                       target="_blank"
@@ -112,7 +112,7 @@ export default function CollisionsList({
                     />
                   </span>
                   <br className="block sm:hidden" />
-                  <span className="whitespace-nowrap inline-flex items-center mb-2">
+                  <span className="whitespace-nowrap inline-flex items-center mb-3">
                     <Link
                       href="#"
                       className="hover:!underline text-sky-700"
