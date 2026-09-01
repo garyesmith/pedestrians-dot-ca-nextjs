@@ -57,7 +57,11 @@ export default function NewsList({
             key={article.id} 
             className="flex flex-col border border-gray-200 hover:bg-gray-50 rounded-xl p-0 bg-white"
           >
-            <Link href={article.url} target="_blank">
+            <Link 
+              href={article.url} 
+              target="_blank"
+              className="flex flex-col h-full"
+            >
               <div className="w-full mb-4">
                   <Image 
                     src={article.image_url || "/placeholder-news.png"}

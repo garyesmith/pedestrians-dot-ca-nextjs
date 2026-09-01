@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { CollisionRecord } from "@/lib/types/collisions";
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
 import { FormattedDate } from "@/components/formatted-date";
@@ -25,6 +25,8 @@ export default function CollisionsList({
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+
+  const listRef = useRef<HTMLDivElement>(null);
 
   const selectedCollisionId =
     searchParams.get("selectedCollisionId") ?? undefined;
@@ -113,7 +115,10 @@ export default function CollisionsList({
               {rows.length<1 && <span>No pedestrian collisions reported.</span>}
             </h2>
       </div>
-      <div className="w-full mt-0 overflow-hidden">
+      <div 
+        ref={listRef}
+        className="w-full mt-0"
+      >
         {currentRows.map((row) => (
         <div
           key={row.id}
@@ -121,14 +126,17 @@ export default function CollisionsList({
             w-full 
             h-auto
             px-0
-            py-5
+            py-2
+            mt-5
+            -mb-1
             flex
             flex-row
             gap-5
             md:gap-3
+            rounded-lg
              ${
               row.id === selectedCollisionId
-                ? "bg-yellow-50 pl-4 -ml-2"
+                ? "bg-[#fefcd5] pl-2 -ml-2 mt-2 pt-2"
                 : ""
             }
           `}
@@ -222,6 +230,12 @@ export default function CollisionsList({
                       `${pathname}?${params.toString()}`,
                       { scroll: false }
                     );
+
+                    listRef.current?.scrollIntoView({
+                      behavior: "smooth",
+                      block: "start",
+                    });
+                    
                   }}
                   aria-current={currentPage === page ? "page" : undefined}
                   className={`px-2.5 py-1.5 sm:px-3 sm:py-2 rounded text-sm sm:text-base ${
