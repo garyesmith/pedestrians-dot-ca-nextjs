@@ -186,7 +186,7 @@ export default function CollisionsList({
                   className="hover:!underline text-sky-700"
                   onClick={() => selectCollision(row.id)}
                 >
-                  Show on Map
+                  Find on Map
                 </button>
                 <img
                   src="./icon-geolocate.png"
