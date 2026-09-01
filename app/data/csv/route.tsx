@@ -2,24 +2,27 @@
 import getCollisions from "@/lib/data/collisions";
 import { NextResponse } from "next/server";
 import { CollisionRecord } from "@/lib/types/collisions";
+import { getAllPedestrians } from "@/lib/data/pedestrians";
+import type { PedestrianRecord } from "@/lib/types/pedestrians";
+import JSZip from 'jszip';
+import { readFile } from "fs/promises";
+import path from "path";
 
 // exports all approved collisions data as CSV file, with headers that trigger download
 export async function GET() {
 
     const collisions:CollisionRecord[]= await getCollisions();
 
-    let header=collisions[0];
-
-    const headers: (keyof CollisionRecord)[] = [
+    let collisionHeaders: (keyof CollisionRecord)[] = [
         "id", "collision_date", "collision_timeofday", "title", "url", 
         "latitude", "longitude", "location", "city", "pedestrians_injured", 
         "pedestrians_fatal", "hit_and_run_reported", "under_influence_reported"
     ];
 
-    let csvData = headers.join(",");
+    let collisionCsvData = collisionHeaders.join(",");
 
     collisions.forEach((row) => {
-        const rowValues = headers.map(key => {
+        const rowValues = collisionHeaders.map(key => {
             let value = row[key];
 
             // cast boolean to 'yes' and 'no' here so it displays more nicely in ArcGIS Pro or simialr tools
@@ -39,28 +42,75 @@ export async function GET() {
             return `"${stringValue}"`;
         });
 
-        csvData += "\n" + rowValues.join(",");
+        collisionCsvData += "\n" + rowValues.join(",");
     });
 
+    // build out associated pedestrian records as a CSV
+    const pedestrians:PedestrianRecord[]= await getAllPedestrians();
+   
+    let pedestrianHeaders: (keyof PedestrianRecord)[] = [
+        "id", "collision_id", "outcome", "age", "gender"
+    ];
+
+    let pedestrianCsvData = pedestrianHeaders.join(",");
+
+    pedestrians.forEach((row) => {
+
+        const rowValues = pedestrianHeaders.map(key => {
+            let value = row[key];
+
+            // convert value to string and handle nulls
+            let stringValue = value === null || value === undefined ? "" : String(value);
+
+            // escape existing double quotes inside text fields to prevent CSV corruption
+            stringValue = stringValue.replace(/"/g, '""');
+
+            // wrap every field safely in quotes
+            return `"${stringValue}"`;
+        });
+
+        pedestrianCsvData += "\n" + rowValues.join(",");
+    });
+
+    // create a new zip container
+    const zip = new JSZip();
+
+    // add the collisions CSV data to a file in the zip
+    zip.file("collisions.csv", collisionCsvData);
+
+    // add the pedestrians CSV data to a file in the zip
+    zip.file("collisions_pedestrians.csv", pedestrianCsvData);
+
+    // read in the readme.txt template file, swap in today's data,
+    // and then add it to the zip
+    const filePath = path.join(process.cwd(), "app", "data", "readme_template.txt");
+    let readmeTxt = await readFile(filePath, "utf8");
+    const today=new Date().toISOString().split('T')[0];
+    readmeTxt = readmeTxt.replaceAll('[DATE]', today);
+    zip.file("README.txt", readmeTxt);
+
+    const finalZipArrayBuffer = await zip.generateAsync({ type: "arraybuffer" });
+
+    const zipBuffer = Buffer.from(finalZipArrayBuffer);
+        
     const timestamp = new Date()
-    .toISOString()
-    .slice(0, 19)
-    .replaceAll("-", "")
-    .replaceAll(":", "")
-    .replace("T", "");
-    
-     if (csvData !== undefined) {
-        return new NextResponse(csvData, {
-            status: 200,
+        .toISOString()
+        .slice(0, 19)
+        .replaceAll("-", "")
+        .replaceAll(":", "")
+        .replace("T", "");
+
+    if (zipBuffer) {
+        return new Response(zipBuffer, {
             headers: {
-                "Content-Type": "text/csv",
-                "Content-Disposition": `attachment; filename="on-ped-collisions-${timestamp}.csv"`,
+                "Content-Type": "application/zip",
+                "Content-Disposition": `attachment; filename="collisions-csv-${timestamp}.zip"`,
             },
         });
+    } else {
+        return NextResponse.json(
+            { status: "error" },
+            { status: 500 }
+        );
     }
-    
-    return NextResponse.json(
-        { status: "error" },
-        { status: 500 }
-    );
 }
