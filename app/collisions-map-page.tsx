@@ -36,16 +36,21 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
     // get filter params
     const resolvedSearchParams = await searchParams;
     const cityRaw = resolvedSearchParams.city;
-    var city: string = Array.isArray(cityRaw) 
-    ? cityRaw[0] 
-    : cityRaw || 'all'; 
+    const city: string = Array.isArray(cityRaw)
+    ? cityRaw[0]
+    : cityRaw || "all";
+
+    const selectedCollisionIdRaw = resolvedSearchParams.selectedCollisionId;
+    const selectedCollisionId: string | undefined = Array.isArray(selectedCollisionIdRaw)
+    ? selectedCollisionIdRaw[0]
+    : selectedCollisionIdRaw;
 
     // filter by city and date range picker values
     var earliestDate = resolvedSearchParams.earliest;
     var latestDate = resolvedSearchParams.latest;
 
     if (typeof earliestDate == "undefined" || !earliestDate.length) {
-        earliestDate='2026-05-10';
+        earliestDate='2026-05-01';
     }
     if (typeof latestDate == "undefined" || !latestDate.length) {
         latestDate=new Date().toLocaleDateString('en-CA');
@@ -105,7 +110,7 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
         <div className="relative">
             <h1 className="font-heading font-semibold text-xl md:text-2xl mt-2 mb-4">Pedestrian Collision Map</h1>
             <DownloadDataSelect />
-            <CollisionsMapWrapper rows={locations} cities={cities} sources={sources} />
+            <CollisionsMapWrapper rows={locations} cities={cities} sources={sources} selectedCollisionId={selectedCollisionId} />
         </div>
     );
 }

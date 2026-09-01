@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { renderToString } from 'react-dom/server';
 import {
   Map,
   NavigationControl,
@@ -16,18 +15,18 @@ import type {
   FeatureCollection,
   Point,
 } from "geojson";
-import { FormattedDate } from "@/components/formatted-date";
 import convertCollisionsToGeoJSON from "@/lib/convert-collisions-to-geojson"
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
 import type { SourceRecord } from "@/lib/types/sources";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 type Props = {
   rows: CollisionRecord[];
-  selectedMarkerId: string | null;
+  selectedCollisionId: string | undefined;
   sources: SourceRecord[]
 };
 
-export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props) {
+export default function CollisionsMap({ rows, selectedCollisionId, sources }: Props) {
 
   const initialCenter: [number, number] = [-79.347, 43.651];
   const initialZoom = 12;
@@ -48,6 +47,11 @@ export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props
   // This prevents React effects from trying to update MapLibre before it is ready.
   const [mapReady, setMapReady] = useState(false);
 
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const pageParam = searchParams.get("page");
 
   // Create the MapLibre map instance.
   // This only runs once because the map should be a long-lived object,
@@ -234,17 +238,18 @@ export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props
 
       });
 
-      //
-      // Clicking an individual collision point shows details.
-      //
+      // clicking an individual collision point shows details.
       map.on("click", "unclustered-point", (e) => {
-
         const feature = e.features?.[0];
 
         if (!feature) return;
 
-        openCollisionPopup(feature as Feature<Point>);
+        const collisionFeature = feature as Feature<Point>;
+        const collisionId = collisionFeature.properties?.id;
 
+        if (collisionId) {
+          selectCollision(collisionId);
+        }
       });
 
       // signals MapLibre is fully renders, triggers useEffects below watching mapReady
@@ -262,23 +267,36 @@ export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props
 
   }, []);
 
-  // watch for rows prop changing (when filtering is applied) and when it does, close any open popups
+  // close any open collision popup when the page url param changes
   useEffect(() => {
-    closeCollisionPopup();
-  }, [rows]);
+    popupRef.current?.remove();
+    popupRef.current = null;
+    selectedFeatureRef.current = null;
+  }, [pageParam]);
 
-  // watch for selectedMarkerId changing from parent (initiated by CollisionsList component)
+  // change URL collision ID when collision popup is opened
+  function selectCollision(id: string) {
+    const params = new URLSearchParams(window.location.search);
+
+    params.set("selectedCollisionId", id);
+
+    router.replace(`${pathname}?${params.toString()}`, {
+      scroll: false,
+    });
+  }
+
+  // watch for selectedCollisionId changing from parent (initiated by CollisionsList component)
   useEffect(() => {
-    if (!selectedMarkerId || !mapReady) return;
+    if (!selectedCollisionId || !mapReady) return;
 
     const map = mapRef.current;
 
     const row = rows.find(
-      (r) => r.id === selectedMarkerId
+      (r) => r.id === selectedCollisionId
     );
 
     if (!row) {
-      console.log("Could not find row for id", selectedMarkerId);
+      console.log("Could not find row for id", selectedCollisionId);
       return;
     }
 
@@ -307,9 +325,17 @@ export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props
     const point = feature.geometry as Point;
     
     openCollisionPopup(feature);
-    zoomToMapPoint(map, point, 8);
+    //zoomToMapPoint(map, point, 8);
+    if (map !== null) {
+      map.flyTo({
+        center: point.coordinates as [number, number],
+        zoom: 15,
+        duration: 1500,
+        essential: true,
+      });
+    }
 
-  }, [selectedMarkerId, mapReady, rows]);
+  }, [selectedCollisionId, mapReady, rows]);
 
   // Update GeoJSON whenever the parent changes rows.
   // This does NOT recreate the source or layers.
@@ -333,15 +359,17 @@ export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props
     // Updating the source automatically recalculates clustering.
     source.setData(data);
 
-    fitMapToCurrentPoints(rows, map);
+    if (!selectedCollisionId) {
+      fitMapToCurrentPoints(rows, map);
+    }
 
-  }, [rows, mapReady]);
+  }, [rows, mapReady, selectedCollisionId]);
 
   function fitMapToCurrentPoints(rows:CollisionRecord[], map: Map | null) {
 
-     if (rows.length === 0 || map === null) return;
+    if (rows.length === 0 || map === null) return;
 
-    closeCollisionPopup();
+    //closeCollisionPopup();
 
     // Recalculate the visible map area so all current rows are visible.
     const bounds = rows.reduce(
@@ -458,12 +486,12 @@ export default function CollisionsMap({ rows, selectedMarkerId, sources }: Props
       .setDOMContent(popup)
       .addTo(map);
     
-    map.easeTo({
+    /* map.easeTo({
       center: coordinates,
       offset: [0, -120],
       duration: 1000,
       essential: true,
-    });
+    });*/
 
   }
 

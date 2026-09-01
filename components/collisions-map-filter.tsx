@@ -31,6 +31,9 @@ export default function CollisionsMapFilter({
 
     // auto-submit form when selected city changes
     function handleCityChange() {
+        const params = new URLSearchParams(searchParams.toString());
+        params.set("page", "1");
+        params.delete("selectedCollisionId");
         formRef.current?.requestSubmit()
     }
     

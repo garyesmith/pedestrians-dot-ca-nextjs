@@ -9,6 +9,7 @@ export type NewsRecord = {
 
 export type NewsListProps = {
   news: NewsRecord[];
-  hasMore: boolean;
+  page: number;
+  totalPages: number;
   now: string;
 };
