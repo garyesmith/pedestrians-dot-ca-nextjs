@@ -48,7 +48,7 @@ export default function NewsList({
   return (
     <>
       <div 
-        className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 w-full visible ${
+        className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 select-all w-full visible ${
           isPending ? "invisible" : ""
         }`}
       >
@@ -60,6 +60,7 @@ export default function NewsList({
             <Link 
               href={article.url} 
               target="_blank"
+              draggable={false}
               className="flex flex-col h-full"
             >
               <div className="w-full mb-4">
