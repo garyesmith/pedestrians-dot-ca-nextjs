@@ -12,7 +12,7 @@ export default function DownloadDataSelect() {
             className="font-body hidden sm:block sm:absolute top-1 right-0 text-sm text-sky-700 bg-gray-100 rounded px-5 py-1"
             onChange={(e) => {
                 if (e.target.value.length) {
-                    window.location.href = "/data/"+e.target.value;
+                    window.location.href = "/downloads/"+e.target.value;
                 }
             }}
     >

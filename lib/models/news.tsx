@@ -9,9 +9,6 @@ export default async function getNews(page = 1) {
     const from = (page - 1) * ITEMS_PER_PAGE;
     const to = from + ITEMS_PER_PAGE - 1;
 
-    console.log("getNews page:", page);
-    console.log("getNews range:", from, to);
-
     const {
         data,
         error: newsError,

@@ -2,7 +2,7 @@ import { createClient } from '@/lib/supabase/server';
 import Link from 'next/link';
 import { format, formatDistanceToNow } from 'date-fns';
 import { ModerateForm } from '@/components/moderate-form';
-import { getCollisionPedestrians } from '@/lib/data/pedestrians';
+import { getCollisionPedestrians } from '@/lib/models/pedestrians';
 import AddArticleForm from '@/components/add-article-form';
 import { type PedestrianRecord } from "@/lib/types/pedestrians";
 

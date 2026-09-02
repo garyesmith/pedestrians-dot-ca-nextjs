@@ -3,8 +3,8 @@
 import { createClient } from "@/lib/supabase/server";
 import type { CollisionRecord } from "@/lib/types/collisions";
 import type { PedestrianRecord } from "@/lib/types/pedestrians";
-import { hideCollision, updateCollision } from "@/lib/data/collisions";
-import { recreateCollisionPedestrians } from "@/lib/data/pedestrians";
+import { hideCollision, updateCollision } from "@/lib/models/collisions";
+import { recreateCollisionPedestrians } from "@/lib/models/pedestrians";
 import { revalidatePath } from "next/cache"; 
 
 export type FormState = {

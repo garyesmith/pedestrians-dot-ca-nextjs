@@ -95,6 +95,7 @@ export default function VehiclePie({
         { name: "Bus/Streetcar", value: totals.bus+totals.streetcar, fill: colors[6] },
         { name: "Train", value: totals.train, fill: colors[7] },
         { name: "Motorcycle/E-Bike", value: totals.motorcycle+totals.ebike, fill: colors[8] },
+        { name: "Bicycle/Other", value: totals.other, fill: colors[9] },
     ];
 
     return (

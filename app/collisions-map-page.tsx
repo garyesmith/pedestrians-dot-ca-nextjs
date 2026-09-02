@@ -3,7 +3,7 @@ import { createClient } from "@/lib/supabase/server";
 import { MapSearchProps} from "@/lib/types/map-search-props";
 import DownloadDataSelect from "@/components/download-data-select";
 import type { SourceRecord } from "@/lib/types/sources";
-import getSources from "@/lib/data/sources"
+import getSources from "@/lib/models/sources"
 
 export const metadata = {
   title: "Pedestrians.ca | Ontario Pedestrian Collision Map",

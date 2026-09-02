@@ -2,9 +2,9 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { revalidatePath } from "next/cache"; 
-import { addCollision } from "@/lib/data/collisions"
+import { addCollision } from "@/lib/models/collisions"
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
-import getSources from "@/lib/data/sources";
+import getSources from "@/lib/models/sources";
 
 export type FormState = {
     success: boolean;

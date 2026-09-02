@@ -17,7 +17,7 @@ export default async function AboutPage() {
 
             <p className="font-body text-base my-4">If you have feedback about this site, or would like to help me expand its scope to cover additional regions of Canada, please email me at <a className="text-sky-700 hover:!underline" href="mailto:garyesmith@gmail.com">garyesmith@gmail.com</a>.</p>
             
-            <p className="font-body text-base my-4">The current collision data can be downloaded in <a className="text-sky-700 hover:!underline" href="/data/geojson">GeoJSON</a>, <a className="text-sky-700 hover:!underline whitespace-nowrap" href="/data/shapefile">ESRI Shapefile</a>, and <a className="text-sky-700 hover:!underline" href="/data/csv">CSV</a> formats. You are welcome to use this data in your own projects. Please let me know if you found it useful, or if you have any suggestions to improve it.</p>
+            <p className="font-body text-base my-4">The current collision data can be downloaded in <a className="text-sky-700 hover:!underline" href="/downloads/geojson">GeoJSON</a>, <a className="text-sky-700 hover:!underline whitespace-nowrap" href="/downloads/shapefile">ESRI Shapefile</a>, and <a className="text-sky-700 hover:!underline" href="/downloads/csv">CSV</a> formats. You are welcome to use this data in your own projects. Please let me know if you found it useful, or if you have any suggestions to improve it.</p>
 
             <p className="font-body text-base my-4">All posts here are automatically published to Bluesky at <a href="https://bsky.app/profile/pedestrians.ca" className="text-sky-700 hover:!underline" target="_blank" rel="nofollow">@pedestrians.ca</a>.</p>
 

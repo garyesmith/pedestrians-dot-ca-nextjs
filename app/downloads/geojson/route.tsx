@@ -1,7 +1,7 @@
 
 import convertCollisionsToGeoJSON from "@/lib/convert-collisions-to-geojson";
-import getCollisions from "@/lib/data/collisions";
-import { getAllPedestrians } from "@/lib/data/pedestrians";
+import getCollisions from "@/lib/models/collisions";
+import { getAllPedestrians } from "@/lib/models/pedestrians";
 import type { PedestrianRecord } from "@/lib/types/pedestrians";
 import { NextResponse } from "next/server";
 import JSZip from 'jszip';
@@ -65,7 +65,7 @@ export async function GET() {
 
     // read in the readme.txt template file, swap in today's data,
     // and then add it to the zip
-    const filePath = path.join(process.cwd(), "app", "data", "readme_template.txt");
+    const filePath = path.join(process.cwd(), "static", "readme_template.txt");
     let readmeTxt = await readFile(filePath, "utf8");
     const today=new Date().toISOString().split('T')[0];
     readmeTxt = readmeTxt.replaceAll('[DATE]', today);

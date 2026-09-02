@@ -1,6 +1,6 @@
 import NewsList from "@/components/news-list";
-import getNews from "@/lib/data/news"
-import getSources from "@/lib/data/sources"
+import getNews from "@/lib/models/news"
+import getSources from "@/lib/models/sources"
 import type { SourceRecord } from "@/lib/types/sources";
 
 export default async function NewsPage() {
