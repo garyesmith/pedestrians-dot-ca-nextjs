@@ -33,7 +33,7 @@ export async function GET(request: Request) {
       if (response.status === 200) {
         const data = await response.json();
         const cleanName = data.CDNAME.replace(/'/g, "''");
-        sql += `\nUPDATE dev.collisions SET census_CDUID='${data.CDUID}', census_CDNAME='${cleanName}', census_CDTYPE='${data.CDTYPE}' WHERE id='${collision.id}';`;
+        sql += `\nUPDATE public.collisions SET census_CDUID='${data.CDUID}', census_CDNAME='${cleanName}', census_CDTYPE='${data.CDTYPE}' WHERE id='${collision.id}';`;
       }
     } catch (error) {
       console.error(`Error processing collision ID ${collision.id}:`, error);
