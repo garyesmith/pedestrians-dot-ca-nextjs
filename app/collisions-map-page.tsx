@@ -78,6 +78,7 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
             vehicle_type,
             road_type,
             city,
+            census_CDUID,
             updated_at
         `)
         .eq("status", "approved")
