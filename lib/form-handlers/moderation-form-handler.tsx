@@ -57,11 +57,15 @@ export async function submitModerateForm(prevState: FormState, formData: FormDat
     vehicle_type: formData.get('vehicle-type') as string,
     road_type: formData.get('road-type') as string,
     city: formData.get('city') as string,
+    census_CDUID: formData.get('census_CDUID') as string,
     hit_and_run_reported: formData.has('hit-and-run') as boolean,
     under_influence_reported: formData.has('under-influence') as boolean,
     pedestrians_injured: 0,
     pedestrians_fatal: 0,
   }
+
+  console.log("UPDATE RECORD:");
+  console.log(updateRecord);
 
   // obtain pedestrians data as a raw string of (hopefully) JSON
   const pedestriansRaw = formData.get("pedestrians");

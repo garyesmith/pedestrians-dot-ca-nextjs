@@ -8,7 +8,7 @@ export default async function getCollisions(): Promise<CollisionRecord[]> {
 
     const { data, error: collisionsError } = await supabase
         .from("collisions")
-        .select("id, collision_date, collision_timeofday, title, url, latitude, longitude, location, city, pedestrians_injured, pedestrians_fatal, vehicle_type, road_type, hit_and_run_reported, under_influence_reported")
+        .select("id, collision_date, collision_timeofday, title, url, latitude, longitude, location, city, census_CDUID, pedestrians_injured, pedestrians_fatal, vehicle_type, road_type, hit_and_run_reported, under_influence_reported")
         .eq("status", "approved")
         .eq("category", "collision")
         .order('collision_date', { ascending: false })
@@ -85,6 +85,7 @@ export async function updateCollision(updateRecord:any): Promise<boolean> {
       hit_and_run_reported: updateRecord.hit_and_run_reported,
       under_influence_reported: updateRecord.under_influence_reported,
       city: updateRecord.city,
+      census_CDUID: updateRecord.census_CDUID,
       vehicle_type: updateRecord.vehicle_type,
       road_type: updateRecord.road_type,
       updated_at: new Date().toISOString()

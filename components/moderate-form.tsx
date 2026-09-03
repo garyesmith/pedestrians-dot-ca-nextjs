@@ -6,6 +6,7 @@ import { submitModerateForm, FormState } from "@/lib/form-handlers/moderation-fo
 import { getArticleThumb } from '@/lib/get-article-thumb';
 import { CollisionRecord } from "@/lib/types/collisions";
 import { geocodeAddress } from '@/lib/geocode-address';
+import { getCensusCDUID } from '@/lib/models/census_districts';
 
 type PedestrianGender = "unknown" | "female" | "male";
 type PedestrianOutcome = "injured" | "fatal";
@@ -46,6 +47,7 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
   const [titleValue, setTitleValue] = useState(row.title ?? "Untitled");
   const [addressValue, setAddressValue] = useState(row.location ?? "");
   const [cityValue, setCityValue] = useState(row.city ?? "");
+  const [censusCduidValue, setCensusCduidValue] = useState(row.census_CDUID ?? "");
   const [categoryValue, setCategoryValue] = useState(row.category ?? "collision");
   const [imageUrlValue, setImageUrlValue] = useState(row.image_url ?? "");
   const [geoLat, setGeoLat] = useState(row.latitude?.toString() ?? "");
@@ -125,6 +127,10 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
           setGeoLat(geoData[0].location.lat.toString());
           setGeoLong(geoData[0].location.lng.toString());
           setGeoError("");
+          const cduid:String=await getCensusCDUID(geoData[0].location.lat.toString(), geoData[0].location.lng.toString());
+          if (typeof cduid == "string") {
+            setCensusCduidValue(cduid);
+          }
         } else {
           setGeoLat("");
           setGeoLong("");
@@ -230,7 +236,17 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
                 onChange={(e) => trimAndSetCityValue(e.target.value)} 
                 required
               />
-            </>}
+              <label htmlFor="city" className="font-bold ml-4">Census CDUID:</label>
+              <input 
+                type="text"
+                name="census_CDUID"
+                id="census_CDUID"
+                maxLength={4}
+                pattern="35\d{2}"
+                className="w-24 m-1 bg-gray-100 text-sm text-black select-none py-1 px-2 rounded"
+                defaultValue={censusCduidValue}
+              />
+              &nbsp;<a className="text-sky-600 hover:underline" href="https://public.opendatasoft.com/explore/assets/georef-canada-census-division/view/?orderBy=year+ASC&refine=prov_name_en%3AOntario&page=1" target="_blank">List ⇗</a>         </>}
           </p>
           }
           
