@@ -38,7 +38,7 @@ export function FormattedDate({ collisionDate, collisionTime }: FormattedDatePro
             const daysAgo=differenceInDays(rightNowZoned, dateStrZoned);
             const hoursAgo = Math.abs(differenceInHours(rightNowZoned, dateStrZoned));
             if (daysAgo<1 && hoursAgo>0 && hoursAgo < 24) {
-                return timeOfDayStr+" hours ago";
+                return hoursAgo+" hours ago";
             }
             if (daysAgo<3) {
                 return formatDistanceToNow(dateStrZoned, { addSuffix: true })+timeOfDayStr;
