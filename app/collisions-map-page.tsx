@@ -87,7 +87,6 @@ export default async function CollisionsMapPage({ searchParams }: MapSearchProps
         .not("longitude", "is", null)
         .order('collision_date', { ascending: false })
         .order('created_at', { ascending: false });
-    );
 
     if (city!="all") {
         query = query.eq("city", city);
