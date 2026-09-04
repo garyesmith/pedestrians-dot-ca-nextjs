@@ -41,7 +41,7 @@ export function FormattedDate({ collisionDate, collisionTime }: FormattedDatePro
                 return "A few hours ago";
             }
             if (daysAgo<3) {
-                return formatDistanceToNow(dateStrZoned, { addSuffix: true })+timeOfDayStr;
+                return daysAgo+" days ago "+timeOfDayStr;
             } else {
                 return format(dateStrZoned, 'MMM d, yyyy')+timeOfDayStr;
             }
