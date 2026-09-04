@@ -40,7 +40,9 @@ export function FormattedDate({ collisionDate, collisionTime }: FormattedDatePro
             if (daysAgo<1 && hoursAgo>0 && hoursAgo < 24) {
                 return "A few hours ago";
             }
-            if (daysAgo<3) {
+            if (daysAgo==1) {
+                return "1 day ago "+timeOfDayStr;
+            } else if (daysAgo<3) {
                 return daysAgo+" days ago "+timeOfDayStr;
             } else {
                 return format(dateStrZoned, 'MMM d, yyyy')+timeOfDayStr;
