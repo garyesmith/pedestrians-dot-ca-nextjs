@@ -34,12 +34,12 @@ const getPopupContent = (record: CollisionRecord, sources: SourceRecord[]) => {
         ${injured > 0 ? `<span class="bg-orange-500 text-white px-2 py-1 rounded text-sm font-normal tracking-tight">${injured} injur${injured > 1 ? 'ies' : 'y'}</span>` : ''}
         ${record.hit_and_run_reported ? `<span class="bg-yellow-300 text-black px-2 py-1 rounded text-sm font-normal tracking-tight">Hit & Run</span>` : ''}
       </div>
-      <a href="${record.url}" target="_blank" class="whitespace-nowrap inline-flex items-center pt-2 text-sky-700 hover:text-sky-900 hover:underline text-base transition-colors">
+      <a href="${record.url}" target="_blank" class="whitespace-nowrap inline-flex items-center pt-2 text-base text-sky-700 outline-none focus-visible:outline-2 focus-visible:outline-offset-2">
         Read on ${getDomainFromUrl(record.url, sources)} 
         <img
             src="./icon-new-tab.png"
             alt="Opens in new tab"
-            class="w-[15px] h-auto ml-1 shrink-0"
+            class="w-[15px] h-auto ml-1 shrink-0 outline-none"
         />
       </a>
     </div>
