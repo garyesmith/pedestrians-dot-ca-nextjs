@@ -21,21 +21,26 @@ const getPopupContent = (record: CollisionRecord, sources: SourceRecord[]) => {
   const injured = record.pedestrians_injured;
   
   return `
-    <div class="bg-white p-4 font-sans leading-snug">
-      <h3 class="m-0 mb-1 pr-8 text-sm font-bold text-slate-900 leading-tight">
+    <div class="bg-white p-4 font-sans leading-snug rounded-lg">
+      <h3 class="m-0 mb-2 pr-8 text-lg font-semibold text-slate-900 leading-tight">
         ${record.title}
       </h3>
-      <p class="text-[11px] m-0 mb-3 text-slate-500 font-medium">
+      <p class="text-base m-0 mb-3 text-slate-700 font-normal">
         ${new Date(record.collision_date.replace(/-/g, '/')).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' })} 
         at ${record.location.replace(", ON, Canada", "")}
       </p>
       <div class="flex flex-wrap gap-1.5 mb-4">
-        ${fatal > 0 ? `<span class="bg-red-600 text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tight">${fatal} fatalit${fatal > 1 ? 'ies' : 'y'}</span>` : ''}
-        ${injured > 0 ? `<span class="bg-orange-500 text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tight">${injured} injur${injured > 1 ? 'ies' : 'y'}</span>` : ''}
-        ${record.hit_and_run_reported ? `<span class="bg-yellow-300 text-yellow-900 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tight">Hit & Run</span>` : ''}
+        ${fatal > 0 ? `<span class="bg-red-600 text-white px-2 py-1 rounded text-sm font-normal tracking-tight">${fatal} fatalit${fatal > 1 ? 'ies' : 'y'}</span>` : ''}
+        ${injured > 0 ? `<span class="bg-orange-500 text-white px-2 py-1 rounded text-sm font-normal tracking-tight">${injured} injur${injured > 1 ? 'ies' : 'y'}</span>` : ''}
+        ${record.hit_and_run_reported ? `<span class="bg-yellow-300 text-black px-2 py-1 rounded text-sm font-normal tracking-tight">Hit & Run</span>` : ''}
       </div>
-      <a href="${record.url}" target="_blank" class="block pt-2 text-sky-700 hover:text-sky-900 hover:underline text-xs font-semibold transition-colors">
-        Read on ${getDomainFromUrl(record.url, sources)} ↗
+      <a href="${record.url}" target="_blank" class="whitespace-nowrap inline-flex items-center pt-2 text-sky-700 hover:text-sky-900 hover:underline text-base transition-colors">
+        Read on ${getDomainFromUrl(record.url, sources)} 
+        <img
+            src="./icon-new-tab.png"
+            alt="Opens in new tab"
+            class="w-[15px] h-auto ml-1 shrink-0"
+        />
       </a>
     </div>
   `;
