@@ -6,6 +6,8 @@ import booleanPointInPolygon from '@turf/boolean-point-in-polygon';
 import { point } from '@turf/helpers';
 import type { FeatureCollection, Polygon, MultiPolygon, Feature } from 'geojson';
 
+export const dynamic = 'force-dynamic';
+
 interface CsdProperties {
   CDUID: string;
   CDNAME: string;
