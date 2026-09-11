@@ -1,5 +1,6 @@
 
 import { createClient } from "@/lib/supabase/server";
+import { supabase as publicSupabase } from "@/lib/supabase/public";
 import { CollisionRecord } from "@/lib/types/collisions";
 
 // get all approved collisions, filtered by city and dates if provided
@@ -148,10 +149,10 @@ export async function updateCollision(updateRecord:any): Promise<boolean> {
 // retrieve array of all cities for currently approved collisions, with duplicates removed
 export async function getUniqueCollisionCities(): Promise<string[]> {
 
-    const supabase = await createClient();
-
+    'use cache';
+    
     // retrieve all cities from approved collisions
-    const { data, error: citiesError } = await supabase
+    const { data, error: citiesError } = await publicSupabase
     .from("collisions")
     .select('city')
     .eq("status", "approved")

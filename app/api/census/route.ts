@@ -5,8 +5,7 @@ import * as topojson from 'topojson-client';
 import booleanPointInPolygon from '@turf/boolean-point-in-polygon';
 import { point } from '@turf/helpers';
 import type { FeatureCollection, Polygon, MultiPolygon, Feature } from 'geojson';
-
-export const dynamic = 'force-dynamic';
+import { connection } from 'next/server';
 
 interface CsdProperties {
   CDUID: string;
@@ -40,6 +39,8 @@ try {
 }
 
 export async function GET(request: Request) {
+  await connection();
+
   try {
     const { searchParams } = new URL(request.url);
     const latStr = searchParams.get('lat');
