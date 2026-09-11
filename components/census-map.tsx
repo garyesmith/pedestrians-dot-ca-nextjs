@@ -19,15 +19,15 @@ interface ColorSpecResult {
   thresholds: number[];
 }
 
-function getQuintileColor(rate: number, thresholds: number[]): string {
-  // If a region has exactly 0 collisions, lock it to Tier 1 (Deep Blue)
-  if (rate === 0) return '#1a3672';
-  
-  // Distribute the remaining positive rates cleanly across tiers 2-5
-  if (rate <= thresholds[0]) return '#60a5fa'; // Tier 2: Light Blue
-  if (rate <= thresholds[1]) return '#e5e7eb'; // Tier 3: Grey
-  if (rate <= thresholds[2]) return '#f87171'; // Tier 4: Orange-Red
-  return '#dc2626';                            // Tier 5: Crimson Red
+let colors=['#1a3672', '#60a5fa', '#e5e7eb', '#f87171', '#dc2626'];
+
+// determine color classification for given census district collision rate per 100k
+function getQuintileColor(rate: number, thresholds: number[]): number {
+  if (rate === 0) return 0; // all 0 collision district get lowest classification
+  if (rate <= thresholds[0]) return 1; 
+  if (rate <= thresholds[1]) return 2;
+  if (rate <= thresholds[2]) return 3;
+  return 4; 
 }
 
 function buildGlColorSpecification(metrics: Record<string, DistrictMetrics>): ColorSpecResult {
@@ -55,7 +55,7 @@ function buildGlColorSpecification(metrics: Record<string, DistrictMetrics>): Co
     glExpression.push('NOTHING_FOUND', '#e5e7eb');
   } else {
     entries.forEach(([cduid, item]) => {
-      const bucketColor = getQuintileColor(item.ratePer100k, thresholds);
+      const bucketColor = colors[getQuintileColor(item.ratePer100k, thresholds)];
       glExpression.push(cduid, bucketColor);
     });
   }
@@ -142,29 +142,30 @@ export default function CensusMap({ metrics }: CensusMapProps) {
         const cduid = props.CDUID || '';
         const districtName = props.CSDNAME || props.name || 'Unknown Area';
         
+        // Inside the mousemove event
         const record = metrics[cduid];
 
-        let popupContent = `
-          <div style="font-family: sans-serif; padding: 4px; font-size: 13px; color: #000000; line-height: 1.5;">
-            <strong style="font-size: 14px;">${districtName}</strong><br/>
-            <hr style="border: 0; border-top: 1px solid #e5e7eb; margin: 6px 0;" />
-            <strong>CDUID Code:</strong> <code>${cduid || 'N/A'}</code><br/>
-            <strong>Metrics:</strong> Empty dataset records
-          </div>`;
+        // Determine the content based on whether the record exists
+        const popupHTML = record ? `
+          <div class="p-1 text-sm leading-relaxed bg-white">
+            <strong class="text-base text-slate-900">${districtName}</strong>
+            <hr class="my-2 border-slate-200" />
+            <div class="space-y-1">
+              <p><strong>CDUID:</strong> <code class="bg-slate-100 px-1 rounded">${cduid}</code></p>
+              <p><strong>Total Casualties:</strong> ${record.totalCollisions}</p>
+              <p><strong>Population:</strong> ${record.population.toLocaleString()}</p>
+              <p class="text-red-700 font-bold">Rate per 100k: ${record.ratePer100k}</p>
+            </div>
+          </div>
+        ` : `
+          <div class="p-1 text-sm leading-relaxed bg-white">
+            <strong class="text-base text-slate-900">${districtName}</strong>
+            <hr class="my-2 border-slate-200" />
+            <p class="text-slate-500 italic">No dataset records available for this area.</p>
+          </div>
+        `;
 
-        if (record) {
-          popupContent = `
-            <div style="font-family: sans-serif; padding: 4px; font-size: 13px; color: #000000; line-height: 1.5;">
-              <strong style="font-size: 14px; color: #111827;">${districtName}</strong><br/>
-              <hr style="border: 0; border-top: 1px solid #e5e7eb; margin: 6px 0;" />
-              <strong>CDUID Code:</strong> <code style="background: #f3f4f6; padding: 1px 4px; border-radius: 3px;">${cduid}</code><br/>
-              <strong>Total Casualties:</strong> ${record.totalCollisions}<br/>
-              <strong>Population:</strong> ${record.population.toLocaleString()}<br/>
-              <strong style="color: #b91c1c;">Rate per 100k Pop:</strong> ${record.ratePer100k}
-            </div>`;
-        }
-
-        popup.setLngLat(e.lngLat).setHTML(popupContent).addTo(map);
+        popup.setLngLat(e.lngLat).setHTML(popupHTML).addTo(map);
       }
     });
 

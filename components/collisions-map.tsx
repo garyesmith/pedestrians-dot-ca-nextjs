@@ -1,556 +1,162 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import {
-  Map,
-  NavigationControl,
-  LngLatBounds,
-  GeoJSONSource,
-  Popup,
-} from "maplibre-gl";
+import { Map, NavigationControl, LngLatBounds, GeoJSONSource, Popup } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { CollisionRecord } from "@/lib/types/collisions";
-import type {
-  Feature,
-  FeatureCollection,
-  Point,
-} from "geojson";
-import convertCollisionsToGeoJSON from "@/lib/convert-collisions-to-geojson"
+import { SourceRecord } from "@/lib/types/sources";
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
-import type { SourceRecord } from "@/lib/types/sources";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import convertCollisionsToGeoJSON from "@/lib/convert-collisions-to-geojson";
+import { usePathname, useRouter } from "next/navigation";
 
 type Props = {
-  rows: CollisionRecord[];
-  selectedCollisionId: string | undefined;
-  sources: SourceRecord[]
+  collisions: CollisionRecord[];
+  selectedCollisionId?: string;
+  sources: SourceRecord[];
 };
 
-export default function CollisionsMap({ rows, selectedCollisionId, sources }: Props) {
+// populate the JSX for a map popup (tooltips) for a collision
+const getPopupContent = (record: CollisionRecord, sources: SourceRecord[]) => {
+  const fatal = record.pedestrians_fatal;
+  const injured = record.pedestrians_injured;
+  
+  return `
+    <div class="bg-white p-4 font-sans leading-snug">
+      <h3 class="m-0 mb-1 pr-8 text-sm font-bold text-slate-900 leading-tight">
+        ${record.title}
+      </h3>
+      <p class="text-[11px] m-0 mb-3 text-slate-500 font-medium">
+        ${new Date(record.collision_date.replace(/-/g, '/')).toLocaleDateString('en-CA', { month: 'short', day: 'numeric', year: 'numeric' })} 
+        at ${record.location.replace(", ON, Canada", "")}
+      </p>
+      <div class="flex flex-wrap gap-1.5 mb-4">
+        ${fatal > 0 ? `<span class="bg-red-600 text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tight">${fatal} fatalit${fatal > 1 ? 'ies' : 'y'}</span>` : ''}
+        ${injured > 0 ? `<span class="bg-orange-500 text-white px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tight">${injured} injur${injured > 1 ? 'ies' : 'y'}</span>` : ''}
+        ${record.hit_and_run_reported ? `<span class="bg-yellow-300 text-yellow-900 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-tight">Hit & Run</span>` : ''}
+      </div>
+      <a href="${record.url}" target="_blank" class="block pt-2 text-sky-700 hover:text-sky-900 hover:underline text-xs font-semibold transition-colors">
+        Read on ${getDomainFromUrl(record.url, sources)} ↗
+      </a>
+    </div>
+  `;
+};
 
-  const initialCenter: [number, number] = [-79.347, 43.651];
-  const initialZoom = 12;
-
-  // Holds the DOM element where MapLibre will render the map.
-  const mapContainer = useRef<HTMLDivElement>(null);
-
-  // Keeps the MapLibre instance alive across React renders.
+export default function CollisionsMap({ collisions, selectedCollisionId, sources }: Props) {
+  const mapContainerRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<Map | null>(null);
-
-  // Track open popups
   const popupRef = useRef<Popup | null>(null);
-
-  // Track feature (row value) used for current popup
-  const selectedFeatureRef = useRef<Feature<Point> | null>(null);
-
-  // Tracks whether the map style, source, and layers have finished initializing.
-  // This prevents React effects from trying to update MapLibre before it is ready.
   const [mapReady, setMapReady] = useState(false);
-
+  
   const router = useRouter();
   const pathname = usePathname();
-  const searchParams = useSearchParams();
 
-  const pageParam = searchParams.get("page");
-
-  // Create the MapLibre map instance.
-  // This only runs once because the map should be a long-lived object,
-  // not something recreated whenever React state changes.
+  // map initialization that runs only once when this component first mounts
   useEffect(() => {
+    if (!mapContainerRef.current) return;
 
-    // Prevent creating a second map instance.
-    if (!mapContainer.current || mapRef.current) return;
-
+    // create map with initial settings and controls
     const map = new Map({
-      container: mapContainer.current,
-
-      // Set basemap style (original source: https://tiles.openfreemap.org/styles/liberty)
+      container: mapContainerRef.current,
       style: "https://tiles.openfreemap.org/styles/liberty",
-
-      // Initial camera position and zoom before bounding to data points later
-      center: initialCenter,
-      zoom: initialZoom,
-
-      // Disable default tile fading animation
-      fadeDuration: 0,
-
-      // Prevent validation of JSON every time
-      validateStyle: false,
-
-      // Prevent mobile users from rotating the map
+      center: [-84.5, 48.5], 
+      zoom: 5,
+      maxBounds: [[-100.0, 40.0], [-69.0, 58.0]],
       dragRotate: false,
-      touchPitch: false,
-
     });
-
-    // Set maximum area of the world visible on zoom out
-    // This app focuses on Ontario, so northeast NA is sufficient
-    map.once("load", () => {
-      map.setMaxBounds([
-        [-100.0, 40.0],
-        [-69.0, 58.0],
-      ]);
-    });
-
-    // Add zoom control, hide compass control
-    map.addControl(
-      new NavigationControl({
-        showCompass: false,
-      })
-    );
-
-    // Store the map instance so other effects below can access it.
+    map.addControl(new NavigationControl({ showCompass: false }));
     mapRef.current = map;
 
-    fitMapToCurrentPoints(rows, map);
+    map.on('load', () => {
 
-    // Cleans up the MapLibre instance when React removes the component.
-    return () => {
-      map.remove();
-      mapRef.current = null;
-    };
-  }, []);
-
-  // Create the GeoJSON source, layers, and map interactions.
-  // This is intentionally separate from the rows update effect below.
-  // Sources and layers should only be created once.
-  useEffect(() => {
-
-    const map = mapRef.current;
-
-    if (!map) return;
-
-    const onLoad = () => {
-
-      // Add the data source for the map point markers
-      // The initial rows are included here so the first page load has data
-      // immediately instead of waiting for a later React update.
+      // set map source data to be the collisions data, converted to geojson
       map.addSource("collisions", {
         type: "geojson",
-        data: convertCollisionsToGeoJSON(rows),
+        data: convertCollisionsToGeoJSON(collisions),
         cluster: true,
         clusterMinPoints: 10,
+        clusterRadius: 50
       });
 
-
-      // Configure and style clusters as circles with counts inside them
+      // add collision cluster circles to the map
       map.addLayer({
-        id: "clusters",
-        type: "circle",
-        source: "collisions",
-
-        // Only show this layer for clustered features.
-        filter: ["has", "point_count"],
-
-        paint: {
-          // Set cluster circle colours and style
-          "circle-color": "orange",
-          "circle-stroke-width": 1,
-          "circle-stroke-color": "brown",
-
-          // Increase cluster size for larger groups.
-          "circle-radius": [
-            "step",
-            ["get", "point_count"],
-            18,
-            50,
-            26,
-            200,
-            36,
-          ],
-        },
+        id: "clusters", type: "circle", source: "collisions", filter: ["has", "point_count"],
+        paint: { "circle-color": "#f97316", "circle-stroke-width": 1, "circle-stroke-color": "#9a3412", "circle-radius": ["step", ["get", "point_count"], 18, 50, 26, 200, 36] }
       });
 
-      // Display cluster count labels on top of cluster circles.
+      // add collision cluster numbers to the map
       map.addLayer({
-        id: "cluster-count",
-        type: "symbol",
-        source: "collisions",
-        filter: ["has", "point_count"],
-
-        layout: {
-          "text-field": "{point_count_abbreviated}",
-          "text-font": ["Noto Sans Regular"],
-          "text-size": 12,
-        },
+        id: "cluster-count", type: "symbol", source: "collisions", filter: ["has", "point_count"],
+        layout: { "text-field": "{point_count_abbreviated}", "text-font": ["Noto Sans Regular"], "text-size": 12 }
       });
 
-      // Add individual points that are not clustered
+      // add unclustered (individual) collision points to the map
+      // red if fatalities, orange if no fatalities
       map.addLayer({
-        id: "unclustered-point",
-        type: "circle",
-        source: "collisions",
-
-        // Only display features that are not clusters.
-        filter: ["!", ["has", "point_count"]],
-
-        paint: {
-          "circle-color": [
-            "case",
-            [">", ["get", "pedestrians_fatal"], 0],
-            "#ef1414", // darkish red
-            "orange"
-          ],
-          "circle-radius": 10,
-          "circle-stroke-width": 1,
-          "circle-stroke-color": "brown",
-        },
+        id: "unclustered-point", type: "circle", source: "collisions", filter: ["!", ["has", "point_count"]],
+        paint: { "circle-color": ["case", [">", ["get", "pedestrians_fatal"], 0], "#ef4444", "#f97316"], "circle-radius": 10, "circle-stroke-width": 1, "circle-stroke-color": "#9a3412" }
       });
 
-      // Tweak the pointer when mouse is over clickable clusters and points
-      map.on("mouseenter", "clusters", () => {
-        map.getCanvas().style.cursor = "pointer";
-      });
-      map.on("mouseleave", "clusters", () => {
-        map.getCanvas().style.cursor = "";
-      });
-      map.on("mouseenter", "unclustered-point", () => {
-        map.getCanvas().style.cursor = "pointer";
-      });
-      map.on("mouseleave", "unclustered-point", () => {
-        map.getCanvas().style.cursor = "";
-      });
-
-      // When a cluster is clicked, zoom into it
+      // when cluster is clicked, zoom in on it and expand into sub-points
       map.on("click", "clusters", async (e) => {
-
-        // Get the clicked cluster feature.
         const feature = e.features?.[0];
-
-        if (!feature) return;
-
-        // MapLibre stores this internally for clustered GeoJSON points.
-        const clusterId = feature.properties!.cluster_id as number;
-
-        // Access the GeoJSON source so we can ask MapLibre
-        // what zoom level is needed to expand this cluster.
         const source = map.getSource("collisions") as GeoJSONSource;
-
-        // Determine amount of zoom required to reveal contents of the cluster
-        const expansionZoom =
-          await source.getClusterExpansionZoom(clusterId);
-
-        // Cluster features are always points, this this helps avoid TypeScript warnings
-        const point = feature.geometry as Point;
-
-        // Smoothly move the camera toward the cluster
-        zoomToMapPoint(map, point, expansionZoom);
-
+        const zoom = await source.getClusterExpansionZoom(feature?.properties?.cluster_id);
+        map.easeTo({ center: (feature?.geometry as any).coordinates, zoom: zoom + 1 });
       });
 
-      // clicking an individual collision point shows details.
+      // when individual collision point clicked, add its collision ID to the URL
+      // this will automatically be detected in the useEffect below, triggering a popup to open
+      // note: scroll false prevents page from jumping up to top on URL param change
       map.on("click", "unclustered-point", (e) => {
-        const feature = e.features?.[0];
-
-        if (!feature) return;
-
-        const collisionFeature = feature as Feature<Point>;
-        const collisionId = collisionFeature.properties?.id;
-
-        if (collisionId) {
-          selectCollision(collisionId);
+        const id = e.features?.[0]?.properties?.id;
+        if (id) {
+          const params = new URLSearchParams(window.location.search);
+          params.set("selectedCollisionId", id);
+          router.replace(`${pathname}?${params.toString()}`, { scroll: false });
         }
       });
 
-      // signals MapLibre is fully renders, triggers useEffects below watching mapReady
+      // adjust mouse pointer style as it enters or leaves unclustered points
+      map.on("mouseenter", "unclustered-point", () => map.getCanvas().style.cursor = "pointer");
+      map.on("mouseleave", "unclustered-point", () => map.getCanvas().style.cursor = "");
+
       setMapReady(true);
-    };
+    });
 
-
-    // If the map already loaded, initialize immediately.
-    // Otherwise wait for MapLibre's load event.
-    if (map.loaded()) {
-      onLoad();
-    } else {
-      map.once("load", onLoad);
-    }
-
+    return () => map.remove();
   }, []);
 
-  // close any open collision popup when the page url param changes
-  useEffect(() => {
-    popupRef.current?.remove();
-    popupRef.current = null;
-    selectedFeatureRef.current = null;
-  }, [pageParam]);
-
-  // change URL collision ID when collision popup is opened
-  function selectCollision(id: string) {
-    const params = new URLSearchParams(window.location.search);
-
-    params.set("selectedCollisionId", id);
-
-    router.replace(`${pathname}?${params.toString()}`, {
-      scroll: false,
-    });
-  }
-
-  // watch for selectedCollisionId changing from parent (initiated by CollisionsList component)
-  useEffect(() => {
-    if (!selectedCollisionId || !mapReady) return;
-
-    const map = mapRef.current;
-
-    const row = rows.find(
-      (r) => r.id === selectedCollisionId
-    );
-
-    if (!row) {
-      console.log("Could not find row for id", selectedCollisionId);
-      return;
-    }
-
-    const feature: Feature<Point> = {
-      type: "Feature",
-      geometry: {
-        type: "Point",
-        coordinates: [
-          row.longitude,
-          row.latitude,
-        ],
-      },
-      properties: {
-        id: row.id,
-        title: row.title,
-        url: row.url,
-        location: row.location,
-        collision_date: row.collision_date,
-        collision_timeofday: row.collision_timeofday,
-        pedestrians_injured: row.pedestrians_injured,
-        pedestrians_fatal: row.pedestrians_fatal,
-        hit_and_run_reported: row.hit_and_run_reported,
-      },
-    };
-
-    const point = feature.geometry as Point;
-    
-    openCollisionPopup(feature);
-    //zoomToMapPoint(map, point, 8);
-    if (map !== null) {
-      map.flyTo({
-        center: point.coordinates as [number, number],
-        zoom: 15,
-        duration: 1500,
-        essential: true,
-      });
-    }
-
-  }, [selectedCollisionId, mapReady, rows]);
-
-  // Update GeoJSON whenever the parent changes rows.
-  // This does NOT recreate the source or layers.
-  // It simply replaces the data inside the existing source.
+  // handle changes to curent map collisions array, or to collision ID in URL, ie. when filters change
   useEffect(() => {
     const map = mapRef.current;
-
-    // Wait until MapLibre has finished creating the source.
     if (!map || !mapReady) return;
 
+    // update map source data when the collisions array changes
+    const source = map.getSource("collisions") as GeoJSONSource;
+    if (source) source.setData(convertCollisionsToGeoJSON(collisions));
 
-    const source = map.getSource("collisions") as
-      | GeoJSONSource
-      | undefined;
+    // open collision popup when collision ID in URL changes
+    if (selectedCollisionId) {
+      const record = collisions.find(r => r.id === selectedCollisionId);
+      if (record) {
+        if (popupRef.current) popupRef.current.remove();
+        popupRef.current = new Popup({ offset: 15, maxWidth: '300px' })
+          .setLngLat([record.longitude, record.latitude])
+          .setHTML(getPopupContent(record, sources))
+          .addTo(map);
 
-    if (!source) return;
-
-    // Convert the incoming rows into GeoJSON.
-    const data = convertCollisionsToGeoJSON(rows);
-
-    // Updating the source automatically recalculates clustering.
-    source.setData(data);
-
-    if (!selectedCollisionId) {
-      fitMapToCurrentPoints(rows, map);
-    }
-
-  }, [rows, mapReady, selectedCollisionId]);
-
-  function fitMapToCurrentPoints(rows:CollisionRecord[], map: Map | null) {
-
-    if (rows.length === 0 || map === null) return;
-
-    //closeCollisionPopup();
-
-    // Recalculate the visible map area so all current rows are visible.
-    const bounds = rows.reduce(
-      (bounds, row) =>
-        bounds.extend([
-          row.longitude,
-          row.latitude,
-        ]),
-
-      // Start the bounds with the first point.
-      new LngLatBounds(
-        [rows[0].longitude, rows[0].latitude],
-        [rows[0].longitude, rows[0].latitude]
-      )
-    );
-
-    // Wait one browser frame before moving the camera.
-    // This gives MapLibre time to process the updated GeoJSON.
-    requestAnimationFrame(() => {
-      map.fitBounds(bounds, {
-        padding: 75,
-        maxZoom: 14,
-        duration: 1500,
-        essential: true,
-      });
-    });
-  }
-
-  function closeCollisionPopup() {
-    popupRef.current?.remove();
-    popupRef.current = null;
-  }
-  
-  function openCollisionPopup(feature: Feature<Point>) {
-
-    const map = mapRef.current;
-    selectedFeatureRef.current = feature;
-
-    if (!map) return;
-
-    // close any existing popup
-    if (popupRef.current) {
-      closeCollisionPopup()
-    }
-
-    const properties = feature.properties;
-
-    if (!properties) return;
-
-    const coordinates = (
-      feature.geometry as Point
-    ).coordinates.slice() as [number, number];
-
-    const popup = document.createElement("div");
-
-    let  fatal_text='';
-    let fatal_hide='';
-    if (properties.pedestrians_fatal==1) {
-       fatal_text='1 fatality';
-    } else if (properties.pedestrians_fatal>1) {
-       fatal_text=properties.pedestrians_fatal + " fatalities";
-    }
-    if (properties.pedestrians_fatal==0) {
-      fatal_hide='hidden';
-    }
-    let injured_text='';
-    let injured_hide='';
-    if (properties.pedestrians_injured==1) {
-      injured_text='1 injury';
-    } else if (properties.pedestrians_injured>1) {
-      injured_text=properties.pedestrians_injured + " injuries";
-    }
-    if (properties.pedestrians_injured==0) {
-      injured_hide='hidden';
-    }
-
-    let hitrun_hide='hidden';
-    if (properties.hit_and_run_reported) {
-      hitrun_hide='';
-    }   
-
-    popup.innerHTML = `
-      <div class="h-auto p-4 m-0 bg-white relative shadow-lg shadow-gray-500/50">
-        <h3 class="font-semibold text-sm md:text-base mt-1 mb-2 md:mb-1 w-[90%] text-pretty">
-          ${properties.title}
-        </h3>
-        <p class="text-xs md:text-sm mt-0 mb-2 text-pretty">
-          ${new Date(properties.collision_date.replace(/-/g, '\/')).toLocaleDateString('en-US', {
-            month: 'short',
-            day: 'numeric',
-            year: 'numeric',
-          })} at ${properties.location.replace(", ON, Canada", "")}.
-        </p>
-        <p class="text-sm md:text-base my-4">
-          <span class="font-body inline-block text-sm ml-1 mr-2 mb-2 text-white bg-red-500 py-1 px-2 rounded ${fatal_hide}">${fatal_text}</span>
-          <span class="font-body inline-block text-sm ml-1 mr-2 mb-2 text-white bg-orange-500 py-1 px-2 rounded ${injured_hide}">${injured_text}</span>
-          <span class="font-body inline-block text-sm ml-1 mr-2 mb-2 text-black bg-yellow-300 py-1 px-2 rounded ${hitrun_hide}">Hit &amp; Run</span>
-          <span class="whitespace-nowrap inline-block mr-5 font-body">
-            <a href=${properties.url} 
-              target="_blank" 
-              class="hover:!underline text-sky-700">
-                Read on ${getDomainFromUrl(properties.url, sources)}
-            </a><img src="./icon-new-tab.png" alt="Opens in new tab" class="w-[14px] h-auto inline hover:!underline ml-1 pl-0" />
-          </span>
-        </p>
-      </div>
-    `;
-
-    popupRef.current = new Popup({
-      focusAfterOpen: false,
-      maxWidth: '70vw' 
-    })
-      .setLngLat(coordinates)
-      .setDOMContent(popup)
-      .addTo(map);
-    
-    /* map.easeTo({
-      center: coordinates,
-      offset: [0, -120],
-      duration: 1000,
-      essential: true,
-    });*/
-
-  }
-
-  // when the window/browser is resized, recreate any open popup so it can be
-  // be repositioned and have the correct marker tip added to it
-  useEffect(() => {
-    const handleResize = () => {
-      const feature = selectedFeatureRef.current;
-      if (feature) {
-        openCollisionPopup(feature);
+        map.flyTo({ center: [record.longitude, record.latitude], zoom: 15, duration: 1000 });
       }
-    };
-    const debounced = debounce(handleResize, 150); // debounce handleResize to prevent repeated firings
-    window.addEventListener("resize", debounced);
-    return () => {
-      window.removeEventListener("resize", debounced);
-    };
-  }, []);
+    } else if (collisions.length > 0) { // if no popup open, resize map zoom to fit current points
+      const bounds = collisions.reduce((b, r) => b.extend([r.longitude, r.latitude]), 
+        new LngLatBounds([collisions[0].longitude, collisions[0].latitude], [collisions[0].longitude, collisions[0].latitude]));
+      map.fitBounds(bounds, { padding: 70, maxZoom: 12 });
+    }
+  }, [collisions, selectedCollisionId, mapReady]);
 
   return (
-    <div className="w-full h-[340px] md:h-[500px] relative rounded-lg overflow-hidden border border-gray-400">
-      <div
-        ref={mapContainer}
-        className="w-full h-[340px] md:h-[500px] rounded-lg"
-      />
+    <div className="w-full h-[400px] md:h-[600px] relative rounded-xl overflow-hidden border border-white">
+      <div ref={mapContainerRef} className="w-full h-full rounded-xl" />
     </div>
   );
-}
-
-// helper function to zoom to a point on map
-function zoomToMapPoint(map:Map | null, point:Point, expansionZoom:number) {
-    if (map === null) return;
-    map.flyTo({
-      center: point.coordinates as [number, number],
-
-      // Add extra zoom beyond the minimum expansion zoom
-      // so users clearly see the points separate.
-      zoom: Math.min(expansionZoom + 2, 18),
-
-      speed: 0.8,
-      curve: 1.4,
-
-      // Longer animation feels better for map navigation.
-      duration: 1500,
-
-      // Allows animation even when browser prefers reduced motion.
-      essential: true,
-
-      // Keeps the target away from map edges.
-      padding: 80,
-    });
-}
-
-// helper function to prevent a function from running repeatedly during rapid events 
-// (ex. window resize handler)
-function debounce<T extends (...args: any[]) => void>(fn: T, delay: number) {
-  let timeout: ReturnType<typeof setTimeout>;
-  return (...args: Parameters<T>) => {
-    clearTimeout(timeout);
-    timeout = setTimeout(() => fn(...args), delay);
-  };
 }

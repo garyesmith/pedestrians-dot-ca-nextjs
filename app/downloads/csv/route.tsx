@@ -1,5 +1,5 @@
 
-import getCollisions from "@/lib/models/collisions";
+import { getCollisions } from "@/lib/models/collisions";
 import { NextResponse } from "next/server";
 import { CollisionRecord } from "@/lib/types/collisions";
 import { getAllPedestrians } from "@/lib/models/pedestrians";

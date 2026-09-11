@@ -1,6 +1,6 @@
 
 import convertCollisionsToGeoJSON from "@/lib/convert-collisions-to-geojson";
-import getCollisions from "@/lib/models/collisions";
+import { getCollisions } from "@/lib/models/collisions";
 import { getAllPedestrians } from "@/lib/models/pedestrians";
 import type { PedestrianRecord } from "@/lib/types/pedestrians";
 import { NextResponse } from "next/server";

@@ -7,7 +7,7 @@ import MonthsLine from "@/components/analysis/months-line";
 import AgeBar from "@/components/analysis/age-bar";
 import DaysOfWeekBar from "@/components/analysis/daysofweek-bar";
 import MunicipalityBar from "@/components/analysis/municipality-bar";
-import getCollisions from "@/lib/models/collisions";
+import { getCollisions } from "@/lib/models/collisions";
 import { getAllPedestrians } from "@/lib/models/pedestrians";
 import DownloadDataSelect from "@/components/download-data-select";
 

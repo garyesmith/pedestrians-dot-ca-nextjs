@@ -48,6 +48,7 @@ export async function submitModerateForm(prevState: FormState, formData: FormDat
     id: articleId,
     status: status as string,
     title: formData.get('title') as string,
+    url: formData.get('url') as string,
     location: formData.get('address') as string,
     category: formData.get('category') as string,
     collision_date: formData.get('collision-date') as string,

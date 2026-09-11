@@ -7,6 +7,9 @@ import { getArticleThumb } from '@/lib/get-article-thumb';
 import { CollisionRecord } from "@/lib/types/collisions";
 import { geocodeAddress } from '@/lib/geocode-address';
 import { getCensusCDUID } from '@/lib/models/census_districts';
+import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
 
 type PedestrianGender = "unknown" | "female" | "male";
 type PedestrianOutcome = "injured" | "fatal";
@@ -45,6 +48,7 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
   const [showStatus, setShowStatus] = useState(false);
 
   const [titleValue, setTitleValue] = useState(row.title ?? "Untitled");
+  const [urlValue, setUrlValue] = useState(row.url ?? "Untitled");
   const [addressValue, setAddressValue] = useState(row.location ?? "");
   const [cityValue, setCityValue] = useState(row.city ?? "");
   const [censusCduidValue, setCensusCduidValue] = useState(row.census_CDUID ?? "");
@@ -144,135 +148,241 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
   }
 
   return (
-    <form 
-      className="p-0 m-0 relative" 
+    <form
+      className="p-0 m-0 relative"
       action={formAction}
       onChange={() => setShowStatus(false)}
     >
       <div key={row.updated_at}>
-        <input type="hidden" name="article-id" defaultValue={row.id} />
-
-        <input
+        <Input type="hidden" name="article-id" defaultValue={row.id} />
+        <Input
           type="hidden"
           name="pedestrians"
           value={JSON.stringify(pedestrians)}
         />
 
         <div className="mt-4">
-          <p className="w-full">
-            <label htmlFor="title" className="font-bold text-base inline-block w-[70px]">Title:</label>
-            <input type="text" 
-              id="title" 
+          <p className="w-full flex items-center">
+            <Label htmlFor="title" className="w-[100px] shrink-0 text-base">
+              Title:
+            </Label>
+            <Input
+              type="text"
+              id="title"
               name="title"
-              className="w-[89%] text-base max-w-[1024px] font-bold w-96 m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded" 
+              className="flex-1 max-w-[720px] !text-base my-1 bg-gray-100 text-black py-1 px-2 rounded"
               defaultValue={titleValue}
-              onChange={(e) => setTitleValue(e.target.value)} 
-            /> 
-            <a href={row.url} target="_blank" className="bg-sky-500 hover:bg-sky-700 text-base text-white font-bold py-1 px-2 rounded">
-              ⇗
+              onChange={(e) => setTitleValue(e.target.value)}
+            />
+          </p>
+
+          <p className="w-full flex items-center">
+            <Label htmlFor="url" className="w-[100px] shrink-0 text-base">
+              URL:
+            </Label>
+            <Input
+              type="text"
+              id="url"
+              name="url"
+              className="flex-1 max-w-[640px] !text-base my-1 bg-gray-100 text-black py-1 px-2 rounded"
+              defaultValue={urlValue}
+              onChange={(e) => setUrlValue(e.target.value)}
+            />
+            <a
+              href={row.url}
+              target="_blank"
+              className="bg-sky-500 hover:bg-sky-700 w-auto text-sm text-white font-heading py-1 py-2 px-2 ml-2 rounded"
+            >
+              Open ⇗
             </a>
           </p>
-          <p className="w-full">
-            <label htmlFor="category" className="font-bold inline-block w-[70px]">Category:</label>
+
+          <p className="w-full flex items-center">
+            <Label htmlFor="category" className="w-[100px] shrink-0 text-base">
+              Category:
+            </Label>
             <select
               id="category"
               name="category"
               defaultValue={categoryValue}
               required
               onChange={(e) => setCategoryValue(e.target.value)}
-              className="m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded"
+              className="mx-0 h-9 border border-input shadow-sm transition-colors file:border-0 file:bg-transparent file:text-base file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-base m-1 bg-gray-100 text-base text-black py-1 px-2 rounded"
             >
               <option value="collision">Collision</option>
               <option value="news">News</option>
             </select>
           </p>
-          {categoryValue=="news" &&
-          <div className="w-full my-3 clear-both h-[30px]">
-            <button
-              id="get_thumbnail"
-              name="get_thumbnail"
-              type="button"
-              onClick={handleGetThumb} 
-              className="bg-sky-500 hover:bg-sky-700 text-sm text-white font-bold py-1 px-2 rounded float-left"
-            >Get Thumbnail</button>
-            {imageUrlValue && <input id="image_url" name="image_url" type="hidden" disabled defaultValue={imageUrlValue} />}
-            {imageUrlValue && <img src={imageUrlValue} className="w-[28px] h-auto block float-left ml-2" />}
-          </div>
-          }
-          {categoryValue=="collision" &&
-          <p className="w-full">
-            <label htmlFor="address" className="font-bold inline-block w-[70px]">Location:</label>
-            <input
-              id="address"
-              name="address"
-              type="text"
-              defaultValue={addressValue}
-              onChange={(e) => setAddressValue(e.target.value)} 
-              className="w-96 m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded"
+
+          {categoryValue == "news" && (
+            <div className="w-full flex items-center py-2 pl-[100px]">
+              <Button
+                id="get_thumbnail"
+                name="get_thumbnail"
+                type="button"
+                onClick={handleGetThumb}
+                className="bg-sky-500 hover:bg-sky-700 text-sm text-white font-heading py-1 px-4 rounded"
+              >
+                Get Thumbnail ▣
+              </Button>
+
+              {imageUrlValue && (
+                <Input
+                  id="image_url"
+                  name="image_url"
+                  type="hidden"
+                  disabled
+                  defaultValue={imageUrlValue}
+                />
+              )}
+
+              {imageUrlValue && (
+                <img
+                  src={imageUrlValue}
+                  className="w-[35px] rounded-sm h-auto block ml-2"
+                />
+              )}
+            </div>
+          )}
+
+          {categoryValue == "collision" && (
+            <p className="w-full flex items-center py-2">
+              <Label htmlFor="address" className="w-[100px] shrink-0 text-base">
+                Location:
+              </Label>
+              <Input
+                id="address"
+                name="address"
+                type="text"
+                defaultValue={addressValue}
+                onChange={(e) => setAddressValue(e.target.value)}
+                className="w-96 my-0 ml-0 mr-2 bg-gray-100 text-base text-black py-1 px-2 rounded"
+              />
+              <Button
+                id="geocode"
+                name="geocode"
+                type="button"
+                onClick={handleGeocodeAndCity}
+                className="bg-sky-500 hover:bg-sky-700 text-sm text-white font-heading py-1 px-2 rounded disabled:hidden"
+              >
+                Geolocate ⌖
+              </Button>
+            </p>
+          )}
+
+          {categoryValue == "collision" &&
+            cityValue &&
+            addressValue &&
+            geoLat &&
+            geoLong && (
+              <p className="w-full flex items-center py-2">
+                <Label className="w-[100px] shrink-0 text-base">Coords:</Label>
+                <Input
+                  type="text"
+                  name="latitude"
+                  defaultValue={geoLat}
+                  onChange={(e) => setGeoLat(e.target.value)}
+                  className="m-1 bg-gray-100 text-base py-1 w-24 px-2 rounded"
+                />
+                <span>,</span>
+                <Input
+                  type="text"
+                  name="longitude"
+                  defaultValue={geoLong}
+                  onChange={(e) => setGeoLong(e.target.value)}
+                  className="m-1 bg-gray-100 text-base py-1 w-24 px-2 rounded"
+                />
+                {geoError && (
+                  <span className="text-base text-red-400">
+                    &nbsp; {geoError}
+                  </span>
+                )}
+                <span className="bg-sky-500 hover:bg-sky-700 text-base text-white py-1 px-2 rounded">
+                  <a
+                    href={`https://maps.google.com/?q=${geoLat},${geoLong}`}
+                    className="font-heading hover:underline"
+                    target="_blank"
+                  >
+                    Map ⇗
+                  </a>
+                </span>
+              </p>
+            )}
+
+          {categoryValue == "collision" &&
+            cityValue &&
+            addressValue &&
+            geoLat &&
+            geoLong && (
+              <p className="w-full flex items-center py-2">
+                <Label htmlFor="city" className="w-[100px] shrink-0 text-base">
+                  City:
+                </Label>
+                <Input
+                  type="text"
+                  name="city"
+                  id="city"
+                  className="w-48 m-1 bg-gray-100 text-base text-black py-1 px-2 rounded"
+                  defaultValue={cityValue}
+                  onChange={(e) => trimAndSetCityValue(e.target.value)}
+                  required
+                />
+
+                <Label htmlFor="city" className="ml-6 mr-2">
+                  Census CDUID:
+                </Label>
+                <Input
+                  type="text"
+                  name="census_CDUID"
+                  id="census_CDUID"
+                  maxLength={4}
+                  pattern="35\d{2}"
+                  className="w-24 m-1 bg-gray-100 text-base text-black select-none py-1 px-2 rounded"
+                  defaultValue={censusCduidValue}
+                />
+
+                &nbsp;
+                <a
+                  className="text-sky-600 hover:underline"
+                  href="https://public.opendatasoft.com/explore/assets/georef-canada-census-division/view/?orderBy=year+ASC&refine=prov_name_en%3AOntario&page=1"
+                  target="_blank"
+                >
+                  List ⇗
+                </a>
+              </p>
+            )}
+
+          <p className="w-full flex items-center py-2">
+            <Label htmlFor="collision-date" className="w-[100px] shrink-0 text-base">
+              Date:
+            </Label>
+            <Input
+              id="collision-date"
+              name="collision-date"
+              defaultValue={dateValue}
+              onChange={(e) => setDateValue(e.target.value)}
+              type="date"
+              required
+              className="w-[150px] m-1 ml-0 bg-gray-100 !text-base text-black py-1 px-2 rounded shrink-0"
             />
-            <button
-              id="geocode"
-              name="geocode"
-              type="button"
-              onClick={handleGeocodeAndCity} 
-              className="bg-sky-500 hover:bg-sky-700 text-sm text-white font-bold py-1 px-2 rounded disabled:hidden"
-            >Geolocate ⌖</button>
-            {cityValue && addressValue && geoLat && geoLong && <>
-              <br />
-              <label className="font-bold ml-0">Coordinates:</label><input type="text" name="latitude" defaultValue={geoLat} onChange={(e) => setGeoLat(e.target.value)}  className="m-1 bg-gray-100 text-sm py-1 w-24 px-2 rounded" />
-              <span>,</span>
-              <input type="text" name="longitude" defaultValue={geoLong} onChange={(e) => setGeoLong(e.target.value)} className="m-1 bg-gray-100 text-sm py-1 w-24 px-2 rounded" />
-              {geoError && <span className="text-sm text-red-400">&nbsp; {geoError}</span>}
-              <span className="bg-sky-500 hover:bg-sky-700 text-sm text-white font-bold py-1 px-2 rounded"><a href={`https://maps.google.com/?q=${geoLat},${geoLong}`} className="font-bold hover:underline" target="_blank">
-                  Map ⇗</a>
-              </span>
-              <label htmlFor="city" className="font-bold ml-4">City:</label>
-              <input 
-                type="text"
-                name="city"
-                id="city"
-                className="w-48 m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded"
-                defaultValue={cityValue}
-                onChange={(e) => trimAndSetCityValue(e.target.value)} 
-                required
-              />
-              <label htmlFor="city" className="font-bold ml-4">Census CDUID:</label>
-              <input 
-                type="text"
-                name="census_CDUID"
-                id="census_CDUID"
-                maxLength={4}
-                pattern="35\d{2}"
-                className="w-24 m-1 bg-gray-100 text-sm text-black select-none py-1 px-2 rounded"
-                defaultValue={censusCduidValue}
-              />
-              &nbsp;<a className="text-sky-600 hover:underline" href="https://public.opendatasoft.com/explore/assets/georef-canada-census-division/view/?orderBy=year+ASC&refine=prov_name_en%3AOntario&page=1" target="_blank">List ⇗</a>         </>}
-          </p>
-          }
-          
-          <div className="w-full flex flex-col lg:flex-row gap-4 mt-3">
-            <div className="flex-1">
-              <b>Date{categoryValue=="collision" && ` & Time` }</b><br />
-              <label htmlFor="collision-date" className="w-12 inline-block hidden">Date:</label>
-              <input
-                id="collision-date"
-                name="collision-date"
-                defaultValue={dateValue}
-                onChange={(e) => setDateValue(e.target.value)} 
-                type="date"
-                required
-                className="m-1 ml-0 bg-gray-100 text-sm text-black py-1 px-2 rounded min-w-[120px]"
-              />
-              {categoryValue=="collision" && <>
-              <br />
-              <label htmlFor="collision-timeofday"  className="w-12 inline-block hidden">Time:</label>
+
+            {categoryValue == "collision" && (
+              <Label
+                htmlFor="collision-timeofday"
+                className="w-12 hidden"
+              >
+                Time:
+              </Label>
+            )}
+
+            {categoryValue == "collision" && (
               <select
                 id="collision-timeofday"
                 name="collision-timeofday"
                 defaultValue={timeValue}
-                onChange={(e) => setTimeValue(e.target.value)} 
+                onChange={(e) => setTimeValue(e.target.value)}
                 required
-                className="m-1 ml-0 bg-gray-100 text-sm text-black py-1 px-2 rounded min-w-[120px]"
+                className="w-[150px] mx-0 h-9 border border-input shadow-sm transition-colors file:border-0 file:bg-transparent file:text-base file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-base m-1 bg-gray-100 text-base text-black py-1 px-2 rounded"
               >
                 <option value="Unknown Time">Unknown Time</option>
                 <option value="Before Sunrise">Before Dawn</option>
@@ -281,149 +391,148 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
                 <option value="Evening">Evening</option>
                 <option value="After Sunset">After Sunset</option>
               </select>
-              </>}
-            </div>
+            )}
+          </p>
 
-            {categoryValue=="collision" &&
-            <div className="flex-1">
-              <b>Pedestrian Counts</b><br />
-              <p>
-                <span className="w-24 inline-block">Injuries:</span>
-                <span className="inline-block m-1 text-sm text-black py-1 px-2 min-w-[40px]">
-                  {injuredCount}
-                </span>
-              </p>
-              <p>
-                <span className="w-24 inline-block">Fatalities:</span>
-                <span className="inline-block m-1 text-sm text-black py-1 px-2 min-w-[40px]">
-                  {fatalCount}
-                </span>
-              </p>
-            </div>}
+          {categoryValue == "collision" && (
+            <p className="w-full flex items-center py-2">
+              <Label htmlFor="vehicle-type" className="w-[100px] shrink-0 text-base">
+                Vehicle Type:
+              </Label>
+              <select
+                id="vehicle-type"
+                name="vehicle-type"
+                defaultValue={vehicleValue}
+                onChange={(e) => setVehicleValue(e.target.value)}
+                className="mx-0 h-9 border border-input shadow-sm transition-colors file:border-0 file:bg-transparent file:text-base file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-base m-1 ml-0 bg-gray-100 text-base text-black py-1 px-2 rounded"
+              >
+                <option value="unknown">Unknown</option>
+                <option value="car">Passenger Car</option>
+                <option value="suv">SUV</option>
+                <option value="pickup">Pickup Truck</option>
+                <option value="commercial">Commercial Truck/Van</option>
+                <option value="transport">Transport Truck</option>
+                <option value="bus">Bus</option>
+                <option value="streetcar">Streetcar or LRT</option>
+                <option value="train">Train</option>
+                <option value="motorcycle">Motorcycle</option>
+                <option value="ebike">E-Bike</option>
+                <option value="other">Other</option>
+              </select>
 
-            {categoryValue=="collision" &&
-            <div className="flex-">
-              <b>Context</b><br />
-              <p className="whitespace-nowrap">
-                <label htmlFor="vehicle-type" className="w-24 inline-block">Vehicle Type:</label>
-                <select
-                  id="vehicle-type"
-                  name="vehicle-type"
-                  defaultValue={vehicleValue}
-                  onChange={(e) => setVehicleValue(e.target.value)}
-                  className="m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded min-w-[180px]"
-                >
-                  <option value="unknown">Unknown</option>
-                  <option value="car">Passenger Car</option>
-                  <option value="suv">SUV</option>
-                  <option value="pickup">Pickup Truck</option>
-                  <option value="commercial">Commercial Truck/Van</option>
-                  <option value="transport">Transport Truck</option>
-                  <option value="bus">Bus</option>
-                  <option value="streetcar">Streetcar or LRT</option>
-                  <option value="train">Train</option>
-                  <option value="motorcycle">Motorcycle</option>
-                  <option value="ebike">E-Bike</option>
-                  <option value="other">Other</option>
-                </select>
-              </p>
-              <p className="whitespace-nowrap">
-                <label htmlFor="road-type" className="w-24 inline-block">Road Type:</label>
-                <select
-                  id="road-type"
-                  name="road-type"
-                  defaultValue={roadValue}
-                  onChange={(e) => setRoadValue(e.target.value)}
-                  className="m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded min-w-[180px]"
-                >
-                  <option value="unknown">Unknown</option>
-                  <option value="local">Local Road (30-49 km/h)</option>
-                  <option value="major">Major Road (50-79 km/h)</option>
-                  <option value="highway">Highway (80-99 km/h)</option>
-                  <option value="400_series">400 Series (100+ km/h)</option>
-                  <option value="private_parking_lot">Private (Parking Lot)</option>
-                  <option value="private_driveway">Private (Driveway)</option>
-                  <option value="private_other">Private (Other)</option>
-                  <option value="railway_line">Railway Line</option>
-                  <option value="dirt">Dirt Road</option>
-                  <option value="park">Park</option>
-                  <option value="sidewalk">Sidewalk or Median</option>
-                  <option value="other">Left Roadway</option>
-                </select>
-              </p>
-            </div>}
-            
-            <div className="flex-1">
-              {categoryValue=="collision" && <p>
-                <b>Factors</b><br />
-                <input 
-                  name="hit-and-run" 
-                  id="hit-and-run" 
-                  type="checkbox" 
-                  value="true"
-                  checked={hitRunChecked}
-                  onChange={(e) => setHitRunChecked(e.target.checked)}
-                />&nbsp;
-                <label htmlFor="hit-and-run">Hit &amp; Run</label>
-              </p>}
-              {categoryValue=="collision" && <p>
-                <input 
-                  name="under-influence" 
-                  id="under-influence" 
-                  type="checkbox" 
-                  value="true"
-                  checked={influenceChecked}
-                  onChange={(e) => setInfluenceChecked(e.target.checked)}
-                />&nbsp;
-                <label htmlFor="under-influence">DUI</label>
-              </p>}
+              <Label htmlFor="road-type" className="w-20 inline-block ml-10 mr-2 text-base">
+                Road Type:
+              </Label>
+              <select
+                id="road-type"
+                name="road-type"
+                defaultValue={roadValue}
+                onChange={(e) => setRoadValue(e.target.value)}
+                className="mx-0 h-9 border border-input shadow-sm transition-colors file:border-0 file:bg-transparent file:text-base file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-base m-1 bg-gray-100 text-base text-black py-1 px-2 rounded"
+              >
+                <option value="unknown">Unknown</option>
+                <option value="local">Local Road (30-49 km/h)</option>
+                <option value="major">Major Road (50-79 km/h)</option>
+                <option value="highway">Highway (80-99 km/h)</option>
+                <option value="400_series">400 Series (100+ km/h)</option>
+                <option value="private_parking_lot">Private (Parking Lot)</option>
+                <option value="private_driveway">Private (Driveway)</option>
+                <option value="private_other">Private (Other)</option>
+                <option value="railway_line">Railway Line</option>
+                <option value="dirt">Dirt Road</option>
+                <option value="park">Park</option>
+                <option value="sidewalk">Sidewalk or Median</option>
+                <option value="other">Left Roadway</option>
+              </select>
+            </p>
+          )}
 
-              <p className="block absolute w-[200px] h-auto text-right right-0 bottom-0">
-                <button
-                  type="submit"
-                  name="status"
-                  value="hidden"
-                  formNoValidate
-                  disabled={isPending}
-                  className="bg-red-500 hover:bg-red-700 min-w-[100px] text-sm text-white font-bold py-1 px-2 rounded mt-2"
-                >
-                  {isPending ? "Sending..." : "Hide"}
-                </button>
-                <br />
-                <button
-                  type="submit"
-                  name="status"
-                  value="draft"
-                  disabled={isPending}
-                  className="bg-slate-400 hover:bg-slate-600 min-w-[100px] text-sm text-white font-bold py-1 px-2 rounded mt-2"
-                >
-                  {isPending ? "Sending..." : "Save Draft"}
-                </button>
-                <br />
-                <button
-                  type="submit"
-                  name="status"
-                  value="approved"
-                  disabled={isPending}
-                  className="bg-green-500 hover:bg-green-700 min-w-[100px] text-sm text-white font-bold py-1 px-2 rounded mt-2"
-                >
-                  {isPending ? "Sending..." : "Approve"}
-                </button>
-              </p>
-            </div>
-            <div className="flex-1"><p>&nbsp;</p></div>
-          </div>
+          {categoryValue == "collision" && (
+            <p className="w-full flex items-center py-2">
+              <Label htmlFor="vehicle-type" className="w-[100px] shrink-0 text-base">
+                Factors:
+              </Label>
+              <input
+                name="hit-and-run"
+                id="hit-and-run"
+                type="checkbox"
+                value="true"
+                checked={hitRunChecked}
+                className="p-4 h-auto mr-2"
+                onChange={(e) => setHitRunChecked(e.target.checked)}
+              />
+              <Label htmlFor="hit-and-run" className="text-base">Hit &amp; Run</Label>
+
+              <input
+                name="under-influence"
+                id="under-influence"
+                type="checkbox"
+                value="true"
+                checked={influenceChecked}
+                className="p-4 h-auto ml-8 mr-2"
+                onChange={(e) => setInfluenceChecked(e.target.checked)}
+              />
+              <Label htmlFor="under-influence" className="text-base">DUI</Label>
+            </p>
+          )}
+
+          {categoryValue == "collision" && (
+            <p className="w-full flex items-center py-2">
+              <Label className="w-[100px] shrink-0 text-base">
+                Pedestrians:
+              </Label>
+              <span className="text-base text-black py-1 pr-2 min-w-[40px]">
+                {injuredCount} Injured and {fatalCount} Fatal
+              </span>
+            </p>
+          )}
+
+          <p className="block absolute w-[200px] h-auto text-right right-0 bottom-0">
+            <Button
+              type="submit"
+              name="status"
+              value="hidden"
+              formNoValidate
+              disabled={isPending}
+              className="bg-red-500 hover:bg-red-700 min-w-[100px] shrink-0 text-sm text-white font-heading py-1 px-2 rounded mt-2"
+            >
+              {isPending ? "Sending..." : "Hide"}
+            </Button>
+            <br />
+
+            <Button
+              type="submit"
+              name="status"
+              value="draft"
+              disabled={isPending}
+              className="bg-slate-400 hover:bg-slate-600 min-w-[100px] shrink-0 text-sm text-white font-heading py-1 px-2 rounded mt-2"
+            >
+              {isPending ? "Sending..." : "Save Draft"}
+            </Button>
+            <br />
+
+            <Button
+              type="submit"
+              name="status"
+              value="approved"
+              disabled={isPending}
+              className="bg-green-500 hover:bg-green-700 min-w-[100px] shrink-0 text-sm text-white font-heading py-1 px-2 rounded mt-2"
+            >
+              {isPending ? "Sending..." : "Approve"}
+            </Button>
+          </p>
         </div>
 
         {/* render pedestrian rows */}
-        <div className="mt-4">
+        <div className="mt-1 pl-[100px]">
           {pedestrians.map((pedestrian, index) => (
             <div
               key={pedestrian.id ?? index}
-              className="first:border-t border-b border-slate-200 py-1 my-1 w-3/4"
+              className="py-2 m-0 w-full"
             >
-
-              <span className="inline-block mr-2">Pedestrian #{index + 1}</span>
+              <span className="mr-2">
+                Pedestrian #{index + 1}
+              </span>
 
               {/* Gender */}
               <select
@@ -431,7 +540,7 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
                 onChange={(e) => {
                   const value = e.target.value as PedestrianGender;
 
-                  setPedestrians(prev =>
+                  setPedestrians((prev) =>
                     prev.map((p, i) =>
                       i === index
                         ? { ...p, gender: value }
@@ -439,7 +548,7 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
                     )
                   );
                 }}
-                className="m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded"
+                className="mx-0 h-9 border border-input shadow-sm transition-colors file:border-0 file:bg-transparent file:text-base file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-base m-1 bg-gray-100 text-base text-black py-1 px-2 rounded"
               >
                 <option value="unknown">of unknown gender</option>
                 <option value="female">female</option>
@@ -447,15 +556,15 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
               </select>
 
               {/* Age */}
-              <label className="ml-4 mr-2">
+              <Label className="mx-2">
                 age
-              </label>
+              </Label>
               <select
                 value={pedestrian.age}
                 onChange={(e) => {
                   const value = e.target.value;
 
-                  setPedestrians(prev =>
+                  setPedestrians((prev) =>
                     prev.map((p, i) =>
                       i === index
                         ? { ...p, age: value }
@@ -463,7 +572,7 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
                     )
                   );
                 }}
-                className="m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded"
+                className="mx-0 h-9 border border-input shadow-sm transition-colors file:border-0 file:bg-transparent file:text-base file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-base m-1 bg-gray-100 text-base text-black py-1 px-2 rounded"
               >
                 <option value="unknown">unknown</option>
                 <option value="infant">infant</option>
@@ -483,16 +592,17 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
               </select>
 
               {/* Outcome */}
-              <label className="mx-2">
+              <Label className="mx-2">
                 was
-              </label>
+              </Label>
 
               <select
                 value={pedestrian.outcome}
                 onChange={(e) => {
-                  const outcome = e.target.value as "injured" | "fatal";
+                  const outcome =
+                    e.target.value as "injured" | "fatal";
 
-                  setPedestrians(prev =>
+                  setPedestrians((prev) =>
                     prev.map((p, i) =>
                       i === index
                         ? { ...p, outcome }
@@ -500,56 +610,60 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
                     )
                   );
                 }}
-                className="m-1 bg-gray-100 text-sm text-black py-1 px-2 rounded"
+                className="mx-0 h-9 border border-input shadow-sm transition-colors file:border-0 file:bg-transparent file:text-base file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50 md:text-base m-1 bg-gray-100 text-base text-black py-1 px-2 rounded"
               >
                 <option value="injured">injured</option>
                 <option value="fatal">a fatality</option>
               </select>
 
               {/* Delete */}
-              <button
+              <Button
                 type="button"
                 onClick={() => {
-                  setPedestrians(prev =>
+                  setPedestrians((prev) =>
                     prev.filter((_, i) => i !== index)
                   );
                 }}
-                className="ml-4 bg-red-500 hover:bg-red-700 text-white text-sm font-bold py-1 px-2 rounded"
+                className="ml-4 bg-red-500 hover:bg-red-700 text-white text-sm font-heading py-1 px-2 rounded"
               >
                 Remove
-              </button>
+              </Button>
             </div>
           ))}
         </div>
 
-        {categoryValue=="collision" && <button
-          type="button"
-          onClick={() => {
-            setPedestrians(prev => [
-              ...prev,
-              {
-                outcome: "injured",
-                age: "unknown",
-                gender: "unknown",
-              },
-            ]);
-          }}
-          className="bg-sky-500 hover:bg-sky-700 text-sm text-white font-bold py-1 px-2 rounded"
-        >
-          + Add Pedestrian
-        </button>}
-
+        {categoryValue == "collision" && (
+          <Button
+            type="button"
+            onClick={() => {
+              setPedestrians((prev) => [
+                ...prev,
+                {
+                  outcome: "injured",
+                  age: "unknown",
+                  gender: "unknown",
+                },
+              ]);
+            }}
+            className="bg-sky-500 hover:bg-sky-700 text-sm text-white font-heading py-1 px-3 ml-[100px] rounded"
+          >
+            Add Pedestrian +
+          </Button>
+        )}
       </div>
+
       {showStatus && state.message && (
         <div
-          className={`mt-5 p-3 text-left w-1/2 rounded text-sm  ${
-            state.success ? 'bg-green-100 text-green-800 uppercase' : 'bg-red-100 text-red-800'
+          className={`mt-5 p-3 text-left w-1/2 rounded text-base ${
+            state.success
+              ? "bg-green-100 text-green-800 uppercase"
+              : "bg-red-100 text-red-800"
           }`}
         >
           {state.message}
         </div>
       )}
     </form>
-    
   );
+
 }

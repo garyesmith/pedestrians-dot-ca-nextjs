@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import getCollisions from '@/lib/models/collisions';
+import { getCollisions } from '@/lib/models/collisions';
 import type { CollisionRecord } from '@/lib/types/collisions';
 
 export async function GET(request: Request) {
