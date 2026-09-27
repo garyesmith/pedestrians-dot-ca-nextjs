@@ -97,15 +97,10 @@ export default async function AnalysisPage() {
             <div className="w-full h-auto my-4 p-5 border border-gray-400 rounded-lg">
                 <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 8. Pedestrian Collision Rates by Census District</h3>
                 <CensusMap metrics={cesusDistrictCollisionData} />
-                <p className="text-pretty w-full text-sm text-gray-500 mt-3"></p>
+                <p className="text-pretty w-full text-sm text-gray-500 mt-3">
+                    Includes pedestrian-involved collisions with injuries or fatalities. 2021 census district <a href="https://www12.statcan.gc.ca/census-recensement/2021/geo/sip-pis/boundary-limites/index2021-eng.cfm?year=21" target="_blank" className="text-sky-700 hover:underline">boundary files</a> and <a href="https://www12.statcan.gc.ca/census-recensement/2021/dp-pd/prof/details/download-telecharger.cfm?Lang=E" target="_blank" className="text-sky-700 hover:underline">population data</a> obtained from Statistics Canada.<br />
+                </p>
             </div>
-            {/* 
-            <div className="w-full h-auto my-4 p-5 border border-gray-400 rounded-lg">
-                <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 8. Pedestrian Collisions by Ontario Municipality, City or Town</h3>
-                <MunicipalityBar data={collisions} />
-                <p className="text-pretty w-full text-sm text-gray-500 mt-3"></p>
-            </div>
-            */}
         </div>
     );
 }
