@@ -1,5 +1,4 @@
 import SeverityPie from "@/components/analysis/severity-pie";
-import TimeOfDayPie from "@/components/analysis/timeofday-pie";
 import GenderPie from "@/components/analysis/gender-pie";
 import RoadTypePie from "@/components/analysis/road-type-pie";
 import VehiclePie from "@/components/analysis/vehicle-pie";
@@ -7,9 +6,10 @@ import MonthsLine from "@/components/analysis/months-line";
 import AgeBar from "@/components/analysis/age-bar";
 import DaysOfWeekBar from "@/components/analysis/daysofweek-bar";
 import MunicipalityBar from "@/components/analysis/municipality-bar";
-import { getCollisions } from "@/lib/models/collisions";
+import { getCollisions, getCollisionCensusDistrictRates } from "@/lib/models/collisions";
 import { getAllPedestrians } from "@/lib/models/pedestrians";
 import DownloadDataSelect from "@/components/download-data-select";
+import CensusMap from '@/components/census-map';
 
 export const metadata = {
   title: "Pedestrians.ca | Ontario Pedestrian Collision Data Analysis",
@@ -46,6 +46,8 @@ export default async function AnalysisPage() {
     })
     .formatToParts(now)
     .find(part => part.type === 'timeZoneName')?.value;
+
+    const cesusDistrictCollisionData = await getCollisionCensusDistrictRates();
 
     return (
         <div className="relative">
@@ -93,10 +95,17 @@ export default async function AnalysisPage() {
                 <p className="text-pretty w-full text-sm text-gray-500 mt-3"></p>
             </div>
             <div className="w-full h-auto my-4 p-5 border border-gray-400 rounded-lg">
+                <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 8. Pedestrian Collision Rates by Census District</h3>
+                <CensusMap metrics={cesusDistrictCollisionData} />
+                <p className="text-pretty w-full text-sm text-gray-500 mt-3"></p>
+            </div>
+            {/* 
+            <div className="w-full h-auto my-4 p-5 border border-gray-400 rounded-lg">
                 <h3 className="text-balance text-lg sm:text-xl font-semibold black font-heading mt-0">Fig. 8. Pedestrian Collisions by Ontario Municipality, City or Town</h3>
                 <MunicipalityBar data={collisions} />
                 <p className="text-pretty w-full text-sm text-gray-500 mt-3"></p>
             </div>
+            */}
         </div>
     );
 }

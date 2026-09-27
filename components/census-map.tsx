@@ -3,12 +3,12 @@
 import { useEffect, useRef, useState } from 'react';
 import maplibregl from 'maplibre-gl';
 import { Protocol } from 'pmtiles';
-import { DistrictMetrics } from '@/app/census/page';
+import { DistrictCollisionsData } from '@/lib/types/census-districts';
 
 import 'maplibre-gl/dist/maplibre-gl.css';
 
 interface CensusMapProps {
-  metrics: Record<string, DistrictMetrics>;
+  metrics: Record<string, DistrictCollisionsData>;
 }
 
 // Structuring a type definition to pass thresholds safely out of the processing engine
@@ -30,7 +30,7 @@ function getQuintileColor(rate: number, thresholds: number[]): number {
   return 4; 
 }
 
-function buildGlColorSpecification(metrics: Record<string, DistrictMetrics>): ColorSpecResult {
+function buildGlColorSpecification(metrics: Record<string, DistrictCollisionsData>): ColorSpecResult {
   const glExpression: any[] = ['match', ['get', 'CDUID']];
   const entries = Object.entries(metrics);
 
@@ -84,13 +84,13 @@ export default function CensusMap({ metrics }: CensusMapProps) {
     const protocol = new Protocol();
     maplibregl.addProtocol('pmtiles', protocol.tile);
 
-    const supabasePmtilesUrl = 'https://erdxfnhkntivheucnowj.supabase.co/storage/v1/object/public/census-tiles/ontario_csd.pmtiles';
+    const supabasePmtilesUrl = 'https://erdxfnhkntivheucnowj.supabase.co/storage/v1/object/public/census-tiles/ontario_lcd.pmtiles';
 
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
-      style: "https://tiles.openfreemap.org/styles/liberty",
-      center: [-79.38, 43.65],
-      zoom: 6,
+      style: "https://tiles.openfreemap.org/styles/positron",
+      center: [-84.5, 48.5], 
+      zoom: 4,
     });
 
     const popup = new maplibregl.Popup({
@@ -100,7 +100,7 @@ export default function CensusMap({ metrics }: CensusMapProps) {
     });
 
     map.on('load', () => {
-      map.addSource('ontario-csd-source', {
+      map.addSource('ontario-lcd-source', {
         type: 'vector',
         url: `pmtiles://${supabasePmtilesUrl}`,
       });
@@ -110,10 +110,10 @@ export default function CensusMap({ metrics }: CensusMapProps) {
       setLegendData(colorSpec);
 
       map.addLayer({
-        id: 'ontario-csd-fill',
+        id: 'ontario-lcd-fill',
         type: 'fill',
-        source: 'ontario-csd-source',
-        'source-layer': 'ontario_csd',
+        source: 'ontario-lcd-source',
+        'source-layer': 'ontario_lcd',
         paint: {
           'fill-color': colorSpec.glExpression as maplibregl.ExpressionSpecification,
           'fill-opacity': 0.45,
@@ -121,47 +121,43 @@ export default function CensusMap({ metrics }: CensusMapProps) {
       });
 
       map.addLayer({
-        id: 'ontario-csd-outline',
+        id: 'ontario-lcd-outline',
         type: 'line',
-        source: 'ontario-csd-source',
-        'source-layer': 'ontario_csd',
+        source: 'ontario-lcd-source',
+        'source-layer': 'ontario_lcd',
         paint: {
-          'line-color': '#4b5563',
+          'line-color': '#444444',
           'line-width': 0.7,
           'line-opacity': 0.4,
         },
       });
     });
 
-    map.on('mousemove', 'ontario-csd-fill', (e) => {
+    map.on('mousemove', 'ontario-lcd-fill', (e) => {
       if (e.features && e.features.length > 0) {
         map.getCanvas().style.cursor = 'pointer';
         
         const feature = e.features[0];
-        const props = feature.properties as { CSDNAME?: string; name?: string; CDUID?: string };
+        const props = feature.properties as { CDNAME?: string; name?: string; CDUID?: string };
         const cduid = props.CDUID || '';
-        const districtName = props.CSDNAME || props.name || 'Unknown Area';
+        const districtName = props.CDNAME || props.name || 'Unknown Area';
         
         // Inside the mousemove event
         const record = metrics[cduid];
 
         // Determine the content based on whether the record exists
         const popupHTML = record ? `
-          <div class="p-1 text-sm leading-relaxed bg-white">
-            <strong class="text-base text-slate-900">${districtName}</strong>
-            <hr class="my-2 border-slate-200" />
+          <div class="p-4 rounded-lg text-sm leading-relaxed bg-white">
+            <h3 class="text-base text-slate-900"><b>${districtName}</b> (CDUID #${cduid})</h3>
             <div class="space-y-1">
-              <p><strong>CDUID:</strong> <code class="bg-slate-100 px-1 rounded">${cduid}</code></p>
-              <p><strong>Total Casualties:</strong> ${record.totalCollisions}</p>
-              <p><strong>Population:</strong> ${record.population.toLocaleString()}</p>
-              <p class="text-red-700 font-bold">Rate per 100k: ${record.ratePer100k}</p>
+              <p>${record.totalCollisions || 'No'} collisions for ${record.population.toLocaleString()} people.</p>
+              <p class="font-bold text-black">Rate per 100k: ${record.ratePer100k}</p>
             </div>
           </div>
         ` : `
           <div class="p-1 text-sm leading-relaxed bg-white">
             <strong class="text-base text-slate-900">${districtName}</strong>
-            <hr class="my-2 border-slate-200" />
-            <p class="text-slate-500 italic">No dataset records available for this area.</p>
+            <p class="text-slate-500 italic">No data available for this area.</p>
           </div>
         `;
 
@@ -169,7 +165,7 @@ export default function CensusMap({ metrics }: CensusMapProps) {
       }
     });
 
-    map.on('mouseleave', 'ontario-csd-fill', () => {
+    map.on('mouseleave', 'ontario-lcd-fill', () => {
       map.getCanvas().style.cursor = '';
       popup.remove();
     });
@@ -181,64 +177,50 @@ export default function CensusMap({ metrics }: CensusMapProps) {
   }, [metrics]);
 
   return (
-    <div style={{ width: '100%', height: '600px', position: 'relative' }}>
-      <div ref={mapContainerRef} style={{ width: '100%', height: '100%' }} />
+   <div className="w-full h-[400px] md:h-[600px] relative rounded-xl overflow-hidden border border-white mt-4">
+      <div ref={mapContainerRef} className="w-full h-full rounded-xl" />
 
-      {/* 5. FLOATING LEGEND COMPONENT OVERLAY */}
       {legendData && (
-        <div
-          style={{
-            position: 'absolute',
-            bottom: '24px',
-            left: '24px',
-            backgroundColor: '#ffffff',
-            padding: '12px 16px',
-            borderRadius: '6px',
-            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.15)',
-            fontFamily: 'sans-serif',
-            fontSize: '12px',
-            color: '#1f2937',
-            zIndex: 10,
-            width: '220px',
-            border: '1px solid #e5e7eb',
-          }}
-        >
-          <strong style={{ fontSize: '13px', display: 'block', marginBottom: '8px', color: '#111827' }}>
-            Casualty Rate per 100k
+        <div className="absolute bottom-6 left-6 z-10 w-[220px] rounded-[6px] border border-[#e5e7eb] bg-white px-4 py-3 font-sans text-xs text-[#1f2937] shadow-[0_4px_12px_rgba(0,0,0,0.15)]">
+          <strong className="mb-2 block text-[13px] text-[#111827]">
+            Collision Rate per 100k
           </strong>
-          
-          {/* Tier 1: Stays locked explicitly to Zero counts */}
-          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '4px' }}>
-            <span style={{ width: '16px', height: '16px', backgroundColor: '#0571b0', borderRadius: '3px', marginRight: '8px' }} />
+
+          <div className="mb-1 flex items-center">
+            <span className="mr-2 h-4 w-4 rounded-[3px]" style={{ backgroundColor: colors[0] }} />
             <span>0.0 (No Collisions)</span>
           </div>
 
-          {/* Tier 2 */}
-          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '4px' }}>
-            <span style={{ width: '16px', height: '16px', backgroundColor: '#92c5de', borderRadius: '3px', marginRight: '8px' }} />
+          <div className="mb-1 flex items-center">
+            <span className="mr-2 h-4 w-4 rounded-[3px]" style={{ backgroundColor: colors[1] }} />
             <span>0.1 – {legendData.thresholds[1].toFixed(1)}</span>
           </div>
 
-          {/* Tier 3 */}
-          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '4px' }}>
-            <span style={{ width: '16px', height: '16px', backgroundColor: '#f7f7f7', borderRadius: '3px', marginRight: '8px', border: '1px solid #d1d5db' }} />
-            <span>{legendData.thresholds[1].toFixed(1)} – {legendData.thresholds[2].toFixed(1)}</span>
+          <div className="mb-1 flex items-center">
+            <span className="mr-2 h-4 w-4 rounded-[3px]" style={{ backgroundColor: colors[2] }} />
+            <span>
+              {legendData.thresholds[1].toFixed(1)} –{" "}
+              {legendData.thresholds[2].toFixed(1)}
+            </span>
           </div>
 
-          {/* Tier 4 */}
-          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '4px' }}>
-            <span style={{ width: '16px', height: '16px', backgroundColor: '#f4a582', borderRadius: '3px', marginRight: '8px' }} />
-            <span>{legendData.thresholds[2].toFixed(1)} – {legendData.thresholds[3].toFixed(1)}</span>
+          <div className="mb-1 flex items-center">
+            <span className="mr-2 h-4 w-4 rounded-[3px]" style={{ backgroundColor: colors[3] }} />
+            <span>
+              {legendData.thresholds[2].toFixed(1)} –{" "}
+              {legendData.thresholds[3].toFixed(1)}
+            </span>
           </div>
 
-          {/* Tier 5 */}
-          <div style={{ display: 'flex', alignItems: 'center' }}>
-            <span style={{ width: '16px', height: '16px', backgroundColor: '#ca0020', borderRadius: '3px', marginRight: '8px' }} />
-            <span style={{ fontWeight: 'bold' }}>{legendData.thresholds[3].toFixed(1)} – {legendData.maxRate.toFixed(1)}+</span>
+          <div className="flex items-center">
+            <span className="mr-2 h-4 w-4 rounded-[3px]" style={{ backgroundColor: colors[4] }} />
+            <span className="font-bold">
+              {legendData.thresholds[3].toFixed(1)} –{" "}
+              {legendData.maxRate.toFixed(1)}+
+            </span>
           </div>
         </div>
       )}
-
     </div>
   );
 }

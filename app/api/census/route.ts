@@ -20,14 +20,14 @@ let cachedFeatures: CsdFeature[] = [];
 
 try {
   // path to simplified topojson file
-  const filePath = path.join(process.cwd(), 'static', 'ontario_csd_2025_simplified.topojson');
+  const filePath = path.join(process.cwd(), 'static', 'ontario_lcd_2021_simplified.topojson');
   
   if (fs.existsSync(filePath)) {
     const fileData = fs.readFileSync(filePath, 'utf8');
     const topoData = JSON.parse(fileData);
 
     // decode TopoJSON back into a standard GeoJSON FeatureCollection in memory.
-    const geojson = topojson.feature(topoData, topoData.objects.ontario_csd_2025) as unknown as FeatureCollection<Polygon | MultiPolygon, CsdProperties>;
+    const geojson = topojson.feature(topoData, topoData.objects.ontario_lcd_2021) as unknown as FeatureCollection<Polygon | MultiPolygon, CsdProperties>;
     cachedFeatures = geojson.features;
     
     console.log(`Loaded ${cachedFeatures.length} simplified census districts into memory.`);

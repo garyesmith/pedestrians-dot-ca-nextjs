@@ -2,6 +2,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { supabase as publicSupabase } from "@/lib/supabase/public";
 import { CollisionRecord } from "@/lib/types/collisions";
+import { DistrictCollisionsData } from "@/lib/types/census-districts"
 
 // get all approved collisions, filtered by city and dates if provided
 export async function getCollisions(city:string='all', earliestDate:string='', latestDate:string=''): Promise<CollisionRecord[]> {
@@ -178,4 +179,41 @@ export async function getUniqueCollisionCities(): Promise<string[]> {
 
     return uniqueCities
 
+}
+
+// get collision information for all census districts, including calculated collision rates per 100k
+export async function getCollisionCensusDistrictRates(): Promise<Record<string, DistrictCollisionsData>> {
+  
+  const supabase = await createClient();
+  const collisions= await getCollisions();
+
+  // read in census population data for each district
+  const { data: districtsData, error: distError } = await supabase
+    .from('census_districts')
+    .select('CDUID, population_2021');
+
+  // create an index of all collision outcome totals (injuries and fatalities) by CDUID
+  const collisionIndex: Record<string, number> = {};
+  collisions?.forEach((row) => {
+    const recordCduid = row.census_CDUID; 
+    if (!recordCduid) return;
+    const casualties = (row.pedestrians_injured || 0) + (row.pedestrians_fatal || 0);
+    collisionIndex[recordCduid] = (collisionIndex[recordCduid] || 0) + casualties;
+  });
+
+  // loop through all census districts to aggregate all values and calculate collision rate per 100k
+  const processedMetrics: Record<string, DistrictCollisionsData> = {};
+  districtsData?.forEach((district) => {
+    const cduid = district.CDUID;
+    const population = district.population_2021 || 0;
+    const totalCollisions = collisionIndex[cduid] || 0;
+    const ratePer100k = population > 0 ? (totalCollisions / population) * 100000 : 0;
+    processedMetrics[cduid] = {
+      cduid,
+      totalCollisions,
+      population,
+      ratePer100k: parseFloat(ratePer100k.toFixed(2)),
+    };
+  });
+  return processedMetrics;
 }

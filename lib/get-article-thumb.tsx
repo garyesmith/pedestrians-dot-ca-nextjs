@@ -65,20 +65,29 @@ export async function getArticleThumb(articleId:string, articleUrl:string) {
     // if found, call the local API endpoint to download the original image, resize it to 250x250,
     // upload it to the Supabase file storage, stash its URL in the supabase article's record
     try {
-        console.log("fetching from " + `${baseUrl}/api/resize-image`);
-        const cookieStore = await cookies();
-        const response = await fetch(`${baseUrl}/api/resize-image`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json',
-                    Cookie: cookieStore.toString() 
-         },
-        body: JSON.stringify({
-            url: originalImgUrl,
-            id: articleId,
-        }),
-        });
+      console.log("fetching from " + `${baseUrl}/api/resize-image`);
+      const cookieStore = await cookies();
 
-        const data = (await response.json()) as ResizeImageResponse | ErrorResponse;
+      // format cookies into header string format
+      const cookieHeader = cookieStore
+        .getAll()
+        .map((cookie) => `${cookie.name}=${cookie.value}`)
+        .join('; ');
+
+      // make api call to resize the image
+      const response = await fetch(`${baseUrl}/api/resize-image`, {
+        method: 'POST',
+        headers: { 
+          'Content-Type': 'application/json',
+          'Cookie': cookieHeader 
+        },
+        body: JSON.stringify({
+          url: originalImgUrl,
+          id: articleId,
+        }),
+      });
+
+      const data = (await response.json()) as ResizeImageResponse | ErrorResponse;
 
       if ('success' in data && data.success) {
         console.log("resize-image API call succeeded.");
