@@ -65,7 +65,10 @@ export async function POST(
         upsert: true,
       });
 
-    if (storageError) throw storageError;
+    if (storageError) {
+      console.error('STORAGE ERROR:', storageError);
+      throw storageError;
+    }
 
     // retrieve the publicly accessible URL on the supabase storage
     const { data: { publicUrl } } = supabase.storage
@@ -79,7 +82,10 @@ export async function POST(
       .eq('id', articleId)
       .select();
 
-    if (dbError) throw dbError;
+    if (dbError) {
+      console.error('DATABASE ERROR:', dbError);
+      throw dbError;
+    }
 
     return NextResponse.json({
       success: true,
