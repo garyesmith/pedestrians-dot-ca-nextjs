@@ -6,7 +6,7 @@ import { submitModerateForm, FormState } from "@/lib/form-handlers/moderation-fo
 import { getArticleThumb } from '@/lib/get-article-thumb';
 import { CollisionRecord } from "@/lib/types/collisions";
 import { geocodeAddress } from '@/lib/geocode-address';
-import { getCensusCDUID } from '@/lib/models/census_districts';
+import { getCensusCDUID } from '@/lib/models/census-districts';
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
