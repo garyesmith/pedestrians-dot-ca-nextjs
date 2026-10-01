@@ -63,8 +63,10 @@ export default function MonthsLine({
         if (!acc[yearMonthKey]) {
             const formattedMonth = new Date(collision.collision_date).toLocaleString('en-CA', { 
                 month: 'long', 
-                year: 'numeric' 
+                year: 'numeric',
+                timeZone: 'UTC'
             });
+            console.log("Formatted month for " + collision.collision_date + " is " + formattedMonth);
             acc[yearMonthKey] = { 
                 month: formattedMonth, 
                 'Fatal Collisions': 0, 
