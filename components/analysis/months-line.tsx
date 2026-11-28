@@ -66,7 +66,6 @@ export default function MonthsLine({
                 year: 'numeric',
                 timeZone: 'UTC'
             });
-            console.log("Formatted month for " + collision.collision_date + " is " + formattedMonth);
             acc[yearMonthKey] = { 
                 month: formattedMonth, 
                 'Fatal Collisions': 0, 
