@@ -17,7 +17,7 @@ This app has dependencies on the following environment variables, which must be 
 
 ## Implementation
 
-This site is coded atop the [Next.js and Supabase Starter Kit](https://demo-nextjs-with-supabase.vercel.app/) framework.
+This site is coded atop the [Next.js and Supabase Starter Kit](https://vercel.com/templates/next.js/supabase) framework.
 
 This framework brings important core functionality including authentication of users, which are stored in the `auth` schema inside the Supabase database, separate from the `public` schema which stores collision data. 
 
@@ -35,7 +35,7 @@ The authentication code and logic is unchanged from that provided by the Starter
 
 - `/app/analysis` - The Analysis page for this website, which displays a number of graphs and charts to examine different aspects of the collision data, each rendered in its own component using the [Recharts](https://recharts.github.io/) library.
 
-- `/app/auth` - Default routes provided by the [Next.js and Supabase Starter Kit](https://demo-nextjs-with-supabase.vercel.app/) authentication functionality. Note that new user registration has been disabled in the Supabase production configuration.
+- `/app/auth` - Default routes provided by the [Next.js and Supabase Starter Kit](https://vercel.com/templates/next.js/supabase) authentication functionality. Note that new user registration has been disabled in the Supabase production configuration.
 
 - `/app/downloads` - Triggers browser download of current collision and pedestrian data in three formats:
   - `/csv` - For analysis in Python or spreadsheets
