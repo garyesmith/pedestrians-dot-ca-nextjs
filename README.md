@@ -3,7 +3,7 @@
 
 ## Overview
 
-The [pedestrians.ca](https://www.pedestrians.ca/) Next.js application displays a map of pedestrian collisions retrieved from a Supabase database. It also implements password-protected tools that enable administators to add, edit, approve or hide collision records retrieved from various online news sources, populated via Python scripts scheduled as GitHub Actions external to this repository.
+The [pedestrians.ca](https://www.pedestrians.ca/) Next.js application displays a map of pedestrian collisions retrieved from a Supabase database. It also implements password-protected tools that enable administators to add, edit, approve or hide collision records retrieved from various online news sources, populated via scheduled Python scripts hosted in the separate [pedestrians-dot-ca-python](https://github.com/garyesmith/pedestrians-dot-ca-python) repository.
 
 ## Env Config
 
