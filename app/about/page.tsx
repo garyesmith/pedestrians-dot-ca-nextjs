@@ -19,6 +19,8 @@ export default async function AboutPage() {
             
             <p className="font-body text-base my-4">The current collision data can be downloaded in <a className="text-sky-700 hover:!underline" href="/downloads/geojson">GeoJSON</a>, <a className="text-sky-700 hover:!underline whitespace-nowrap" href="/downloads/shapefile">ESRI Shapefile</a>, and <a className="text-sky-700 hover:!underline" href="/downloads/csv">CSV</a> formats. You are welcome to use this data in your own projects. Please let me know if you found it useful, or if you have any suggestions to improve it.</p>
 
+             <p className="font-body text-base my-4">The source code for this project is <a href="https://github.com/garyesmith/pedestrians-dot-ca-nextjs" className="text-sky-700 hover:!underline" target="_blank" rel="nofollow">available on GitHub</a>.</p>
+             
             <p className="font-body text-base my-4">All posts here are automatically published to Bluesky at <a href="https://bsky.app/profile/pedestrians.ca" className="text-sky-700 hover:!underline" target="_blank" rel="nofollow">@pedestrians.ca</a>.</p>
 
             <h3 className="font-heading text-balanced font-semibold text-lg sm:text-xl mt-8 mb-1">Don’t governments track this?</h3>

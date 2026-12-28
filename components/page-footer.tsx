@@ -7,26 +7,24 @@ export default function PageFooter() {
     return (
       <>
         <hr className="w-full border-t border-gray-200" />
-        <footer className="w-full max-w-[480px] pt-3 pb-10">
+        <footer className="w-full max-w-[640px] mx-auto pt-3 pb-10 px-2">
           <div
             className="
-              mx-auto
-              flex
-              flex-col md:flex-row
+              flex flex-col sm:flex-row
               items-center
-              justify-evenly
-              gap-4 md:gap-2
+              justify-center sm:justify-between
+              gap-1 sm:gap-4
               text-center
-              text-lg md:text-base
+              text-sm sm:text-base
             "
           >
-            <span className="px-3">
-              &copy; {year} by{" "}Gary Smith
+            <span className="whitespace-nowrap py-2">
+              &copy; {year} by Gary Smith
             </span>
 
             <a
               href="./privacy-policy"
-              className="text-sky-700 font-normal hover:underline px-3 py-2"
+              className="whitespace-nowrap text-sky-700 hover:underline py-2"
               rel="noreferrer"
             >
               Privacy Policy
@@ -34,10 +32,19 @@ export default function PageFooter() {
 
             <a
               href="./terms-of-use"
-              className="text-sky-700 font-normal hover:underline px-3 py-2"
+              className="whitespace-nowrap text-sky-700 hover:underline py-2"
               rel="noreferrer"
             >
               Terms of Use
+            </a>
+
+            <a
+              href="https://github.com/garyesmith/pedestrians-dot-ca-nextjs"
+              className="whitespace-nowrap text-sky-700 hover:underline py-2"
+              rel="noreferrer"
+              target="_blank"
+            >
+              GitHub
             </a>
 
             <a
@@ -52,7 +59,7 @@ export default function PageFooter() {
                 width={32}
                 height={32}
                 alt=""
-                className="h-auto md:w-[20px] md:mt-[2px]"
+                className="h-auto w-[20px]"
               />
             </a>
           </div>
