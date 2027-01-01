@@ -82,7 +82,7 @@ export default function NewsList({
               collisionDate={collision.collision_date}
               collisionTime=""
             />
-            &nbsp;from {getDomainFromUrl(collision.url, sources)}
+             from {getDomainFromUrl(collision.url, sources)}
           </div>
         </div>
       </Link>
