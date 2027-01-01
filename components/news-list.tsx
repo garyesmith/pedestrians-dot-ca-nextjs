@@ -1,19 +1,19 @@
+
 "use client";
 
 import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useState, useEffect, useTransition } from "react";
-import { format } from 'date-fns';
-import { toZonedTime } from 'date-fns-tz';
+import { format } from "date-fns";
+import { toZonedTime } from "date-fns-tz";
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
 import type { NewsRecord } from "@/lib/types/news";
 import type { SourceRecord } from "@/lib/types/sources";
 import { fetchNewsPageAction } from "@/lib/actions/news-actions";
 import { getPageNumbers } from "@/lib/get-page-numbers";
 
-const timeZone = 'America/Toronto';
-
+const timeZone = "America/Toronto";
 const ITEMS_PER_PAGE = 12;
 
 type NewsListClientProps = {
@@ -54,40 +54,45 @@ export default function NewsList({
         }`}
       >
         {collisions.map((collision: NewsRecord) => (
-          <Link
-            key={collision.id}
-            href={collision.url}
-            target="_blank"
-            draggable={false}
-            className="group flex flex-row items-center gap-3 sm:gap-5 w-full py-4 px-2"
-          >
-            {/* Thumbnail */}
-            <div className="relative shrink-0 w-24 h-20 sm:w-32 sm:h-24 overflow-hidden rounded-md">
-              <Image
-                src={collision.image_url || "/placeholder-news.png"}
-                alt={"Image for " + collision.title}
-                fill
-                sizes="(max-width: 640px) 96px, 128px"
-                className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-110"
-                placeholder="blur"
-                blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAD/2wCEAAoHCBYWFRgWFhYZGRgZGBoYGBgYGBgYGBgYGBgZGRgYGBgcIS4lHB4rIRgYJjgmKy8xNTU1GiQ7QDs0Py40NTEBDAwMEA8QHhISHzQkISQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NP/AABEIAOEA4QMBIgACEQEDEQH/xAAWAAEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEAEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAAQL/w2BDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAAEAAQBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAH/2gAMAwEAAhEDEQA/AKgA/9k="
-              />
-            </div>
-
-        {/* News text */}
-        <div className="flex flex-col justify-center flex-1 min-w-0 py-1">
-          <h2 className="font-heading text-lg sm:text-xl font-semibold text-pretty leading-snug text-sky-700 group-hover:underline line-clamp-3">
-            {collision.title}
-          </h2>
-
-          <div className="mt-2 text-md text-gray-700">
-           Posted { format(toZonedTime(collision.collision_date, timeZone), 'MMM d') } by {getDomainFromUrl(collision.url, sources)}
+          
+        <Link
+          key={collision.id}
+          href={collision.url}
+          target="_blank"
+          draggable={false}
+          className="group grid grid-cols-[96px_minmax(0,1fr)] sm:flex sm:flex-row sm:items-center gap-x-3 sm:gap-5 gap-y-2 w-full py-4 px-2"
+        >
+          {/* Thumbnail */}
+          <div className="relative shrink-0 w-24 h-20 sm:w-32 sm:h-24 overflow-hidden rounded-md">
+            <Image
+              src={collision.image_url || "/placeholder-news.png"}
+              alt={"Image for " + collision.title}
+              fill
+              sizes="(max-width: 640px) 96px, 128px"
+              className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-110"
+              placeholder="blur"
+              blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAD/2wCEAAoHCBYWFRgWFhYZGRgZGBoYGBgYGBgYGBgYGBgZGRgYGBgcIS4lHB4rIRgYJjgmKy8xNTU1GiQ7QDs0Py40NTEBDAwMEA8QHhISHzQkISQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NP/AABEIAOEA4QMBIgACEQEDEQH/xAAWAAEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEAEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAAQL/w2BDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAAEAAQBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAH/2gAMAwEAAhEDEQA/AKgA/9k="
+            />
           </div>
-        </div>
-      </Link>
 
-      ))}
+          {/* News text */}
+          <div className="col-span-2 sm:col-span-1 flex flex-col justify-center flex-1 min-w-0 py-1">
+            <h2 className="font-heading text-lg sm:text-xl font-semibold text-pretty leading-snug text-sky-700 group-hover:underline line-clamp-3">
+              {collision.title}
+            </h2>
 
+            <div className="mt-2 text-md sm:text-lg text-gray-700">
+              Posted{" "}
+              {format(
+                toZonedTime(collision.collision_date, timeZone),
+                "MMM d"
+              )}{" "}
+              by {getDomainFromUrl(collision.url, sources)}
+            </div>
+          </div>
+        </Link>
+
+        ))}
       </div>
 
       {/* Pagination */}
