@@ -4,12 +4,15 @@ import Link from "next/link";
 import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useState, useEffect, useTransition } from "react";
-import { FormattedDate } from "@/components/formatted-date";
+import { format } from 'date-fns';
+import { toZonedTime } from 'date-fns-tz';
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
 import type { NewsRecord } from "@/lib/types/news";
 import type { SourceRecord } from "@/lib/types/sources";
 import { fetchNewsPageAction } from "@/lib/actions/news-actions";
 import { getPageNumbers } from "@/lib/get-page-numbers";
+
+const timeZone = 'America/Toronto';
 
 const ITEMS_PER_PAGE = 12;
 
@@ -78,11 +81,7 @@ export default function NewsList({
           </h2>
 
           <div className="mt-2 text-md text-gray-700">
-            <FormattedDate
-              collisionDate={collision.collision_date}
-              collisionTime=""
-            />
-             from {getDomainFromUrl(collision.url, sources)}
+           Posted { format(toZonedTime(collision.collision_date, timeZone), 'MMM d') } by {getDomainFromUrl(collision.url, sources)}
           </div>
         </div>
       </Link>
