@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { format, formatDistanceToNow } from 'date-fns';
 import { ModerateForm } from '@/components/moderate-form';
 import { getCollisionPedestrians } from '@/lib/models/pedestrians';
-import AddArticleForm from '@/components/add-article-form';
+import AddCollisionForm from '@/components/add-collision-form';
 import { type PedestrianRecord } from "@/lib/types/pedestrians";
 
 export default async function ModerationPage({
@@ -72,7 +72,7 @@ export default async function ModerationPage({
                 <li className={`inline-block font-heading uppercase text-sky-700 p-0 rounded-sm ${currentStatus === 'approved' ? 'bg-black text-white cursor-default pointer-events-none text-white' : 'hover:!underline'}`}><Link href="/moderation?status=approved" className="block w-full h-full px-3 py-1 cursor-pointer">Approved</Link></li>
                 <li className={`inline-block font-heading uppercase text-sky-700 p-0 rounded-sm ${currentStatus === 'hidden' ? 'bg-black text-white cursor-default pointer-events-none text-white' : 'hover:!underline'}`}><Link href="/moderation?status=hidden" className="block w-full h-full px-3 py-1 cursor-pointer">Hidden</Link></li>
         </ul>
-        <AddArticleForm />
+        <AddCollisionForm />
       </div>
     </div>
     <div className="bg-slate-500 m-0 p-4">

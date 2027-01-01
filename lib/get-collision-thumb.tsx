@@ -13,16 +13,16 @@ interface ErrorResponse {
   error: string;
 }
 
-export async function getArticleThumb(articleId:string, articleUrl:string) {
+export async function getCollisionThumb(collisionId:string, sourceUrl:string) {
     
     let originalImgUrl:string = "";
 
-    console.log("Getting article thumb from " + articleUrl);
+    console.log("Getting collision thumb from " + sourceUrl);
 
     // first, obtain the og:image URL from the page's fb or twitter meta
     try {
         const start = performance.now();
-        const response = await fetch(articleUrl, {
+        const response = await fetch(sourceUrl, {
             cache: "no-store",
             headers: {
                 "User-Agent":
@@ -63,7 +63,7 @@ export async function getArticleThumb(articleId:string, articleUrl:string) {
     let baseUrl=process.env.DEPLOYED_URL;
     
     // if found, call the local API endpoint to download the original image, resize it to 250x250,
-    // upload it to the Supabase file storage, stash its URL in the supabase article's record
+    // upload it to the Supabase file storage, stash its URL in the supabase collision's record
     try {
       console.log("fetching from " + `${baseUrl}/api/resize-image`);
       const cookieStore = await cookies();
@@ -83,7 +83,7 @@ export async function getArticleThumb(articleId:string, articleUrl:string) {
         },
         body: JSON.stringify({
           url: originalImgUrl,
-          id: articleId,
+          id: collisionId,
         }),
       });
 

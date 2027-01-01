@@ -1,13 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import Image from 'next/image';
+import Image from "next/image";
 import { useSearchParams } from "next/navigation";
 import { useState, useEffect, useTransition } from "react";
 import { FormattedDate } from "@/components/formatted-date";
 import { getDomainFromUrl } from "@/lib/get-domain-from-url";
-import type { NewsRecord } from "@/lib/types/news"
-import type { SourceRecord } from "@/lib/types/sources"
+import type { NewsRecord } from "@/lib/types/news";
+import type { SourceRecord } from "@/lib/types/sources";
 import { fetchNewsPageAction } from "@/lib/actions/news-actions";
 import { getPageNumbers } from "@/lib/get-page-numbers";
 
@@ -19,10 +19,10 @@ type NewsListClientProps = {
   totalCount: number;
 };
 
-export default function NewsList({ 
-  initialNews, 
-  sources, 
-  totalCount, 
+export default function NewsList({
+  initialNews,
+  sources,
+  totalCount,
 }: NewsListClientProps) {
   const searchParams = useSearchParams();
   const pageParam = searchParams.get("page");
@@ -30,64 +30,68 @@ export default function NewsList({
 
   const totalPages = Math.ceil(totalCount / ITEMS_PER_PAGE);
 
-  // Local state manages the active stories array seamlessly
-  const [articles, setArticles] = useState<NewsRecord[]>(initialNews);
+  const [collisions, setCollisions] = useState<NewsRecord[]>(initialNews);
   const [isPending, startTransition] = useTransition();
 
-  // re-fetch news every single time the URL page variable transitions
   useEffect(() => {
-    // Skip extra server call on initial mount load
-    if (page === 1 && articles === initialNews) return;
+    if (page === 1 && collisions === initialNews) return;
 
     startTransition(async () => {
       const response = await fetchNewsPageAction(page);
-      setArticles(response.articles);
+      setCollisions(response.news);
     });
   }, [page]);
 
   return (
     <>
-      <div 
-        className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 select-all w-full visible ${
+      {/* News list */}
+      <div
+        className={`flex flex-col w-full max-w-[1024px] select-none ${
           isPending ? "invisible" : ""
         }`}
       >
-        {articles.map((article: NewsRecord) => (
-          <div 
-            key={article.id} 
-            className="flex flex-col border border-gray-200 hover:bg-gray-50 rounded-xl p-0 bg-white"
+        {collisions.map((collision: NewsRecord) => (
+          <Link
+            key={collision.id}
+            href={collision.url}
+            target="_blank"
+            draggable={false}
+            className="group flex flex-row items-center gap-3 sm:gap-5 w-full py-4 px-2"
           >
-            <Link 
-              href={article.url} 
-              target="_blank"
-              draggable={false}
-              className="flex flex-col h-full"
-            >
-              <div className="w-full mb-4">
-                  <Image 
-                    src={article.image_url || "/placeholder-news.png"}
-                    alt={"Image for " + article.title}
-                    className="w-full h-auto object-cover rounded-t-lg aspect-[16/10]"
-                    placeholder="blur"
-                    blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAoHCBYWFRgWFhYZGRgZGBoYGBgYGBgYGBgYGBgZGRgYGBgcIS4lHB4rIRgYJjgmKy8xNTU1GiQ7QDs0Py40NTEBDAwMEA8QHhISHzQkISQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NP/AABEIAOEA4QMBIgACEQEDEQH/xAAWAAEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEAEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAAQL/w2BDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAAEAAQBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAH/2gAMAwEAAhEDEQA/AKgA/9k="
-                    width="300"
-                    height="200"
-                  />
-              </div>
-              <div className="flex flex-col flex-1">
-                <h2 className="font-heading text-lg font-semibold text-pretty leading-tight line-clamp-4 mb-2 px-4 text-sky-700 hover:underline">
-                    {article.title}
-                </h2>
-                <div className="mt-auto pt-2 px-4 mb-4 text-base text-gray-600">
-                  <FormattedDate collisionDate={article.collision_date} collisionTime="" /><br />
-                  From {getDomainFromUrl(article.url, sources)}
-                </div>
-              </div>
-            </Link>
+            {/* Thumbnail */}
+            <div className="relative shrink-0 w-24 h-20 sm:w-32 sm:h-24 overflow-hidden rounded-md">
+              <Image
+                src={collision.image_url || "/placeholder-news.png"}
+                alt={"Image for " + collision.title}
+                fill
+                sizes="(max-width: 640px) 96px, 128px"
+                className="object-cover transition-transform duration-300 ease-in-out group-hover:scale-110"
+                placeholder="blur"
+                blurDataURL="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAAD/2wCEAAoHCBYWFRgWFhYZGRgZGBoYGBgYGBgYGBgYGBgZGRgYGBgcIS4lHB4rIRgYJjgmKy8xNTU1GiQ7QDs0Py40NTEBDAwMEA8QHhISHzQkISQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NP/AABEIAOEA4QMBIgACEQEDEQH/xAAWAAEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEAEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAAQL/xAAWEQEBAQAAAAAAAAAAAAAAAAAAAQL/w2BDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAAEAAQBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/EABQRAQAAAAAAAAAAAAAAAAAAAAH/2gAMAwEAAhEDEQA/AKgA/9k="
+              />
+            </div>
+
+        {/* News text */}
+        <div className="flex flex-col justify-center flex-1 min-w-0 py-1">
+          <h2 className="font-heading text-lg sm:text-xl font-semibold text-pretty leading-snug text-sky-700 group-hover:underline line-clamp-3">
+            {collision.title}
+          </h2>
+
+          <div className="mt-2 text-md text-gray-700">
+            <FormattedDate
+              collisionDate={collision.collision_date}
+              collisionTime=""
+            />
+            &nbsp;from {getDomainFromUrl(collision.url, sources)}
           </div>
-        ))}
+        </div>
+      </Link>
+
+      ))}
+
       </div>
 
+      {/* Pagination */}
       {totalPages > 1 && (
         <div className="flex justify-center items-center gap-1 sm:gap-2 my-12 flex-wrap">
           {getPageNumbers(page, totalPages).map((pageNumber, index) => {

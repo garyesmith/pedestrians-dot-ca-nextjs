@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useState, useEffect, useActionState } from "react";
 import { submitModerateForm, FormState } from "@/lib/form-handlers/moderation-form-handler";
-import { getArticleThumb } from '@/lib/get-article-thumb';
+import { getCollisionThumb } from '@/lib/get-collision-thumb';
 import { CollisionRecord } from "@/lib/types/collisions";
 import { geocodeAddress } from '@/lib/geocode-address';
 import { getCensusCDUID } from '@/lib/models/census-districts';
@@ -76,7 +76,7 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
     
   useEffect(() => {
     if (state.message) {
-      if (state.message!='Article hidden.') {
+      if (state.message!='Collision hidden.') {
         setShowStatus(true);
       }
       router.refresh();
@@ -98,7 +98,7 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
   }
 
   const handleGetThumb = async () => {
-    const imageUrl = await getArticleThumb(row.id, row.url);
+    const imageUrl = await getCollisionThumb(row.id, row.url);
     if (imageUrl != null && imageUrl.length) {
       setImageUrlValue(imageUrl);
     } else {
@@ -154,7 +154,7 @@ export function ModerateForm({ row, existingPedestrians }: Props) {
       onChange={() => setShowStatus(false)}
     >
       <div key={row.updated_at}>
-        <Input type="hidden" name="article-id" defaultValue={row.id} />
+        <Input type="hidden" name="collision-id" defaultValue={row.id} />
         <Input
           type="hidden"
           name="pedestrians"

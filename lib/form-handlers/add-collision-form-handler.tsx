@@ -11,7 +11,7 @@ export type FormState = {
     message: string;
 };
 
-export async function submitAddArticleForm(prevState: FormState, formData: FormData): Promise<FormState> {
+export async function submitAddCollisionForm(prevState: FormState, formData: FormData): Promise<FormState> {
 
     const url = formData.get('add-url') as string;
 
@@ -29,14 +29,13 @@ export async function submitAddArticleForm(prevState: FormState, formData: FormD
         title = match?.[1]?.trim() ?? "";
         console.log("obtained title: " + title);
     } catch (e) {
-        console.log("failed to obtain title");
-        title='Article from ' + domain;
+        console.log("Failed to obtain title");
+        title='Collision from ' + domain;
     }
 
     // if no title was obtained, give it default one
     if (!title.length) {
-        title='Article from ' + domain;
-        console.log("title was empty, is now: " + title);
+        title='Collision from ' + domain;
     }
 
     // remove junk text news sites sometimes append to the end of page titles
@@ -44,13 +43,13 @@ export async function submitAddArticleForm(prevState: FormState, formData: FormD
     title=title.split(" - ")[0];
     title=title.trim();
 
-    // attempt to add new article
+    // attempt to add new collision
     try {
         const success = await addCollision(url, title);
         if (success) {
             return {
                 success: true,
-                message: "New article added."
+                message: "New collision added."
             };
         }
 
@@ -61,14 +60,14 @@ export async function submitAddArticleForm(prevState: FormState, formData: FormD
         if (typeof e === "object" && e !== null && "code" in e && e.code === "23505") {
             return {
                 success: false,
-                message: "An article with this URL already exists."
+                message: "A collision with this URL already exists."
             };
         }
     }
 
     return {
         success: false,
-        message: `Failed to add new article.`
+        message: `Failed to add new collision.`
     };
 
 };

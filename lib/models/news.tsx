@@ -30,7 +30,7 @@ export default async function getNews(page = 1) {
     }
 
     return {
-        articles: data ?? [],
+        news: data ?? [],
         totalCount: count ?? 0,
     };
 }

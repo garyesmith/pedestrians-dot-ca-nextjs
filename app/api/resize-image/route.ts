@@ -23,9 +23,9 @@ export async function POST(
 ): Promise<NextResponse<SuccessResponse | ErrorResponse>> {
   try {
     const body: RequestBody = await request.json();
-    const { url: imageUrl, id: articleId } = body;
+    const { url: imageUrl, id: collisionId } = body;
 
-    if (!imageUrl || !articleId) {
+    if (!imageUrl || !collisionId) {
       return NextResponse.json(
         { error: 'Missing required fields: url or id' },
         { status: 400 }
@@ -46,8 +46,8 @@ export async function POST(
     const contentType: string = response.headers.get('Content-Type') || 'image/jpeg';
     const ext: string = contentType.split('/')[1] || 'jpeg';
 
-    let articleIdStr = articleId.toString();
-    const fileName = articleIdStr.split("-")[0]+articleIdStr.split("-")[1]+`-250x250.${ext}`;
+    let collisionIdStr = collisionId.toString();
+    const fileName = collisionIdStr.split("-")[0]+collisionIdStr.split("-")[1]+`-250x250.${ext}`;
 
     // resize and crop the image
     const outputBuffer: Buffer = await sharp(buffer)
@@ -79,7 +79,7 @@ export async function POST(
     const { data: dbData, error: dbError } = await supabase
       .from('collisions')
       .update({ image_url: publicUrl })
-      .eq('id', articleId)
+      .eq('id', collisionId)
       .select();
 
     if (dbError) {

@@ -17,19 +17,19 @@ export async function submitModerateForm(prevState: FormState, formData: FormDat
     
   // this is passed as attribute on one of the three submit buttons (approved/hidden/draft)
   const status = formData.get("status") || "draft"; 
-  const articleId = formData.get('article-id') as string;
+  const collisionId = formData.get('collision-id') as string;
 
   // if this is a hide request, do so immediately without processing all the other fields
   if (status=="hidden") {
-    if (await hideCollision(articleId)) {
+    if (await hideCollision(collisionId)) {
       return {
         success: true,
-        message: 'Article hidden.'
+        message: 'Collision hidden.'
       }
     } else {
       return {
         success: false,
-        message: 'Failed to hide article.'
+        message: 'Failed to hide collision.'
       }
     }
   }
@@ -45,7 +45,7 @@ export async function submitModerateForm(prevState: FormState, formData: FormDat
 
   // if not a hide request, build out values for record to update
   let updateRecord={
-    id: articleId,
+    id: collisionId,
     status: status as string,
     title: formData.get('title') as string,
     url: formData.get('url') as string,
@@ -146,16 +146,16 @@ export async function submitModerateForm(prevState: FormState, formData: FormDat
     p => p.outcome === "fatal"
   ).length;
 
-  console.log(`Saving article with ID: ${articleId}`);
+  console.log(`Saving collision with ID: ${collisionId}`);
 
   // update the record in the collisions table
   if (!updateCollision(updateRecord)) {
-    return { success: false, message: 'Article could not be updated.' }
+    return { success: false, message: 'Collision could not be updated.' }
   }
 
   // delete an recreate records in pedestrians table for this collision
-  if (!recreateCollisionPedestrians(articleId, pedestrians as PedestrianRecord[])) {
-    return { success: false, message: 'Article pedestrian records could not be updated.' }
+  if (!recreateCollisionPedestrians(collisionId, pedestrians as PedestrianRecord[])) {
+    return { success: false, message: 'Collision pedestrian records could not be updated.' }
   }
 
   console.log("Form Save Succeeded.");

@@ -6,7 +6,7 @@ import type { SourceRecord } from "@/lib/types/sources";
 export default async function NewsPage() {
     
     // fetch news data to populate initial page
-    const { articles: news, totalCount } = await getNews(1); 
+    const { news: news, totalCount } = await getNews(1); 
     const sources: SourceRecord[] = await getSources();
     const now = new Date().toISOString();
 
