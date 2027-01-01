@@ -60,7 +60,7 @@ export default function NewsList({
           href={collision.url}
           target="_blank"
           draggable={false}
-          className="group grid grid-cols-[96px_minmax(0,1fr)] sm:flex sm:flex-row sm:items-center gap-x-3 sm:gap-5 gap-y-2 w-full py-4 px-2"
+          className="group grid grid-cols-[96px_minmax(0,1fr)] md:flex md:flex-row md:items-center gap-x-3 md:gap-5 gap-y-2 w-full py-4 px-2"
         >
           {/* Thumbnail */}
           <div className="relative shrink-0 w-24 h-20 sm:w-32 sm:h-24 overflow-hidden rounded-md">
@@ -76,7 +76,7 @@ export default function NewsList({
           </div>
 
           {/* News text */}
-          <div className="col-span-2 sm:col-span-1 flex flex-col justify-center flex-1 min-w-0 py-1">
+          <div className="col-span-2 md:col-span-1 flex flex-col justify-center flex-1 min-w-0 py-1">
             <h2 className="font-heading text-lg sm:text-xl font-semibold text-pretty leading-snug text-sky-700 group-hover:underline line-clamp-3">
               {collision.title}
             </h2>
